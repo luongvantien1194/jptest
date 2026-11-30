@@ -69,6 +69,12 @@
       return '<span class="jp">' + ruby(p.w) + "</span>" + (p.m ? ' <span class="muted hideable pmean">' + md(p.m) + "</span>" : "");
     }).join(sep || "・");
   }
+  // Ví dụ phụ (mảng {jp, vi})
+  function exsHtml(x) {
+    return (x.exs || []).map(function (e) {
+      return '<div class="ex">' + ruby(e.jp) + (e.vi ? '<div class="ex__vi hideable">' + esc(e.vi) + "</div>" : "") + "</div>";
+    }).join("");
+  }
   function hl(s) { return ruby(s).replace(/｛/g, '<mark class="hl">').replace(/｝/g, "</mark>"); }
   function blank(s) { return ruby(String(s).replace(/｛[^｝]*｝/g, "\u0000")).replace("\u0000", '<span class="blank">　？　</span>'); }
 
@@ -94,6 +100,7 @@
     h += '<div class="titem__m hideable">' + md(x.m) + "</div>";
     if (x.pair) h += '<div class="titem__pair">' + SYM + " " + pairInline(x.pair, " ・ ", x.pm) + "</div>";
     if (x.ex) h += '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>";
+    h += exsHtml(x);
     if (x.note) h += '<div class="titem__note">💡 ' + rmd(x.note) + "</div>";
     return h + "</div>";
   }
@@ -189,7 +196,7 @@
   function detailHtml(row) {
     return row.items.map(function (x) {
       return '<div class="pdet__it"><b class="jp">' + ruby(x.w) + "</b>" +
-        (x.ex ? '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>" : "") +
+        (x.ex ? '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>" : "") + exsHtml(x) +
         (x.note ? '<div class="titem__note">💡 ' + rmd(x.note) + "</div>" : "") + "</div>";
     }).join("");
   }
@@ -526,7 +533,7 @@
 
   // ---------- Điều hướng & sự kiện ----------
   var currentView = "groups", mem = null;
-  var VIEWS = ["groups", "summary", "tips"];
+  var VIEWS = window.N3AI ? ["groups", "summary", "tips", "ai"] : ["groups", "summary", "tips"];
   function switchView(v) {
     if (VIEWS.indexOf(v) < 0) v = "groups";
     currentView = v;
@@ -534,8 +541,12 @@
     document.querySelectorAll(".view-btn[data-view]").forEach(function (b) {
       b.classList.toggle("view-btn--active", b.getAttribute("data-view") === v);
     });
+    // Thanh tab cuộn ngang trên điện thoại → đưa tab đang mở vào tầm nhìn
+    var act = document.querySelector('.view-btn[data-view="' + v + '"]'), bar = document.getElementById("views");
+    if (act && bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = act.offsetLeft - (bar.clientWidth - act.offsetWidth) / 2;
     if (v === "summary") renderSummary();
     if (v === "tips" && !document.getElementById("view-tips").innerHTML) renderTips();
+    if (v === "ai" && window.N3AI) N3AI.render();
     updateNextBtn();
     if (mem && !mem.lock) mem.save();
   }
@@ -556,6 +567,7 @@
       '<button type="button" class="view-btn view-btn--active" data-view="groups">📚 Theo nhóm</button>' +
       '<button type="button" class="view-btn" data-view="summary">📋 Bảng tóm tắt</button>' +
       '<button type="button" class="view-btn" data-view="tips">💡 Mẹo thi</button>' +
+      (window.N3AI ? '<button type="button" class="view-btn" data-view="ai">🤖 Test AI</button>' : "") +
       '<button type="button" class="view-btn" id="quiz-all-btn">🎯 Kiểm tra</button>' +
       "</nav></header>" +
       '<main class="wrap">' +
@@ -570,7 +582,8 @@
       '<div id="group-list"></div></section>' +
       '<section id="view-summary" hidden><div class="toolbar"><input type="search" class="search" id="s-search" placeholder="Lọc bảng…"></div>' +
       '<div class="chips" id="sum-chips"></div><div class="card" style="padding:4px 12px 12px" id="sum-box"></div></section>' +
-      '<section id="view-tips" class="guide" hidden></section></main>' +
+      '<section id="view-tips" class="guide" hidden></section>' +
+      '<section id="view-ai" hidden></section></main>' +
       '<div class="modal" id="quiz-modal"><div class="modal__backdrop"></div><div class="modal__dialog">' +
       '<button type="button" class="modal__close" aria-label="Đóng">×</button><div class="modal__body"></div></div></div>';
   }
@@ -691,7 +704,12 @@
   if (!saved.open && GROUPS[0]) openSet.add(GROUPS[0].id);
   renderGroups();
   updateProgress();
-  switchView(saved.view || "groups");
+  // Test AI (aitest.js): đề do ChatGPT soạn từ chính các mục của chủ đề
+  if (window.N3AI) N3AI.init({ T: T, KEY: KEY, items: ITEMS, groups: GROUPS, known: known, gotoItem: gotoItem, plain: plain });
+  // ?tab=groups|summary|tips|ai mở thẳng tab (giống ?tab=exam của app chính)
+  var tabParam = null;
+  try { tabParam = new URLSearchParams(location.search).get("tab"); } catch (e) { }
+  switchView(VIEWS.indexOf(tabParam) >= 0 ? tabParam : (saved.view || "groups"));
   N3.addToTop();
   mem.restore();
 
