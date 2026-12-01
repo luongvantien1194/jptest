@@ -248,12 +248,12 @@
       '<div style="margin-top:14px"><button type="button" class="btn" data-ai="create">✨ Tạo đề</button></div></div></div>';
     var hist = load(C.KEY + "_aihist", []);
     if (hist.length) {
-      h += '<div class="card"><div class="card__body" style="border-top:none"><h2 class="ai-h">📈 Lịch sử</h2><table class="cmp ai-hist"><tr><th>Ngày</th><th>Điểm</th><th>Dạng</th></tr>' +
+      h += '<div class="card"><div class="card__body" style="border-top:none"><h2 class="ai-h">📈 Lịch sử</h2><div class="table-scroll"><table class="cmp ai-hist"><tr><th>Ngày</th><th>Điểm</th><th>Dạng</th></tr>' +
         hist.slice(0, 10).map(function (x) {
           var p = Math.round(x.score * 100 / x.total);
           return "<tr><td>" + fmtDate(x.t) + '</td><td><b class="' + (p >= 80 ? "ai-good" : p < 60 ? "ai-bad" : "") + '">' + x.score + "/" + x.total + "</b> (" + p + "%)</td><td>" +
             (x.types || []).map(function (k) { return TYPES[k] ? TYPES[k].jp : k; }).join("・") + "</td></tr>";
-        }).join("") + "</table></div></div>";
+        }).join("") + "</table></div></div></div>";
     }
     el.innerHTML = h;
   }

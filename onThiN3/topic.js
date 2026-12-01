@@ -208,9 +208,9 @@
     var pm = g._pairMode, h;
     if (pm) {
       var ph = T.pairHead || ["Từ", "Trái nghĩa"];
-      h = '<table class="ptable ptable--pair"><thead><tr><th>' + esc(ph[0]) + '</th><th class="pa"></th><th>' + esc(ph[1]) + "</th></tr></thead><tbody>";
+      h = '<div class="table-scroll"><table class="ptable ptable--pair"><thead><tr><th>' + esc(ph[0]) + '</th><th class="pa"></th><th>' + esc(ph[1]) + "</th></tr></thead><tbody>";
     } else {
-      h = '<table class="ptable"><thead><tr><th>' + (IS_G ? "Mẫu · cách nối" : "Từ") + "</th><th>Nghĩa</th><th class=\"pok\"></th></tr></thead><tbody>";
+      h = '<div class="table-scroll"><table class="ptable"><thead><tr><th>' + (IS_G ? "Mẫu · cách nối" : "Từ") + "</th><th>Nghĩa</th><th class=\"pok\"></th></tr></thead><tbody>";
     }
     rows.forEach(function (r) {
       var open = openRows.has(r.key);
@@ -228,7 +228,7 @@
       }
       if (open) h += '<tr class="pdet"><td colspan="3">' + detailHtml(r) + "</td></tr>";
     });
-    return h + "</tbody></table>" + '<div class="muted phint">Chạm vào một dòng để xem ví dụ & ghi chú.</div>';
+    return h + "</tbody></table></div>" + '<div class="muted phint">Chạm vào một dòng để xem ví dụ & ghi chú.</div>';
   }
 
   function groupText(g) {
@@ -309,13 +309,13 @@
       });
       if (!rows.length) return;
       html += '<div class="section-label" data-anchor="s:' + g.id + '">' + g.no + ". " + md(g.title) + "</div>";
-      html += '<div class="table-scroll"><table class="cmp sumt"><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + '<th style="width:40px">✓</th></tr>' +
+      html += '<div class="table-scroll"><table class="cmp sumt"><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + '<th class="c-narrow">✓</th></tr>' +
         rows.map(function (x) {
           var k = known.has(x.id);
           return '<tr data-goto="' + esc(x.id) + '"' + (k ? ' class="known"' : "") + "><td>" + ruby(x.w) + (x.ctx ? ' <span class="muted">（' + ruby(x.ctx) + "）</span>" : "") + "</td>" +
             '<td class="hideable">' + md(x.m) + "</td>" +
             '<td>' + (IS_G ? '<span class="jp">' + rmd(x.form || "") + "</span>" : pairInline(x.pair || "", "<br>", x.pm)) + "</td>" +
-            '<td style="text-align:center"><button type="button" class="ok-box' + (k ? " ok-box--on" : "") + '" data-known="' + esc(x.id) + '" aria-label="Đã thuộc">' + (k ? "✓" : "") + "</button></td></tr>";
+            '<td class="c-narrow"><button type="button" class="ok-box' + (k ? " ok-box--on" : "") + '" data-known="' + esc(x.id) + '" aria-label="Đã thuộc">' + (k ? "✓" : "") + "</button></td></tr>";
         }).join("") + "</table></div>";
     });
     document.getElementById("sum-box").innerHTML = html || '<div class="empty">Không có mục nào.</div>';

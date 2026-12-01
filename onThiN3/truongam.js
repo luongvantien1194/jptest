@@ -111,10 +111,10 @@
     var youOk = you.filter(function (x) { return YOU_RE.test(x.hvn); }), yuuOk = yuu.filter(function (x) { return YUU_RE.test(x.hvn) && !YOU_RE.test(x.hvn); });
     var youBad = you.filter(function (x) { return youOk.indexOf(x) < 0; }), yuuBad = yuu.filter(function (x) { return yuuOk.indexOf(x) < 0; });
     var h = '<p class="rule__why">Khi đã biết là trường âm, còn phải chọn <b class="jp">ょう</b> hay <b class="jp">ゅう</b> (しょう/しゅう, きょう/きゅう, ちょう/ちゅう, じょう/じゅう, りょう/りゅう) – lỗi rất hay gặp ở 漢字読み.</p>' +
-      '<table class="cmp"><tr><th>Vần Hán Việt</th><th>Đọc</th><th>Ví dụ</th></tr>' +
+      '<div class="table-scroll"><table class="cmp"><tr><th>Vần Hán Việt</th><th>Đọc</th><th>Ví dụ</th></tr>' +
       '<tr><td>-ương, -ưng, -iêu, -iêp (-ang, -inh…)</td><td class="jp">〜ょう</td><td class="jp">長 trường ちょう・小 tiểu しょう・業 nghiệp ぎょう・京 kinh きょう</td></tr>' +
       '<tr><td>-ưu, -âu, -âp, -u</td><td class="jp">〜ゅう</td><td class="jp">九 cửu きゅう・急 cấp きゅう・十 thập じゅう・週 chu しゅう・留 lưu りゅう</td></tr>' +
-      '<tr><td>-ung, -ông (lẫn lộn)</td><td class="jp">cả hai</td><td class="jp">中 trung ちゅう・終 chung しゅう ↔ 共 cộng きょう・供 cung きょう</td></tr></table>' +
+      '<tr><td>-ung, -ông (lẫn lộn)</td><td class="jp">cả hai</td><td class="jp">中 trung ちゅう・終 chung しゅう ↔ 共 cộng きょう・供 cung きょう</td></tr></table></div>' +
       '<div class="muted rule__stat">Dữ liệu: 〜ょう ' + youOk.length + "/" + you.length + " đúng quy tắc · 〜ゅう " + yuuOk.length + "/" + yuu.length + " đúng quy tắc</div>";
     if (youBad.length || yuuBad.length) {
       h += '<div class="section-label" style="color:var(--primary)">⚠️ Ngoại lệ</div><div class="kchips">' + youBad.concat(yuuBad).map(function (x) { return chip(x, true); }).join("") + "</div>";

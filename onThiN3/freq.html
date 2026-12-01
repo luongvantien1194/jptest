@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="common.css?v=1095">
+  <link rel="stylesheet" href="common.css?v=1096">
   <style>
     .ftable { width: 100%; border-collapse: collapse; font-size: 14px; }
     .ftable th {
@@ -89,7 +89,10 @@
       .ftable td, .ftable th { padding: 7px 5px; }
       .c-word { font-size: 18px; white-space: normal; word-break: keep-all; }
       .c-read { white-space: normal; }
-      .c-mean { min-width: 0; }
+      /* Độ rộng tối thiểu (em → theo cỡ chữ) để cột không bị bóp còn 1 chữ/dòng */
+      .c-word { min-width: 3em; }
+      .c-read { min-width: 3.5em; }
+      .c-mean { min-width: 5.5em; }
       .c-rank { width: auto; }
       .c-ok { width: 34px; }
       .ok-box { width: 24px; height: 24px; }
@@ -158,15 +161,15 @@
     <section id="view-info" class="guide" hidden></section>
   </main>
 
-  <script src="../data/kanjiData.js?v=1095"></script>
-  <script src="../data/kanjiData_1.js?v=1095"></script>
-  <script src="../data/kanjiExtra/extra.js?v=1095"></script>
-  <script src="../data/vocabData.js?v=1095"></script>
-  <script src="../data/vocabData_1.js?v=1095"></script>
-  <script src="../data/vocabExtra/extra.js?v=1095"></script>
-  <script src="freqData.js?v=1095"></script>
-  <script src="common.js?v=1095"></script>
-  <script src="freq.js?v=1095"></script>
+  <script src="../data/kanjiData.js?v=1096"></script>
+  <script src="../data/kanjiData_1.js?v=1096"></script>
+  <script src="../data/kanjiExtra/extra.js?v=1096"></script>
+  <script src="../data/vocabData.js?v=1096"></script>
+  <script src="../data/vocabData_1.js?v=1096"></script>
+  <script src="../data/vocabExtra/extra.js?v=1096"></script>
+  <script src="freqData.js?v=1096"></script>
+  <script src="common.js?v=1096"></script>
+  <script src="freq.js?v=1096"></script>
 </body>
 
 </html>

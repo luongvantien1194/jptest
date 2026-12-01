@@ -45,6 +45,11 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 .stars { color: var(--amber); font-size: 12px; letter-spacing: 1px; margin-right: 2px; }
 
 .sumt td:first-child { white-space: normal; }
+/* Bảng tóm tắt 4 cột: trên điện thoại min-width không vượt quá tỉ lệ màn hình → chữ to (A+) vẫn vừa khung, ít phải cuộn ngang */
+@media (max-width: 560px) {
+  .sumt th, .sumt td { min-width: min(6em, 22vw); }
+  .sumt th:first-child, .sumt td:first-child { min-width: min(4.5em, 17vw); }
+}
 .sumt tr[data-goto] { cursor: pointer; }
 .sumt tr.known td { background: var(--green-soft); }
 
@@ -67,7 +72,6 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 }
 
 @media (max-width: 480px) {
-  .cmp td:first-child { white-space: normal; }
   .cmp th, .cmp td { padding: 6px 6px; font-size: 13px; }
 }
 
@@ -90,7 +94,10 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 .pc__m { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
 .pc__form { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
 .ptable td.pw { width: 42%; }
-.ptable td.pm { line-height: 1.5; }
+.ptable td.pm { line-height: 1.5; min-width: 7em; }
+/* Độ rộng tối thiểu cột (em → theo cỡ chữ), thống nhất với bảng .cmp ở common.css */
+.ptable td.pw { min-width: 6.5em; }
+.ptable--pair td:not(.pa) { min-width: 6.5em; }
 .ptable .pok, .ptable td.pok { width: 36px; text-align: center; }
 .ok-box--sm { width: 22px; height: 22px; border-radius: 6px; font-size: 13px; flex: none; }
 .pdet td { background: var(--bg-soft); padding: 4px 10px 10px; }

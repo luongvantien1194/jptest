@@ -312,13 +312,13 @@
       "<li><b>Hạng kanji</b>: ước lượng bằng tổng tần suất các từ chứa chữ đó trong BCCWJ.</li>" +
       "<li>Lưu ý: BCCWJ ghi cả những từ thường viết bằng kana dưới dạng kanji (<span class='jp'>事, 物, 為る</span>), nên vài từ như <span class='jp'>事・物</span> có hạng rất cao dù trong đề thường viết <span class='jp'>こと・もの</span>.</li></ul>" +
       "<h3>Phân bố từ của bạn theo nhóm tần suất</h3>" +
-      '<table class="cmp"><tr><th>Nhóm</th><th>Số từ</th><th>Gợi ý</th></tr>' +
+      '<div class="table-scroll"><table class="cmp"><tr><th>Nhóm</th><th>Số từ</th><th>Gợi ý</th></tr>' +
       "<tr><td><span class='band band--b1'></span>Top 1.000</td><td>" + (counts.b1 || 0) + "</td><td>Bắt buộc thuộc, gặp ở mọi phần thi</td></tr>" +
       "<tr><td><span class='band band--b2'></span>1.001–3.000</td><td>" + (counts.b2 || 0) + "</td><td>Rất hay gặp trong đọc hiểu, nghe</td></tr>" +
       "<tr><td><span class='band band--b3'></span>3.001–6.000</td><td>" + (counts.b3 || 0) + "</td><td>Trọng tâm từ vựng N3</td></tr>" +
       "<tr><td><span class='band band--b4'></span>6.001–12.000</td><td>" + (counts.b4 || 0) + "</td><td>Hay ra ở phần chữ – từ vựng</td></tr>" +
       "<tr><td><span class='band band--b5'></span>> 12.000</td><td>" + (counts.b5 || 0) + "</td><td>Ít gặp hơn, ôn sau</td></tr>" +
-      "<tr><td><span class='band band--none'></span>Chưa có hạng</td><td>" + (counts.none || 0) + "</td><td>Cụm từ, câu chào, dạng đặc biệt không tra được</td></tr></table>" +
+      "<tr><td><span class='band band--none'></span>Chưa có hạng</td><td>" + (counts.none || 0) + "</td><td>Cụm từ, câu chào, dạng đặc biệt không tra được</td></tr></table></div>" +
       "<h3>Cách ôn hiệu quả</h3><ul>" +
       "<li>Ôn theo thứ tự hạng: chọn nhóm <b>Top 1.000</b> → bật <b>Che cách đọc & nghĩa</b> → nhìn chữ tự đọc, bấm vào ô bị che để kiểm tra → đúng thì tick <b>Thuộc</b>.</li>" +
       "<li>Bật <b>Ẩn từ đã thuộc</b> để danh sách chỉ còn từ cần học; vị trí đang xem được ghi nhớ khi mở lại trang.</li>" +

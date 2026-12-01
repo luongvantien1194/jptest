@@ -501,6 +501,19 @@ ruby rt { font-size: 0.55em; color: var(--text-muted); }
 
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
+/* Độ rộng tối thiểu của cột – dùng chung cho mọi bảng .cmp trong web.
+   Tính bằng em → tự co giãn theo cỡ chữ (A−/A+). Bảng rộng hơn màn hình thì cuộn ngang trong .table-scroll. */
+.cmp th, .cmp td { min-width: 6.5em; }
+.cmp th:first-child, .cmp td:first-child { min-width: 4.5em; }
+.cmp .c-narrow { min-width: 0; width: 1%; white-space: nowrap; text-align: center; }
+@media (max-width: 560px) {
+  /* Cột đầu không giữ 1 dòng nữa (tránh chiếm hết chỗ, bóp các cột sau) */
+  .cmp td:first-child { white-space: normal; }
+  .cmp th, .cmp td { min-width: 6em; }
+  .cmp th:first-child, .cmp td:first-child { min-width: 4.5em; }
+  .cmp .c-narrow { min-width: 0; }
+}
+
 .section-label {
   font-size: 12px;
   font-weight: 700;
