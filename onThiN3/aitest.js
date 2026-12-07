@@ -29,12 +29,18 @@
     JITA: { jp: "自動詞・他動詞", vi: "Tự / tha động từ",
       spec: "q là 1 câu có （　） chứa trợ từ + động từ mục tiêu; options là 4 cách điền gồm trợ từ が/を + động từ tự / tha cùng cặp, chia cùng thể (vd \"が開いて / を開いて / が開けて / を開けて\"); chỉ 1 đúng theo ngữ cảnh (lưu ý 〜ている / 〜てある / 〜ておく)." },
     SETSUZOKU: { jp: "接続詞", vi: "Chọn từ nối",
-      spec: "q là 2–3 câu liên tiếp, câu sau bắt đầu bằng （　）; đáp án đúng là từ nối mục tiêu; options là 4 từ nối thuộc các quan hệ khác nhau (順接・逆接・添加・対比・説明・転換), chỉ 1 đúng." }
+      spec: "q là 2–3 câu liên tiếp, câu sau bắt đầu bằng （　）; đáp án đúng là từ nối mục tiêu; options là 4 từ nối thuộc các quan hệ khác nhau (順接・逆接・添加・対比・説明・転換), chỉ 1 đúng." },
+    SOKUJI: { jp: "即時応答", vi: "Chọn câu đáp (nghe)",
+      spec: "Mô phỏng 聴解 問題5: q là 1 câu nói ngắn trong hội thoại đời thường (thân mật hoặc lịch sự, có dùng cách nói tắt / kính ngữ / cách nói mục tiêu); options là 4 câu đáp ngắn, chỉ 1 câu đáp tự nhiên; đáp án nhiễu lặp lại từ trong câu hỏi nhưng sai ngữ cảnh, hoặc nhầm người làm hành động (〜てもらう/〜てあげる), hoặc sai thì." },
+    HATSUWA: { jp: "発話表現", vi: "Tình huống → nói gì (nghe)",
+      spec: "Mô phỏng 聴解 問題4: q mô tả 1 tình huống bằng tiếng Nhật ngắn gọn (vd \"友だちに本を借りたいです。何と言いますか。\"); options là 4 câu nói, chỉ 1 câu đúng tình huống; đáp án nhiễu nhầm 〜させてもらえませんか / 〜てもらえませんか / 〜ましょうか, hoặc câu chào sai hoàn cảnh." }
   };
   // Dạng câu mặc định theo chủ đề (ghi đè bằng N3_TOPIC.aiTypes)
   var TOPIC_TYPES = {
     tinhcach: ["BUNMYAKU", "IIKAE", "YOUHOU"], tansuat: ["BUNMYAKU", "IIKAE"], doinghia: ["BUNMYAKU", "IIKAE", "YOUHOU"],
-    noicau: ["SETSUZOKU"], jita: ["JITA"], nguphap: ["KEISHIKI", "NARABE"], dongtu: ["KANJI", "HYOKI"], dongnghia: ["IIKAE", "YOUHOU"]
+    noicau: ["SETSUZOKU"], jita: ["JITA"], nguphap: ["KEISHIKI", "NARABE"], dongtu: ["KANJI", "HYOKI"], dongnghia: ["IIKAE", "YOUHOU"],
+    onomatope: ["BUNMYAKU", "IIKAE"], fukugo: ["BUNMYAKU", "YOUHOU"], settou: ["BUNMYAKU"], katakana: ["BUNMYAKU", "IIKAE", "YOUHOU"],
+    fukushi: ["BUNMYAKU", "IIKAE", "YOUHOU"], kanyouku: ["BUNMYAKU", "IIKAE"], choukai: ["SOKUJI", "HATSUWA"]
   };
   var COUNTS = [10, 20, 30];
 

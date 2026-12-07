@@ -420,18 +420,16 @@
   var optFuri = document.getElementById("opt-furi");
   optFuri.checked = ui.furi !== false;
   document.body.classList.toggle("no-furi", ui.furi === false);
-  optFuri.addEventListener("change", function () { ui.furi = optFuri.checked; document.body.classList.toggle("no-furi", !ui.furi); saveUi(); });
+  optFuri.addEventListener("change", function () { mem.keep(function () { ui.furi = optFuri.checked; document.body.classList.toggle("no-furi", !ui.furi); }); saveUi(); });
 
   var optUnknown = document.getElementById("opt-unknown");
   optUnknown.checked = !!ui.unknown;
-  optUnknown.addEventListener("change", function () { ui.unknown = optUnknown.checked; saveUi(); renderGroups(); });
+  optUnknown.addEventListener("change", function () { ui.unknown = optUnknown.checked; saveUi(); mem.keep(renderGroups); });
 
   document.getElementById("expand-all").addEventListener("click", function () {
-    filteredGroups().forEach(function (g) { openSet.add(g.id); });
-    renderGroups();
-    mem.save();
+    mem.keep(function () { filteredGroups().forEach(function (g) { openSet.add(g.id); }); renderGroups(); });
   });
-  document.getElementById("collapse-all").addEventListener("click", function () { openSet.clear(); renderGroups(); mem.save(); });
+  document.getElementById("collapse-all").addEventListener("click", function () { mem.keep(function () { openSet.clear(); renderGroups(); }); });
 
   // Ghi nhớ khung "Đã học ở N4/N5" đang mở (sự kiện toggle không nổi bọt → bắt ở pha capture)
   document.addEventListener("toggle", function (e) {

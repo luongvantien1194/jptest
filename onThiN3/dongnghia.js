@@ -17,7 +17,8 @@ window.N3_TOPIC = {
       tips: [
         "**突然 / いきなり / 急に** cùng nghĩa \"đột nhiên\" – thấy 1 từ thì 2 từ kia là đáp án.",
         "**ほぼ ≈ ほとんど ≈ だいたい** (gần như), **およそ ≈ 約 ≈ だいたい** (khoảng – đi với con số).",
-        "Từ tượng thái (ぐっすり, うっかり, こっそり) thường được đổi thành **cụm giải thích** – đọc kỹ cả cụm."
+        "Từ tượng thái (ぐっすり, うっかり, こっそり) thường được đổi thành **cụm giải thích** – đọc kỹ cả cụm.",
+        "**直ちに / たちまち ≈ すぐに**, **間もなく ≈ もうすぐ**. Bẫy hay gặp: **偶然 ≈ たまたま** ≠ たまに; **一度に ≈ 同時に** ≠ もう一度."
       ],
       items: [
         { w: "たまに", pos: "adv", lv: "N4", m: "thỉnh thoảng", pair: "ときどき", pm: "thỉnh thoảng", ex: "週末[しゅうまつ]は｛たまに｝映画[えいが]を見[み]に行[い]きます。", vi: "Cuối tuần thỉnh thoảng tôi đi xem phim." },
@@ -25,8 +26,8 @@ window.N3_TOPIC = {
         { w: "いきなり", pos: "adv", lv: "N3", m: "bất thình lình", pair: "突然[とつぜん]", pm: "đột nhiên", syn: "sudden", ex: "知[し]らない人[ひと]に｛いきなり｝話[はな]しかけられた。", vi: "Bất thình lình bị người lạ bắt chuyện." },
         { w: "およそ", pos: "adv", lv: "N3", m: "khoảng, chừng (+ số)", pair: "だいたい", pm: "khoảng, đại khái", syn: "approx", ex: "駅[えき]まで｛およそ｝十分[じゅっぷん]かかります。", vi: "Đến ga mất khoảng 10 phút." },
         { w: "ほぼ", pos: "adv", lv: "N3", m: "gần như, hầu như", pair: "ほとんど", pm: "hầu hết, gần như", syn: "approx", ex: "工事[こうじ]は｛ほぼ｝終[お]わった。", vi: "Công trình gần như đã xong." },
-        { w: "すべて", pos: "adv", lv: "N3", m: "tất cả", pair: "全部[ぜんぶ]", pm: "toàn bộ", ex: "宿題[しゅくだい]は｛すべて｝終[お]わりました。", vi: "Bài tập đã làm xong tất cả." },
-        { w: "直[ただ]ちに", pos: "adv", lv: "N3", m: "ngay lập tức (văn viết)", pair: "すぐに", pm: "ngay lập tức", ex: "火事[かじ]のときは、｛直[ただ]ちに｝建物[たてもの]の外[そと]に出[で]てください。", vi: "Khi có hỏa hoạn hãy lập tức ra khỏi tòa nhà." },
+        { w: "すべて", pos: "adv", lv: "N3", m: "tất cả", pair: "全部[ぜんぶ]", pm: "toàn bộ", syn: "all", ex: "宿題[しゅくだい]は｛すべて｝終[お]わりました。", vi: "Bài tập đã làm xong tất cả." },
+        { w: "直[ただ]ちに", pos: "adv", lv: "N3", m: "ngay lập tức (văn viết)", pair: "すぐに", pm: "ngay lập tức", syn: "soon", ex: "火事[かじ]のときは、｛直[ただ]ちに｝建物[たてもの]の外[そと]に出[で]てください。", vi: "Khi có hỏa hoạn hãy lập tức ra khỏi tòa nhà." },
         { w: "やはり", pos: "adv", lv: "N3", m: "quả nhiên, đúng như dự đoán", pair: "思[おも]ったとおり", pm: "đúng như đã nghĩ", ex: "｛やはり｝彼[かれ]は来[こ]なかった。", vi: "Quả nhiên anh ta không đến." },
         { w: "非常[ひじょう]に", pos: "adv", lv: "N3", m: "vô cùng, rất", pair: "とても", pm: "rất", ex: "今日[きょう]は｛非常[ひじょう]に｝寒[さむ]い。", vi: "Hôm nay vô cùng lạnh." },
         { w: "実[じつ]は", pos: "adv", lv: "N3", m: "thật ra là", pair: "本当[ほんとう]は", pm: "sự thật là", ex: "｛実[じつ]は｝、来月[らいげつ]結婚[けっこん]するんです。", vi: "Thật ra tháng sau tôi kết hôn." },
@@ -40,7 +41,18 @@ window.N3_TOPIC = {
         { w: "こっそり", pos: "adv", lv: "N3", m: "lén lút", pair: "人[ひと]に知[し]られないように", pm: "để không ai biết", ex: "授業中[じゅぎょうちゅう]に｛こっそり｝お菓子[かし]を食[た]べた。", vi: "Lén ăn bánh kẹo trong giờ học." },
         { w: "しばらく", pos: "adv", lv: "N4", m: "một lúc, một thời gian", pair: "少[すこ]しの間[あいだ]", pm: "một khoảng thời gian ngắn", ex: "｛しばらく｝お待[ま]ちください。", vi: "Xin vui lòng đợi một lát." },
         { w: "さっき", pos: "adv", lv: "N4", m: "lúc nãy", pair: "少[すこ]し前[まえ]に", pm: "cách đây không lâu", ex: "｛さっき｝田中[たなか]さんから電話[でんわ]がありました。", vi: "Lúc nãy có điện thoại từ anh Tanaka." },
-        { w: "ずっと", pos: "adv", lv: "N4", m: "suốt", pair: "長[なが]い間[あいだ]", pm: "trong thời gian dài", ex: "駅[えき]で一時間[いちじかん]｛ずっと｝友達[ともだち]を待[ま]っていた。", vi: "Tôi đã đợi bạn ở ga suốt một tiếng." }
+        { w: "ずっと", pos: "adv", lv: "N4", m: "suốt", pair: "長[なが]い間[あいだ]", pm: "trong thời gian dài", ex: "駅[えき]で一時間[いちじかん]｛ずっと｝友達[ともだち]を待[ま]っていた。", vi: "Tôi đã đợi bạn ở ga suốt một tiếng." },
+        { w: "たちまち", pos: "adv", lv: "N3", m: "trong chốc lát, ngay tức thì", pair: "すぐに", pm: "ngay lập tức", syn: "soon", alt: ["急[きゅう]に", "突然[とつぜん]"], ex: "新[あたら]しいゲームは｛たちまち｝売[う]り切[き]れた。", vi: "Trò chơi mới bán hết ngay tức thì." },
+        { w: "間[ま]もなく", pos: "adv", lv: "N3", m: "chẳng bao lâu nữa, sắp", pair: "もうすぐ", pm: "sắp sửa", syn: "soon", ex: "｛間[ま]もなく｝電車[でんしゃ]が参[まい]ります。", vi: "Tàu sắp đến." },
+        { w: "ようやく", pos: "adv", lv: "N3", m: "cuối cùng thì, mãi mới", pair: "やっと", pm: "cuối cùng, mãi mới", ex: "三時間[さんじかん]待[ま]って、｛ようやく｝順番[じゅんばん]が来[き]た。", vi: "Đợi ba tiếng, mãi mới đến lượt." },
+        { w: "相変[あいか]わらず", pos: "adv", lv: "N3", m: "vẫn như mọi khi, vẫn như cũ", pair: "前[まえ]と同[おな]じで", pm: "giống như trước", ex: "兄[あに]は｛相変[あいか]わらず｝忙[いそが]しそうだ。", vi: "Anh trai tôi vẫn bận rộn như mọi khi." },
+        { w: "偶然[ぐうぜん]", pos: "adv", lv: "N3", m: "tình cờ, ngẫu nhiên", pair: "たまたま", pm: "tình cờ", ex: "駅[えき]で｛偶然[ぐうぜん]｝昔[むかし]の友達[ともだち]に会[あ]った。", vi: "Tôi tình cờ gặp bạn cũ ở ga.", note: "Bẫy: **偶然 ≈ たまたま** (tình cờ) ≠ **たまに** (thỉnh thoảng); 偶然 ≠ 突然." },
+        { w: "一度[いちど]に", pos: "adv", lv: "N3", m: "cùng một lúc", pair: "同時[どうじ]に", pm: "đồng thời", ex: "そんなにたくさんの仕事[しごと]は｛一度[いちど]に｝できない。", vi: "Nhiều việc như thế thì không thể làm cùng một lúc được.", note: "Bẫy: 一度に (cùng lúc) ≠ もう一度 (lần nữa)." },
+        { w: "決[けっ]して", pos: "adv", lv: "N3", m: "tuyệt đối (không) (+ phủ định)", pair: "絶対[ぜったい]に", pm: "tuyệt đối", ex: "このことは｛決[けっ]して｝誰[だれ]にも言[い]わないでください。", vi: "Chuyện này tuyệt đối đừng nói với ai." },
+        { w: "とっくに", pos: "adv", lv: "N3", m: "từ lâu rồi, đã sớm", pair: "ずっと前[まえ]に", pm: "từ rất lâu trước", ex: "急[いそ]いで行[い]ったが、授業[じゅぎょう]は｛とっくに｝始[はじ]まっていた。", vi: "Tôi vội đi nhưng giờ học đã bắt đầu từ lâu rồi." },
+        { w: "普段[ふだん]", pos: "adv", lv: "N3", m: "thường ngày, bình thường", pair: "いつも", pm: "lúc nào cũng, thường", ex: "｛普段[ふだん]｝は自転車[じてんしゃ]で会社[かいしゃ]に行[い]っている。", vi: "Thường ngày tôi đi làm bằng xe đạp." },
+        { w: "あらゆる", pos: "exp", lv: "N3", m: "mọi, tất cả các", pair: "全部[ぜんぶ]の", pm: "tất cả các", syn: "all", ex: "｛あらゆる｝方法[ほうほう]を試[ため]したが、うまくいかなかった。", vi: "Tôi đã thử mọi cách nhưng không thành.", note: "Liên thể từ (連体詞) – luôn đứng trước danh từ." },
+        { w: "きちんと", pos: "adv", lv: "N3", m: "đàng hoàng, nghiêm chỉnh, đều đặn", pair: "ちゃんと", pm: "đàng hoàng, cẩn thận", ex: "毎朝[まいあさ]、｛きちんと｝朝[あさ]ご飯[はん]を食[た]べている。", vi: "Sáng nào tôi cũng ăn sáng đàng hoàng." }
       ]
     },
     {
@@ -55,20 +67,29 @@ window.N3_TOPIC = {
         { w: "賢[かしこ]い", pos: "i", lv: "N3", m: "thông minh", pair: "頭[あたま]がいい", pm: "thông minh, sáng dạ", ex: "この犬[いぬ]はとても｛賢[かしこ]い｝。", vi: "Con chó này rất khôn." },
         { w: "おとなしい", pos: "i", lv: "N3", m: "hiền, trầm tính", pair: "静[しず]か", pm: "yên lặng, trầm", ex: "あの子[こ]はとても｛おとなしい｝。", vi: "Đứa bé đó rất hiền lành, ít nói." },
         { w: "退屈[たいくつ]", pos: "na", lv: "N3", m: "chán, buồn tẻ", pair: "つまらない", pm: "chán, vô vị", ex: "この映画[えいが]は｛退屈[たいくつ]｝だった。", vi: "Bộ phim này thật tẻ nhạt." },
-        { w: "不安[ふあん]", pos: "na", lv: "N3", m: "bất an, lo lắng", pair: "心配[しんぱい]", pm: "lo lắng", ex: "一人[ひとり]で外国[がいこく]へ行[い]くのは｛不安[ふあん]｝だ。", vi: "Đi nước ngoài một mình thấy bất an." },
+        { w: "不安[ふあん]", pos: "na", lv: "N3", m: "bất an, lo lắng", pair: "心配[しんぱい]", pm: "lo lắng", syn: "worry", ex: "一人[ひとり]で外国[がいこく]へ行[い]くのは｛不安[ふあん]｝だ。", vi: "Đi nước ngoài một mình thấy bất an." },
         { w: "危険[きけん]", pos: "na", lv: "N4", m: "nguy hiểm", pair: "危[あぶ]ない", pm: "nguy hiểm", ex: "夜[よる]、一人[ひとり]で歩[ある]くのは｛危険[きけん]｝です。", vi: "Đi bộ một mình ban đêm thì nguy hiểm." },
         { w: "平気[へいき]", pos: "na", lv: "N3", m: "không sao, bình thản", pair: "大丈夫[だいじょうぶ]", pm: "không sao", ex: "少[すこ]しくらい寒[さむ]くても｛平気[へいき]｝です。", vi: "Lạnh một chút tôi cũng không sao." },
         { w: "新鮮[しんせん]", pos: "na", lv: "N3", m: "tươi", pair: "新[あたら]しい", pm: "mới, tươi", ex: "この店[みせ]の魚[さかな]はいつも｛新鮮[しんせん]｝だ。", vi: "Cá ở cửa hàng này lúc nào cũng tươi." },
         { w: "地味[じみ]", pos: "na", lv: "N3", m: "giản dị, không nổi", pair: "目立[めだ]たない", pm: "không nổi bật", ex: "彼女[かのじょ]はいつも｛地味[じみ]｝な服[ふく]を着[き]ている。", vi: "Cô ấy lúc nào cũng mặc đồ giản dị." },
         { w: "慎重[しんちょう]", pos: "na", lv: "N3", m: "thận trọng", pair: "よく注意[ちゅうい]して", pm: "chú ý kỹ", ex: "雪[ゆき]の日[ひ]は｛慎重[しんちょう]｝に運転[うんてん]してください。", vi: "Ngày tuyết rơi hãy lái xe thận trọng." },
         { w: "必死[ひっし]", pos: "na", lv: "N3", m: "liều mạng, dốc hết sức", pair: "一生懸命[いっしょうけんめい]", pm: "hết sức mình", ex: "合格[ごうかく]するために｛必死[ひっし]｝に勉強[べんきょう]した。", vi: "Tôi học dốc sức để thi đỗ." },
-        { w: "不思議[ふしぎ]", pos: "na", lv: "N3", m: "kỳ lạ, khó hiểu", pair: "変[へん]", pm: "lạ", ex: "夜中[よなか]に｛不思議[ふしぎ]｝な音[おと]が聞[き]こえた。", vi: "Nửa đêm nghe thấy tiếng động lạ." },
-        { w: "単純[たんじゅん]", pos: "na", lv: "N3", m: "đơn giản", pair: "簡単[かんたん]", pm: "đơn giản, dễ", ex: "この問題[もんだい]は｛単純[たんじゅん]｝だ。", vi: "Vấn đề này đơn giản." },
+        { w: "不思議[ふしぎ]", pos: "na", lv: "N3", m: "kỳ lạ, khó hiểu", pair: "変[へん]", pm: "lạ", syn: "strange", ex: "夜中[よなか]に｛不思議[ふしぎ]｝な音[おと]が聞[き]こえた。", vi: "Nửa đêm nghe thấy tiếng động lạ." },
+        { w: "単純[たんじゅん]", pos: "na", lv: "N3", syn: "easy", m: "đơn giản", pair: "簡単[かんたん]", pm: "đơn giản, dễ", ex: "この問題[もんだい]は｛単純[たんじゅん]｝だ。", vi: "Vấn đề này đơn giản." },
         { w: "苦手[にがて]", pos: "na", lv: "N4", m: "kém, không giỏi", pair: "得意[とくい]ではない", pm: "không giỏi", ex: "私[わたし]は人前[ひとまえ]で話[はな]すのが｛苦手[にがて]｝だ。", vi: "Tôi kém khoản nói trước đám đông." },
-        { w: "楽[らく]", pos: "na", lv: "N3", m: "nhàn, nhẹ nhàng", pair: "大変[たいへん]ではない", pm: "không vất vả", ex: "新[あたら]しい仕事[しごと]は前[まえ]より｛楽[らく]｝だ。", vi: "Công việc mới nhàn hơn trước." },
+        { w: "楽[らく]", pos: "na", lv: "N3", syn: "easy", m: "nhàn, nhẹ nhàng", pair: "大変[たいへん]ではない", pm: "không vất vả", ex: "新[あたら]しい仕事[しごと]は前[まえ]より｛楽[らく]｝だ。", vi: "Công việc mới nhàn hơn trước." },
         { w: "確[たし]か", pos: "na", lv: "N3", m: "chắc chắn, đáng tin", pair: "間違[まちが]いない", pm: "không sai", ex: "その情報[じょうほう]は｛確[たし]か｝だ。", vi: "Thông tin đó chính xác." },
         { w: "適当[てきとう]", pos: "na", lv: "N3", m: "thích hợp", pair: "ちょうどいい", pm: "vừa phải, phù hợp", ex: "｛適当[てきとう]｝な大[おお]きさの箱[はこ]を探[さが]している。", vi: "Tôi đang tìm hộp có kích cỡ phù hợp.", note: "Khẩu ngữ, 適当 còn có nghĩa \"qua loa, tùy tiện\" (適当に答える)." },
-        { w: "細[こま]かい", pos: "i", lv: "N3", m: "chi tiết, tỉ mỉ", pair: "詳[くわ]しい", pm: "chi tiết, tường tận", ex: "｛細[こま]かい｝説明[せつめい]は後[あと]でします。", vi: "Giải thích chi tiết tôi sẽ nói sau." }
+        { w: "細[こま]かい", pos: "i", lv: "N3", m: "chi tiết, tỉ mỉ", pair: "詳[くわ]しい", pm: "chi tiết, tường tận", ex: "｛細[こま]かい｝説明[せつめい]は後[あと]でします。", vi: "Giải thích chi tiết tôi sẽ nói sau." },
+        { w: "正直[しょうじき]", pos: "na", lv: "N3", m: "thật thà, trung thực", pair: "うそをつかない", pm: "không nói dối", ex: "彼[かれ]は｛正直[しょうじき]な｝人[ひと]だから、信用[しんよう]できる。", vi: "Anh ấy là người thật thà nên có thể tin được." },
+        { w: "そっくり", pos: "na", lv: "N3", m: "giống hệt", pair: "よく似[に]ている", pm: "rất giống", ex: "妹[いもうと]は母[はは]に｛そっくりだ｝。", vi: "Em gái tôi giống hệt mẹ." },
+        { w: "当然[とうぜん]", pos: "na", lv: "N3", m: "đương nhiên, lẽ đương nhiên", pair: "当[あ]たり前[まえ]・もちろん", pm: "đương nhiên", ex: "人[ひと]に迷惑[めいわく]をかけたら、謝[あやま]るのは｛当然[とうぜん]｝だ。", vi: "Làm phiền người khác thì xin lỗi là đương nhiên." },
+        { w: "貴重[きちょう]", pos: "na", lv: "N3", m: "quý giá", pair: "大切[たいせつ]な", pm: "quan trọng, quý", ex: "留学[りゅうがく]は｛貴重[きちょう]な｝経験[けいけん]になった。", vi: "Du học đã trở thành một trải nghiệm quý giá." },
+        { w: "意外[いがい]", pos: "na", lv: "N3", m: "bất ngờ, ngoài dự đoán", pair: "思[おも]ったより", pm: "hơn mình nghĩ", ex: "今日[きょう]のテストは｛意外[いがい]に｝簡単[かんたん]だった。", vi: "Bài kiểm tra hôm nay dễ bất ngờ.", note: "Bẫy: 意外に ≈ 思ったより (ngược với dự đoán) ≠ やはり ≈ 思ったとおり." },
+        { w: "豊[ゆた]か", pos: "na", lv: "N3", m: "phong phú, giàu có", pair: "たくさんある", pm: "có nhiều", ex: "この国[くに]は自然[しぜん]が｛豊[ゆた]かだ｝。", vi: "Đất nước này thiên nhiên phong phú." },
+        { w: "怪[あや]しい", pos: "i", lv: "N3", m: "đáng ngờ, khả nghi", pair: "変[へん]な", pm: "lạ, kỳ quặc", syn: "strange", ex: "家[いえ]の前[まえ]に｛怪[あや]しい｝男[おとこ]が立[た]っている。", vi: "Có một gã đàn ông khả nghi đứng trước nhà." },
+        { w: "激[はげ]しい", pos: "i", lv: "N3", m: "dữ dội, mãnh liệt", pair: "とても強[つよ]い", pm: "rất mạnh", ex: "｛激[はげ]しい｝雨[あめ]で電車[でんしゃ]が止[と]まった。", vi: "Vì mưa dữ dội nên tàu ngừng chạy." },
+        { w: "清潔[せいけつ]", pos: "na", lv: "N3", m: "sạch sẽ, vệ sinh", pair: "きれい", pm: "sạch", ex: "この店[みせ]のトイレはいつも｛清潔[せいけつ]｝だ。", vi: "Nhà vệ sinh của quán này lúc nào cũng sạch sẽ." }
       ]
     },
     {
@@ -77,24 +98,25 @@ window.N3_TOPIC = {
       tips: [
         "**Hán ↔ thuần Nhật** là cặp ra nhiều nhất: 帰宅する ≈ 家に帰る, 欠席する ≈ 休む, 回復する ≈ よくなる.",
         "Từ cảm xúc tượng thái: **ほっとする ≈ 安心する**, **がっかりする ≈ 残念に思う**, **びっくりする ≈ 驚く**.",
-        "**慌てて ≈ 急いで** (thể て làm trạng ngữ) – rất hay gặp."
+        "**慌てて ≈ 急いで** (thể て làm trạng ngữ) – rất hay gặp.",
+        "Cùng đọc たずねる: **訪ねる ≈ 訪問する** (đến thăm) / **尋ねる ≈ 質問する** (hỏi) – xem trợ từ: 〜を訪ねる (nơi chốn) / 〜に尋ねる (người)."
       ],
       items: [
         { w: "驚[おどろ]く", pos: "v", lv: "N3", m: "ngạc nhiên", pair: "びっくりする", pm: "giật mình, ngạc nhiên", ex: "急[きゅう]に大[おお]きな音[おと]がして｛驚[おどろ]いた｝。", vi: "Đột nhiên có tiếng động lớn làm tôi giật mình." },
         { w: "間違[まちが]える", pos: "v", lv: "N4", m: "nhầm, sai", pair: "ミスする", pm: "mắc lỗi", ex: "計算[けいさん]を｛間違[まちが]えて｝しまった。", vi: "Tôi lỡ tính sai." },
         { w: "片付[かたづ]ける", pos: "v", lv: "N4", m: "dọn dẹp", pair: "整理[せいり]する", pm: "sắp xếp gọn gàng", ex: "机[つくえ]の上[うえ]を｛片付[かたづ]けて｝ください。", vi: "Hãy dọn dẹp mặt bàn." },
         { w: "怒[おこ]る", pos: "v", lv: "N4", m: "giận, nổi cáu", pair: "腹[はら]を立[た]てる", pm: "nổi giận", syn: "angry", ex: "約束[やくそく]を破[やぶ]ったので、友達[ともだち]が｛怒[おこ]った｝。", vi: "Vì tôi thất hứa nên bạn tôi nổi giận." },
-        { w: "叱[しか]る", pos: "v", lv: "N3", m: "mắng, la rầy", pair: "注意[ちゅうい]する", pm: "nhắc nhở, khiển trách", ex: "宿題[しゅくだい]を忘[わす]れて、先生[せんせい]に｛叱[しか]られた｝。", vi: "Quên bài tập nên bị thầy mắng." },
+        { w: "叱[しか]る", pos: "v", lv: "N3", syn: "chuui", m: "mắng, la rầy", pair: "注意[ちゅうい]する", pm: "nhắc nhở, khiển trách", ex: "宿題[しゅくだい]を忘[わす]れて、先生[せんせい]に｛叱[しか]られた｝。", vi: "Quên bài tập nên bị thầy mắng." },
         { w: "確[たし]かめる", pos: "v", lv: "N3", m: "xác nhận, kiểm tra", pair: "確認[かくにん]する", pm: "xác nhận", ex: "出[で]かける前[まえ]に、鍵[かぎ]を閉[し]めたか｛確[たし]かめた｝。", vi: "Trước khi ra ngoài tôi kiểm tra đã khóa cửa chưa." },
         { w: "頼[たの]む", pos: "v", lv: "N4", m: "nhờ", pair: "お願[ねが]いする", pm: "nhờ, xin", syn: "request", ex: "友達[ともだち]に引[ひ]っ越[こ]しの手伝[てつだ]いを｛頼[たの]んだ｝。", vi: "Tôi nhờ bạn giúp chuyển nhà." },
         { w: "注文[ちゅうもん]する", pos: "v", lv: "N3", m: "gọi món, đặt hàng", pair: "頼[たの]む", pm: "gọi (món)", syn: "request", ex: "レストランでカレーを｛注文[ちゅうもん]した｝。", vi: "Tôi gọi món cà ri ở nhà hàng." },
         { w: "黙[だま]る", pos: "v", lv: "N3", m: "im lặng", pair: "何[なに]も言[い]わない", pm: "không nói gì", ex: "彼[かれ]は｛黙[だま]って｝部屋[へや]を出[で]て行[い]った。", vi: "Anh ấy im lặng ra khỏi phòng." },
         { w: "謝[あやま]る", pos: "v", lv: "N4", m: "xin lỗi", pair: "わびる", pm: "tạ lỗi", ex: "遅[おく]れたことを先生[せんせい]に｛謝[あやま]った｝。", vi: "Tôi xin lỗi thầy vì đến muộn." },
         { w: "慌[あわ]てる", pos: "v", lv: "N3", m: "cuống, vội vàng", pair: "急[いそ]いで", pm: "vội vàng (làm gì)", ex: "寝坊[ねぼう]して、｛慌[あわ]てて｝家[いえ]を出[で]た。", vi: "Ngủ quên nên cuống cuồng ra khỏi nhà.", note: "Dạng hay ra: **慌てて〜する ≈ 急いで〜する**." },
-        { w: "済[す]む", pos: "v", lv: "N3", m: "xong, kết thúc", pair: "終[お]わる", pm: "kết thúc", ex: "仕事[しごと]が思[おも]ったより早[はや]く｛済[す]んだ｝。", vi: "Công việc xong sớm hơn dự kiến." },
+        { w: "済[す]む", pos: "v", lv: "N3", m: "xong, kết thúc", pair: "終[お]わる", pm: "kết thúc", syn: "finish", ex: "仕事[しごと]が思[おも]ったより早[はや]く｛済[す]んだ｝。", vi: "Công việc xong sớm hơn dự kiến." },
         { w: "中止[ちゅうし]する", pos: "v", lv: "N3", m: "hủy, đình chỉ", pair: "やめる", pm: "thôi, hủy", ex: "雨[あめ]のため、試合[しあい]を｛中止[ちゅうし]した｝。", vi: "Vì mưa nên đã hủy trận đấu." },
         { w: "延期[えんき]する", pos: "v", lv: "N3", m: "hoãn lại", pair: "日[ひ]にちを遅[おく]らせる", pm: "lùi ngày", ex: "台風[たいふう]で旅行[りょこう]を｛延期[えんき]した｝。", vi: "Hoãn chuyến du lịch vì bão." },
-        { w: "協力[きょうりょく]する", pos: "v", lv: "N3", m: "hợp tác", pair: "力[ちから]を合[あ]わせる", pm: "chung sức", ex: "みんなで｛協力[きょうりょく]して｝パーティーの準備[じゅんび]をした。", vi: "Mọi người cùng hợp tác chuẩn bị bữa tiệc." },
+        { w: "協力[きょうりょく]する", pos: "v", lv: "N3", m: "hợp tác", pair: "力[ちから]を合[あ]わせる", pm: "chung sức", syn: "help", ex: "みんなで｛協力[きょうりょく]して｝パーティーの準備[じゅんび]をした。", vi: "Mọi người cùng hợp tác chuẩn bị bữa tiệc." },
         { w: "迷[まよ]う", pos: "v", lv: "N3", m: "phân vân; lạc (đường)", pair: "どうするか決[き]められない", pm: "không quyết định được", ex: "赤[あか]と青[あお]、どちらを買[か]うか｛迷[まよ]って｝いる。", vi: "Tôi đang phân vân mua cái đỏ hay xanh." },
         { w: "断[ことわ]る", pos: "v", lv: "N3", m: "từ chối", pair: "引[ひ]き受[う]けない", pm: "không nhận lời", ex: "忙[いそが]しかったので、友達[ともだち]の頼[たの]みを｛断[ことわ]った｝。", vi: "Vì bận nên tôi từ chối lời nhờ của bạn." },
         { w: "修理[しゅうり]する", pos: "v", lv: "N3", m: "sửa chữa", pair: "直[なお]す", pm: "sửa", ex: "壊[こわ]れた自転車[じてんしゃ]を｛修理[しゅうり]した｝。", vi: "Tôi sửa chiếc xe đạp hỏng." },
@@ -104,7 +126,17 @@ window.N3_TOPIC = {
         { w: "欠席[けっせき]する", pos: "v", lv: "N3", m: "vắng mặt", pair: "休[やす]む", pm: "nghỉ", ex: "風邪[かぜ]で会議[かいぎ]を｛欠席[けっせき]した｝。", vi: "Tôi vắng họp vì bị cảm." },
         { w: "ほっとする", pos: "v", lv: "N3", m: "nhẹ nhõm", pair: "安心[あんしん]する", pm: "yên tâm", ex: "試験[しけん]に合格[ごうかく]して｛ほっとした｝。", vi: "Đỗ kỳ thi tôi thấy nhẹ nhõm." },
         { w: "がっかりする", pos: "v", lv: "N3", m: "thất vọng", pair: "残念[ざんねん]に思[おも]う", pm: "thấy tiếc", ex: "旅行[りょこう]が中止[ちゅうし]になって｛がっかりした｝。", vi: "Chuyến du lịch bị hủy nên tôi thất vọng." },
-        { w: "増[ふ]える", pos: "v", lv: "N4", m: "tăng", pair: "多[おお]くなる", pm: "nhiều lên", ex: "最近[さいきん]、外国人[がいこくじん]の観光客[かんこうきゃく]が｛増[ふ]えた｝。", vi: "Gần đây khách du lịch nước ngoài tăng lên." }
+        { w: "増[ふ]える", pos: "v", lv: "N4", m: "tăng", pair: "多[おお]くなる", pm: "nhiều lên", ex: "最近[さいきん]、外国人[がいこくじん]の観光客[かんこうきゃく]が｛増[ふ]えた｝。", vi: "Gần đây khách du lịch nước ngoài tăng lên." },
+        { w: "訪[たず]ねる", pos: "v", lv: "N3", m: "đến thăm", pair: "訪問[ほうもん]する", pm: "thăm, viếng thăm", ex: "週末[しゅうまつ]、先生[せんせい]のお宅[たく]を｛訪[たず]ねた｝。", vi: "Cuối tuần tôi đến thăm nhà thầy." },
+        { w: "尋[たず]ねる", pos: "v", lv: "N3", m: "hỏi", pair: "質問[しつもん]する", pm: "hỏi, đặt câu hỏi", ex: "子[こ]どもに「空[そら]はどうして青[あお]いの？」と｛尋[たず]ねられた｝。", vi: "Tôi bị con hỏi: \"Sao bầu trời lại màu xanh?\"" },
+        { w: "済[す]ませる", pos: "v", lv: "N3", m: "làm xong, giải quyết xong", pair: "終[お]える", pm: "làm xong", syn: "finish", ex: "出[で]かける前[まえ]に宿題[しゅくだい]を｛済[す]ませた｝。", vi: "Tôi làm xong bài tập trước khi ra ngoài." },
+        { w: "戻[もど]す", pos: "v", lv: "N3", m: "trả lại (chỗ cũ)", pair: "元[もと]の場所[ばしょ]に置[お]く", pm: "để lại chỗ cũ", ex: "使[つか]ったはさみは｛戻[もど]して｝おいてください。", vi: "Kéo dùng xong thì hãy để lại chỗ cũ." },
+        { w: "往復[おうふく]する", pos: "v", lv: "N3", m: "đi khứ hồi, đi rồi về", pair: "行[い]って帰[かえ]る", pm: "đi rồi về", ex: "家[いえ]から駅[えき]まで歩[ある]いて｛往復[おうふく]する｝と、三十分[さんじゅっぷん]かかる。", vi: "Đi bộ từ nhà ra ga rồi về mất 30 phút." },
+        { w: "ぶつかる", pos: "v", lv: "N3", m: "va vào, đâm vào", pair: "当[あ]たる", pm: "trúng, chạm vào", ex: "飛[と]んできたボールが頭[あたま]に｛ぶつかった｝。", vi: "Quả bóng bay tới va vào đầu tôi." },
+        { w: "譲[ゆず]る", pos: "v", lv: "N3", m: "nhường, để lại cho", pair: "あげる", pm: "cho, tặng", ex: "使[つか]わなくなった自転車[じてんしゃ]を弟[おとうと]に｛譲[ゆず]った｝。", vi: "Tôi để lại chiếc xe đạp không dùng nữa cho em trai." },
+        { w: "間[ま]に合[あ]う", pos: "v", lv: "N3", m: "kịp (giờ)", pair: "遅[おく]れない", pm: "không bị trễ", ex: "走[はし]ったので、最終[さいしゅう]電車[でんしゃ]に｛間[ま]に合[あ]った｝。", vi: "Nhờ chạy nên tôi kịp chuyến tàu cuối." },
+        { w: "減[へ]る", pos: "v", lv: "N4", m: "giảm", pair: "少[すく]なくなる", pm: "ít đi", ex: "この町[まち]は若[わか]い人[ひと]が｛減[へ]って｝きた。", vi: "Thị trấn này người trẻ ngày càng ít đi." },
+        { w: "学[まな]ぶ", pos: "v", lv: "N3", m: "học", pair: "勉強[べんきょう]する", pm: "học", ex: "大学[だいがく]で経済[けいざい]を｛学[まな]んだ｝。", vi: "Tôi đã học kinh tế ở đại học." }
       ]
     },
     {
@@ -116,7 +148,7 @@ window.N3_TOPIC = {
       ],
       items: [
         { w: "用事[ようじ]", pos: "n", lv: "N4", m: "việc bận", pair: "しなければならないこと", pm: "việc phải làm", ex: "今日[きょう]は｛用事[ようじ]｝があるので、早[はや]く帰[かえ]ります。", vi: "Hôm nay có việc bận nên tôi về sớm." },
-        { w: "原因[げんいん]", pos: "n", lv: "N3", m: "nguyên nhân", pair: "理由[りゆう]", pm: "lý do", ex: "警察[けいさつ]が事故[じこ]の｛原因[げんいん]｝を調[しら]べている。", vi: "Cảnh sát đang điều tra nguyên nhân tai nạn." },
+        { w: "原因[げんいん]", pos: "n", lv: "N3", m: "nguyên nhân", pair: "理由[りゆう]", pm: "lý do", syn: "cause", ex: "警察[けいさつ]が事故[じこ]の｛原因[げんいん]｝を調[しら]べている。", vi: "Cảnh sát đang điều tra nguyên nhân tai nạn." },
         { w: "支度[したく]", pos: "n", lv: "N3", m: "sự chuẩn bị", pair: "準備[じゅんび]", pm: "chuẩn bị", ex: "母[はは]は夕食[ゆうしょく]の｛支度[したく]｝をしている。", vi: "Mẹ đang chuẩn bị bữa tối." },
         { w: "日程[にってい]", pos: "n", lv: "N3", m: "lịch trình", pair: "スケジュール", pm: "lịch trình", ex: "旅行[りょこう]の｛日程[にってい]｝が決[き]まった。", vi: "Lịch trình chuyến đi đã được quyết định." },
         { w: "方法[ほうほう]", pos: "n", lv: "N3", m: "phương pháp", pair: "やり方[かた]", pm: "cách làm", ex: "いい勉強[べんきょう]の｛方法[ほうほう]｝を教[おし]えてください。", vi: "Hãy chỉ cho tôi phương pháp học tốt." },
@@ -135,7 +167,15 @@ window.N3_TOPIC = {
         { w: "スピード", pos: "n", lv: "N3", m: "tốc độ", pair: "速[はや]さ", pm: "độ nhanh", ex: "車[くるま]の｛スピード｝を落[お]としてください。", vi: "Hãy giảm tốc độ xe." },
         { w: "アドバイス", pos: "n", lv: "N3", m: "lời khuyên", pair: "助言[じょげん]", pm: "lời khuyên", ex: "先輩[せんぱい]から｛アドバイス｝をもらった。", vi: "Tôi nhận được lời khuyên từ đàn anh." },
         { w: "トレーニング", pos: "n", lv: "N3", m: "tập luyện", pair: "練習[れんしゅう]", pm: "luyện tập", ex: "毎朝[まいあさ]、｛トレーニング｝をしている。", vi: "Sáng nào tôi cũng tập luyện." },
-        { w: "プラン", pos: "n", lv: "N3", m: "kế hoạch", pair: "計画[けいかく]", pm: "kế hoạch", ex: "夏休[なつやす]みの｛プラン｝を立[た]てた。", vi: "Tôi đã lên kế hoạch cho kỳ nghỉ hè." }
+        { w: "プラン", pos: "n", lv: "N3", m: "kế hoạch", pair: "計画[けいかく]", pm: "kế hoạch", ex: "夏休[なつやす]みの｛プラン｝を立[た]てた。", vi: "Tôi đã lên kế hoạch cho kỳ nghỉ hè." },
+        { w: "きっかけ", pos: "n", lv: "N3", m: "cơ duyên, động lực ban đầu", pair: "理由[りゆう]", pm: "lý do", syn: "cause", ex: "日本語[にほんご]を勉強[べんきょう]し始[はじ]めた｛きっかけ｝はアニメです。", vi: "Lý do tôi bắt đầu học tiếng Nhật là anime." },
+        { w: "素人[しろうと]", pos: "n", lv: "N3", m: "người nghiệp dư, không chuyên", pair: "専門家[せんもんか]ではない人[ひと]", pm: "người không phải chuyên gia", ex: "これは｛素人[しろうと]｝でもおいしい料理[りょうり]が作[つく]れる本[ほん]だ。", vi: "Đây là cuốn sách giúp cả người không chuyên cũng nấu được món ngon." },
+        { w: "日中[にっちゅう]", pos: "n", lv: "N3", m: "ban ngày", pair: "昼間[ひるま]", pm: "ban ngày", ex: "｛日中[にっちゅう]｝は暖[あたた]かいが、夜[よる]は寒[さむ]い。", vi: "Ban ngày thì ấm nhưng ban đêm lạnh." },
+        { w: "現在[げんざい]", pos: "n", lv: "N3", m: "hiện tại, hiện nay", pair: "今[いま]", pm: "bây giờ", ex: "｛現在[げんざい]｝、東京[とうきょう]に住[す]んでいます。", vi: "Hiện tại tôi đang sống ở Tokyo." },
+        { w: "習慣[しゅうかん]", pos: "n", lv: "N3", m: "thói quen", pair: "いつもすること", pm: "việc lúc nào cũng làm", ex: "毎朝[まいあさ]散歩[さんぽ]するのが私[わたし]の｛習慣[しゅうかん]｝だ。", vi: "Đi dạo mỗi sáng là thói quen của tôi." },
+        { w: "将来[しょうらい]", pos: "n", lv: "N4", m: "tương lai", pair: "これから先[さき]", pm: "từ nay về sau", ex: "｛将来[しょうらい]｝は医者[いしゃ]になりたい。", vi: "Tương lai tôi muốn trở thành bác sĩ." },
+        { w: "メッセージ", pos: "n", lv: "N3", m: "lời nhắn", pair: "伝言[でんごん]", pm: "lời nhắn", ex: "留守[るす]だったので、｛メッセージ｝を残[のこ]した。", vi: "Vì không có nhà nên tôi để lại lời nhắn." },
+        { w: "ベテラン", pos: "n", lv: "N3", m: "người kỳ cựu, lão luyện", pair: "経験[けいけん]が長[なが]い人[ひと]", pm: "người nhiều năm kinh nghiệm", ex: "あの人[ひと]はこの仕事[しごと]の｛ベテラン｝だ。", vi: "Người đó là người lão luyện trong công việc này." }
       ]
     },
     {
@@ -149,7 +189,7 @@ window.N3_TOPIC = {
         { w: "腹[はら]が立[た]つ", pos: "exp", lv: "N3", m: "bực mình, tức giận", pair: "怒[おこ]る", pm: "giận", syn: "angry", ex: "彼[かれ]の失礼[しつれい]な態度[たいど]に｛腹[はら]が立[た]った｝。", vi: "Tôi bực mình vì thái độ thất lễ của anh ta." },
         { w: "頭[あたま]にくる", pos: "exp", lv: "N3", m: "nổi điên, phát cáu", pair: "怒[おこ]る", pm: "giận", syn: "angry", ex: "何度[なんど]言[い]っても聞[き]かないので、｛頭[あたま]にきた｝。", vi: "Nói bao lần không nghe nên tôi phát cáu." },
         { w: "気[き]に入[い]る", pos: "exp", lv: "N3", m: "thích, ưng ý", pair: "好[す]きになる", pm: "trở nên thích", ex: "このかばんがとても｛気[き]に入[い]った｝。", vi: "Tôi rất ưng cái túi này." },
-        { w: "気[き]をつける", pos: "exp", lv: "N4", m: "cẩn thận", pair: "注意[ちゅうい]する", pm: "chú ý", ex: "車[くるま]に｛気[き]をつけて｝ください。", vi: "Hãy cẩn thận xe cộ." },
+        { w: "気[き]をつける", pos: "exp", lv: "N4", syn: "chuui", m: "cẩn thận", pair: "注意[ちゅうい]する", pm: "chú ý", ex: "車[くるま]に｛気[き]をつけて｝ください。", vi: "Hãy cẩn thận xe cộ." },
         { w: "役[やく]に立[た]つ", pos: "exp", lv: "N3", m: "có ích", pair: "便利[べんり]", pm: "tiện lợi", ex: "この辞書[じしょ]はとても｛役[やく]に立[た]つ｝。", vi: "Cuốn từ điển này rất có ích." },
         { w: "手[て]に入[い]れる", pos: "exp", lv: "N3", m: "có được, kiếm được", pair: "自分[じぶん]のものにする", pm: "biến thành của mình", ex: "やっとコンサートのチケットを｛手[て]に入[い]れた｝。", vi: "Cuối cùng cũng kiếm được vé buổi hòa nhạc." },
         { w: "世話[せわ]をする", pos: "exp", lv: "N3", m: "chăm sóc", pair: "面倒[めんどう]を見[み]る", pm: "trông nom", ex: "旅行中[りょこうちゅう]、隣[となり]の人[ひと]が犬[いぬ]の｛世話[せわ]をして｝くれた。", vi: "Trong lúc tôi đi du lịch, hàng xóm đã chăm sóc con chó giúp." },
@@ -157,7 +197,10 @@ window.N3_TOPIC = {
         { w: "くたくた", pos: "exp", lv: "N3", m: "mệt lả", pair: "とても疲[つか]れている", pm: "rất mệt", ex: "一日中[いちにちじゅう]歩[ある]いて、｛くたくた｝だ。", vi: "Đi bộ cả ngày nên mệt lả." },
         { w: "ぺこぺこ", pos: "exp", lv: "N3", m: "(đói) cồn cào", pair: "とてもお腹[なか]がすいている", pm: "rất đói", ex: "朝[あさ]から何[なに]も食[た]べていないので、お腹[なか]が｛ぺこぺこ｝だ。", vi: "Từ sáng chưa ăn gì nên đói cồn cào." },
         { w: "ぺらぺら", pos: "exp", lv: "N3", m: "(nói) trôi chảy", pair: "上手[じょうず]に話[はな]せる", pm: "nói giỏi", ex: "彼[かれ]は英語[えいご]が｛ぺらぺら｝だ。", vi: "Anh ấy nói tiếng Anh trôi chảy." },
-        { w: "腕[うで]がいい", pos: "exp", lv: "N3", m: "tay nghề giỏi", pair: "上手[じょうず]", pm: "giỏi", ex: "あの店[みせ]のコックは｛腕[うで]がいい｝。", vi: "Đầu bếp quán đó tay nghề giỏi." }
+        { w: "腕[うで]がいい", pos: "exp", lv: "N3", m: "tay nghề giỏi", pair: "上手[じょうず]", pm: "giỏi", ex: "あの店[みせ]のコックは｛腕[うで]がいい｝。", vi: "Đầu bếp quán đó tay nghề giỏi." },
+        { w: "気[き]にする", pos: "exp", lv: "N3", m: "bận tâm, để ý", pair: "心配[しんぱい]する", pm: "lo lắng", syn: "worry", ex: "小[ちい]さな失敗[しっぱい]は｛気[き]にしない｝でください。", vi: "Đừng bận tâm về những thất bại nhỏ." },
+        { w: "目[め]が覚[さ]める", pos: "exp", lv: "N3", m: "tỉnh giấc", pair: "起[お]きる", pm: "thức dậy", ex: "今朝[けさ]は五時[ごじ]に｛目[め]が覚[さ]めた｝。", vi: "Sáng nay tôi tỉnh giấc lúc 5 giờ." },
+        { w: "手[て]を貸[か]す", pos: "exp", lv: "N3", m: "giúp một tay", pair: "手伝[てつだ]う", pm: "giúp đỡ", syn: "help", ex: "荷物[にもつ]が重[おも]いので、ちょっと｛手[て]を貸[か]して｝ください。", vi: "Hành lý nặng quá, giúp tôi một tay với." }
       ]
     }
   ],

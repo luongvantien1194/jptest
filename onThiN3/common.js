@@ -32,6 +32,7 @@
       var before = text.slice(last, m.index), rd = m[1];
       var i = before.length;
       while (i > 0 && isKanji(before[i - 1])) i--;
+      if (i < before.length) while (i > 0 && /[0-9０-９]/.test(before[i - 1])) i--; // 1日[ついたち]: số + kanji cùng 1 cách đọc
       var base = before.slice(i);
       if (!base) {
         var j = before.length;
@@ -94,8 +95,56 @@
     return this.set.has(id);
   };
 
+  // --- Đọc to tiếng Nhật (Web Speech API) ---
+  // Chữ có furigana 漢字[かな] được đọc theo phần kana để đúng cách đọc.
+  var ttsVoice = null;
+  function ttsPickVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [], best = null;
+      vs.forEach(function (v) {
+        if (!/^ja/i.test(v.lang)) return;
+        // Ưu tiên giọng tự nhiên (Google/Microsoft Online/Kyoko/O-ren)
+        var score = /google|natural|online|kyoko|o-ren|nanami|haruka/i.test(v.name) ? 2 : 1;
+        if (!best || score > best.s) best = { v: v, s: score };
+      });
+      ttsVoice = best ? best.v : null;
+    } catch (e) { ttsVoice = null; }
+  }
+  function ttsOk() { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined"; }
+  if (ttsOk()) {
+    ttsPickVoice();
+    try { window.speechSynthesis.addEventListener("voiceschanged", ttsPickVoice); } catch (e) { }
+  }
+  function sayText(raw) {
+    return String(raw || "").replace(/<[^>]+>/g, "").replace(/([0-9０-９]*[一-鿿々〆ヶ]+)\[([^\]]*)\]/g, "$2")
+      .replace(/[｛｝［］\[\]（）()]/g, "").replace(/[〜～~]/g, "").replace(/\s+/g, " ").trim();
+  }
+  function ttsRate() { var r = Number(load("n3_tts_rate", 1)); return r > 0 ? r : 1; }
+  function say(raw, rate) {
+    if (!ttsOk()) { alert("Trình duyệt này không hỗ trợ đọc to (Web Speech API)."); return; }
+    var t = sayText(raw);
+    if (!t) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = "ja-JP";
+    if (ttsVoice) u.voice = ttsVoice;
+    u.rate = rate || ttsRate();
+    window.speechSynthesis.speak(u);
+  }
+  function stopSay() { try { if (ttsOk()) window.speechSynthesis.cancel(); } catch (e) { } }
+  // Nút 🔊 ở bất cứ đâu: <button data-say="câu cần đọc">
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-say]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    say(b.getAttribute("data-say"), Number(b.getAttribute("data-rate")) || 0);
+  }, true);
+  function sayBtn(raw, label) {
+    return '<button type="button" class="say-btn" data-say="' + esc(raw) + '" title="Nghe" aria-label="Nghe">' + (label || "🔊") + "</button>";
+  }
+
   // --- Quiz dùng chung ---
-  // questions: [{kind, q (html), options: [html], answer: index, explain (html)}]
+  // questions: [{kind, q (html), options: [html], answer: index, explain (html), say?: câu đọc tự động, qText?: html hiện ở danh sách câu sai}]
   function Quiz(modalEl, opts) {
     this.el = modalEl;
     this.body = modalEl.querySelector(".modal__body");
@@ -121,6 +170,7 @@
   };
 
   Quiz.prototype.close = function () {
+    stopSay();
     this.el.classList.remove("modal--open");
     document.body.style.overflow = "";
   };
@@ -130,6 +180,10 @@
     var html = '<div class="quiz__count">' + esc(this.title) + " · Câu " + (this.i + 1) + "/" + this.qs.length +
       " · Đúng " + this.score + "</div>";
     html += '<div class="quiz__kind">' + esc(q.kind) + "</div>";
+    if (q.say) {
+      html += '<div class="quiz__listen">' + sayBtn(q.say, "🔊 Nghe lại") +
+        '<button type="button" class="say-btn" data-say="' + esc(q.say) + '" data-rate="0.75">🐢 Chậm</button></div>';
+    }
     html += '<div class="quiz__q jp">' + q.q + "</div>";
     html += '<div class="quiz__opts">';
     q.options.forEach(function (o, idx) {
@@ -145,6 +199,7 @@
       b.addEventListener("click", function () { self.pick(Number(b.getAttribute("data-i"))); });
     });
     this.body.querySelector(".quiz__next").addEventListener("click", function () { self.next(); });
+    if (q.say) setTimeout(function () { say(q.say); }, 250); else stopSay();
   };
 
   Quiz.prototype.pick = function (idx) {
@@ -173,7 +228,7 @@
     if (this.wrong.length) {
       html += '<ol class="wrong-list">';
       this.wrong.forEach(function (q) {
-        html += "<li><span class='jp'>" + q.q.replace(/class="big"/g, "") + "</span> → <b class='jp'>" + q.options[q.answer] + "</b></li>";
+        html += "<li><span class='jp'>" + (q.qText || q.q).replace(/class="big"/g, "") + "</span> → <b class='jp'>" + q.options[q.answer] + "</b></li>";
       });
       html += "</ol>";
     }
@@ -241,9 +296,43 @@
   }
 
   // ---------- Ghi nhớ vị trí đọc ----------
-  // Lưu "điểm neo": phần tử [data-anchor] sâu nhất đang nằm ở mép dưới header + độ lệch,
-  // kèm dữ liệu trang (tab, các cụm đang mở) do extra() trả về.
-  // Không lưu scrollY thô vì chiều cao trang đổi khi mở/đóng cụm hoặc khi font tải xong.
+  // Lưu "điểm neo" = MỤC đang đọc (phần tử [data-anchor] sâu nhất nằm ở mép trên vùng nội dung) + độ lệch nhỏ,
+  // kèm chuỗi mục cha (vd. nhóm chứa từ) để khi mục con bị ẩn (nhóm thu gọn, lọc "ẩn đã thuộc") thì về đúng nhóm.
+  // Không lưu scrollY: chiều cao trang đổi khi mở/đóng nhóm, đổi cỡ chữ, tải font… → vị trí theo pixel sẽ lệch.
+  function shown(el) { return !!el && el.getClientRects().length > 0 && !el.closest(".modal"); }
+
+  // Trang mẹo/hướng dẫn (.guide) là văn bản dài → tự gắn neo cho các tiêu đề mục h2/h3
+  function autoAnchors() {
+    var hs = document.querySelectorAll(".guide h2:not([data-anchor]), .guide h3:not([data-anchor])");
+    for (var i = 0; i < hs.length; i++) hs[i].setAttribute("data-anchor", "h:" + hs[i].textContent.trim().slice(0, 50));
+  }
+
+  function anchorChain(el) {
+    var ids = [], p = el.parentElement && el.parentElement.closest("[data-anchor]");
+    while (p) { ids.push(p.getAttribute("data-anchor")); p = p.parentElement && p.parentElement.closest("[data-anchor]"); }
+    return ids;
+  }
+
+  function findAnchor(rec) {
+    if (!rec || !rec.id) return null;
+    autoAnchors();
+    var ids = [rec.id].concat(rec.up || []);
+    for (var i = 0; i < ids.length; i++) {
+      var el = document.querySelector('[data-anchor="' + String(ids[i]).replace(/["\\]/g, "\\$&") + '"]');
+      if (shown(el)) return { el: el, off: i === 0 ? (rec.off || 0) : 0 };
+    }
+    return null;
+  }
+
+  // Cuộn sao cho el nằm ở mép trên vùng nội dung (lệch off px). Header không dính nên mép trên đổi theo vị trí cuộn
+  // → tính lại 2 lần cho khớp.
+  function placeAnchor(el, off) {
+    for (var k = 0; k < 2; k++) {
+      var y = el.getBoundingClientRect().top + window.scrollY - headerLine() + (off || 0);
+      window.scrollTo(0, Math.max(0, y));
+    }
+  }
+
   function ScrollMemory(key, extra) {
     var self = this;
     this.key = key;
@@ -261,23 +350,40 @@
     document.addEventListener("visibilitychange", function () { if (document.hidden && !self.lock) self.save(); });
   }
 
+  // Mục đang đọc: phần tử neo sâu nhất cắt mép trên; nếu mép trên rơi vào khe giữa 2 mục → lấy mục ngay bên dưới
   ScrollMemory.prototype.anchor = function () {
-    var line = headerLine() + 1, best = null;
+    autoAnchors();
+    var line = headerLine() + 1, best = null, below = null;
     var list = document.querySelectorAll("[data-anchor]");
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
-      if (!el.offsetParent || el.closest(".modal")) continue;
+      if (!shown(el)) continue;
       var r = el.getBoundingClientRect();
       if (r.top <= line && r.bottom > line) best = { el: el, top: r.top };
+      else if (!below && r.top > line) below = { el: el, top: r.top };
     }
-    return best;
+    return best || below;
+  };
+
+  ScrollMemory.prototype.record = function () {
+    var a = this.anchor();
+    return a ? { id: a.el.getAttribute("data-anchor"), off: Math.round(headerLine() - a.top), up: anchorChain(a.el) } : null;
   };
 
   ScrollMemory.prototype.save = function () {
-    var a = this.anchor(), st = this.extra() || {};
-    st.y = window.scrollY;
-    st.a = a ? { id: a.el.getAttribute("data-anchor"), off: headerLine() - a.top } : null;
+    var st = this.extra() || {};
+    st.a = this.record();
+    st.y = st.a ? 0 : window.scrollY; // chỉ dùng scrollY khi trang không có mục neo nào
     save(this.key, st);
+  };
+
+  // Chạy fn (mở/thu tất cả, lọc, đổi cỡ chữ…) mà vẫn giữ nguyên mục đang đọc trên màn hình
+  ScrollMemory.prototype.keep = function (fn) {
+    var rec = this.record();
+    fn();
+    var f = findAnchor(rec);
+    if (f) placeAnchor(f.el, f.off);
+    if (!this.lock) this.save();
   };
 
   // Gọi sau khi trang đã render xong theo trạng thái đã lưu
@@ -291,9 +397,9 @@
     });
     function go() {
       if (userMoved) return;
-      var el = s.a ? document.querySelector('[data-anchor="' + String(s.a.id).replace(/["\\]/g, "\\$&") + '"]') : null;
-      var y = el ? el.getBoundingClientRect().top + window.scrollY - headerLine() + (s.a.off || 0) : (s.y || 0);
-      window.scrollTo(0, Math.max(0, y));
+      var f = findAnchor(s.a);
+      if (f) placeAnchor(f.el, f.off);
+      else if (!s.a) window.scrollTo(0, Math.max(0, s.y || 0));
     }
     this.lock = true;
     go();
@@ -316,7 +422,7 @@
 
   root.N3 = {
     esc: esc, ruby: ruby, plain: plain, shuffle: shuffle, sample: sample,
-    load: load, save: save, KnownSet: KnownSet, Quiz: Quiz, isKanji: isKanji, addToTop: addToTop,
+    load: load, save: save, KnownSet: KnownSet, Quiz: Quiz, say: say, stopSay: stopSay, sayBtn: sayBtn, ttsOk: ttsOk, isKanji: isKanji, addToTop: addToTop,
     toast: toast, headerLine: headerLine, scrollToEl: scrollToEl, flash: flash, ScrollMemory: ScrollMemory
   };
 })(window);

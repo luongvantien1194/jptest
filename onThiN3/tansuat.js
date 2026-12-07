@@ -79,7 +79,8 @@ window.N3_TOPIC = {
       tips: [
         "**相変わらず** = vẫn như xưa (không đổi) – hay ra 言い換え: ≈ **前と同じで**.",
         "**再び** = もう一度 (văn viết); **次々に** = lần lượt cái này đến cái khác; **絶えず** = không ngừng.",
-        "**ずっと** có 2 nghĩa: suốt (ずっと雨だった) và hơn hẳn (こっちのほうがずっと安い)."
+        "**ずっと** có 2 nghĩa: suốt (ずっと雨だった) và hơn hẳn (こっちのほうがずっと安い).",
+        "**改めて** có 2 nghĩa: \"để dịp khác / lại lần nữa\" (また改めて伺います) và \"(nhận ra) một lần nữa, càng thấm thía\" (改めて家族の大切さを感じた)."
       ],
       items: [
         { w: "ずっと", pos: "adv", lv: "N4", m: "suốt, liên tục; (so sánh) hơn hẳn", syn: "continuous", ex: "昨日[きのう]は朝[あさ]から晩[ばん]まで、｛ずっと｝雨[あめ]が降[ふ]っていた。", vi: "Hôm qua mưa suốt từ sáng đến tối.", dis: ["めったに", "たまに", "さっき"] },
@@ -91,7 +92,8 @@ window.N3_TOPIC = {
         { w: "絶[た]えず", pos: "adv", lv: "N2", m: "không ngừng, liên tục", ex: "この川[かわ]の水[みず]は｛絶[た]えず｝流[なが]れている。", vi: "Nước con sông này chảy không ngừng.", dis: ["たまに", "めったに", "一度も"] },
         { w: "〜おきに", pos: "suf", lv: "N3", m: "cách… một (cách quãng)", ex: "この薬[くすり]は六時間[ろくじかん]｛おきに｝飲[の]んでください。", vi: "Thuốc này hãy uống cách 6 tiếng một lần.", dis: ["ばかり", "だらけ", "ずつ"], note: "**1日おき** = cách 1 ngày (2 ngày 1 lần) ≠ **1日ごと** (mỗi ngày)." },
         { w: "〜ごとに", pos: "suf", lv: "N3", m: "mỗi…, cứ mỗi…", ex: "オリンピックは四年[よねん]｛ごとに｝開[ひら]かれる。", vi: "Thế vận hội được tổ chức 4 năm một lần.", dis: ["ばかり", "ずつ", "だらけ"], note: "**4年おき** về lý thuyết là 5 năm 1 lần → đề thi hay bẫy chỗ này." },
-        { w: "〜たびに", pos: "suf", lv: "N3", m: "mỗi lần… thì (luôn)", ex: "この歌[うた]を聞[き]く｛たびに｝、故郷[ふるさと]を思[おも]い出[だ]す。", vi: "Mỗi lần nghe bài hát này tôi lại nhớ quê.", dis: ["とたん", "最中", "ばかり"], note: "Ngữ pháp N3 #26. **Vる / Nの + たびに**." }
+        { w: "〜たびに", pos: "suf", lv: "N3", m: "mỗi lần… thì (luôn)", ex: "この歌[うた]を聞[き]く｛たびに｝、故郷[ふるさと]を思[おも]い出[だ]す。", vi: "Mỗi lần nghe bài hát này tôi lại nhớ quê.", dis: ["とたん", "最中", "ばかり"], note: "Ngữ pháp N3 #26. **Vる / Nの + たびに**." },
+        { w: "改[あらた]めて", pos: "adv", lv: "N3", m: "lại (vào dịp khác); một lần nữa, càng thấm thía", ex: "今日[きょう]は時間[じかん]がないので、また｛改[あらた]めて｝ご連絡[れんらく]します。", vi: "Hôm nay không có thời gian nên tôi sẽ liên lạc lại sau.", dis: ["さっき", "とっくに", "めったに"] }
       ]
     },
     {
@@ -116,11 +118,13 @@ window.N3_TOPIC = {
         { w: "ようやく", pos: "adv", lv: "N3", m: "cuối cùng cũng (sau thời gian dài) ≈ やっと", syn: "finally", ex: "三時間[さんじかん]並[なら]んで、｛ようやく｝チケットが買[か]えた。", vi: "Xếp hàng 3 tiếng, cuối cùng cũng mua được vé.", dis: ["そろそろ", "さっそく", "いまだに"] },
         { w: "とうとう", pos: "adv", lv: "N3", m: "rốt cuộc, cuối cùng (tốt hoặc xấu) ≈ ついに", syn: "finally", ex: "一時間[いちじかん]待[ま]ったが、彼[かれ]は｛とうとう｝来[こ]なかった。", vi: "Đợi một tiếng, rốt cuộc anh ta vẫn không đến.", dis: ["そろそろ", "さっそく", "いよいよ"], note: "Câu kết quả xấu (来なかった) → không dùng やっと/ようやく." },
         { w: "さっそく", pos: "adv", lv: "N3", m: "ngay lập tức (早速)", ex: "新[あたら]しいパソコンが届[とど]いたので、｛さっそく｝使[つか]ってみた。", vi: "Máy tính mới vừa giao tới nên tôi dùng thử ngay.", dis: ["いまだに", "そろそろ", "めったに"] },
-        { w: "いまだに", pos: "adv", lv: "N2", m: "đến giờ vẫn (未だに)", ex: "十年前[じゅうねんまえ]の事件[じけん]だが、犯人[はんにん]は｛いまだに｝見[み]つかっていない。", vi: "Vụ án từ 10 năm trước mà đến giờ vẫn chưa tìm ra thủ phạm.", dis: ["さっそく", "そろそろ", "とうとう"] },
-        { w: "すでに", pos: "adv", lv: "N3", m: "đã… rồi (= もう, văn viết)", ex: "駅[えき]に着[つ]いたときには、電車[でんしゃ]は｛すでに｝出[で]てしまっていた。", vi: "Khi tôi đến ga thì tàu đã chạy mất rồi.", dis: ["そろそろ", "いよいよ", "いまだに"] },
+        { w: "いまだに", pos: "adv", lv: "N2", m: "đến giờ vẫn (未だに)", syn: "still", ex: "十年前[じゅうねんまえ]の事件[じけん]だが、犯人[はんにん]は｛いまだに｝見[み]つかっていない。", vi: "Vụ án từ 10 năm trước mà đến giờ vẫn chưa tìm ra thủ phạm.", dis: ["さっそく", "そろそろ", "とうとう"] },
+        { w: "すでに", pos: "adv", lv: "N3", m: "đã… rồi (= もう, văn viết)", syn: "already", ex: "駅[えき]に着[つ]いたときには、電車[でんしゃ]は｛すでに｝出[で]てしまっていた。", vi: "Khi tôi đến ga thì tàu đã chạy mất rồi.", dis: ["そろそろ", "いよいよ", "いまだに"] },
         { w: "今[いま]にも", pos: "adv", lv: "N3", m: "sắp sửa, chực (+そうだ)", ex: "空[そら]が暗[くら]くなって、｛今[いま]にも｝雨[あめ]が降[ふ]りそうだ。", vi: "Trời tối sầm, chực đổ mưa.", dis: ["すでに", "さっき", "とうとう"] },
-        { w: "しばらく", pos: "adv", lv: "N4", m: "một lúc, một thời gian", ex: "担当者[たんとうしゃ]が参[まい]りますので、｛しばらく｝お待[ま]ちください。", vi: "Người phụ trách sẽ đến, xin vui lòng đợi một lát.", dis: ["さっき", "とうとう", "すでに"] },
-        { w: "いつの間[ま]にか", pos: "adv", lv: "N3", m: "lúc nào không hay", ex: "本[ほん]を読[よ]んでいたら、｛いつの間[ま]にか｝寝[ね]てしまった。", vi: "Đang đọc sách thì ngủ quên lúc nào không hay.", dis: ["さっそく", "そろそろ", "いよいよ"] }
+        { w: "しばらく", pos: "adv", lv: "N4", m: "một lúc, một thời gian", syn: "forawhile", ex: "担当者[たんとうしゃ]が参[まい]りますので、｛しばらく｝お待[ま]ちください。", vi: "Người phụ trách sẽ đến, xin vui lòng đợi một lát.", dis: ["さっき", "とうとう", "すでに"] },
+        { w: "いつの間[ま]にか", pos: "adv", lv: "N3", m: "lúc nào không hay", ex: "本[ほん]を読[よ]んでいたら、｛いつの間[ま]にか｝寝[ね]てしまった。", vi: "Đang đọc sách thì ngủ quên lúc nào không hay.", dis: ["さっそく", "そろそろ", "いよいよ"] },
+        { w: "やっと", pos: "adv", lv: "N4", m: "cuối cùng cũng, mãi mới (kết quả mong muốn) ≈ ようやく", syn: "finally", ex: "何度[なんど]も失敗[しっぱい]したが、｛やっと｝運転免許[うんてんめんきょ]が取[と]れた。", vi: "Trượt nhiều lần nhưng cuối cùng tôi cũng lấy được bằng lái.", dis: ["そろそろ", "今にも", "二度と"] },
+        { w: "ついに", pos: "adv", lv: "N3", m: "cuối cùng, rốt cuộc (sau quá trình dài; tốt hoặc xấu) ≈ とうとう", syn: "finally", ex: "十年[じゅうねん]かけた研究[けんきゅう]が、｛ついに｝完成[かんせい]した。", vi: "Công trình nghiên cứu mất mười năm cuối cùng đã hoàn thành.", dis: ["そろそろ", "めったに", "今にも"] }
       ]
     },
     {
@@ -137,7 +141,109 @@ window.N3_TOPIC = {
         { w: "少[すこ]しずつ", pos: "adv", lv: "N4", m: "từng chút một", syn: "gradually", ex: "毎日[まいにち]練習[れんしゅう]して、｛少[すこ]しずつ｝話[はな]せるようになった。", vi: "Luyện tập mỗi ngày nên tôi dần nói được từng chút một.", dis: ["一度も", "めったに", "二度と"] },
         { w: "どんどん", pos: "adv", lv: "N3", m: "nhanh chóng, ào ào, liên tục", syn: "rapid", ex: "練習[れんしゅう]を始[はじ]めてから、彼[かれ]は｛どんどん｝上手[じょうず]になっている。", vi: "Từ khi bắt đầu luyện tập, cậu ấy tiến bộ nhanh chóng.", dis: ["めったに", "ちっとも", "しばらく"] },
         { w: "ますます", pos: "adv", lv: "N3", m: "ngày càng, càng thêm", syn: "rapid", ex: "物価[ぶっか]が上[あ]がって、生活[せいかつ]が｛ますます｝苦[くる]しくなった。", vi: "Vật giá tăng, cuộc sống càng thêm khó khăn.", dis: ["めったに", "ちっとも", "さっそく"] },
-        { w: "急[きゅう]に", pos: "adv", lv: "N4", m: "đột nhiên, bất ngờ", pair: "だんだん", ex: "晴[は]れていたのに、｛急[きゅう]に｝雨[あめ]が降[ふ]り出[だ]した。", vi: "Đang nắng thì đột nhiên trời đổ mưa.", dis: ["めったに", "一度も", "二度と"] }
+        { w: "急[きゅう]に", pos: "adv", lv: "N4", m: "đột nhiên, bất ngờ", syn: "suddenly", pair: "だんだん", ex: "晴[は]れていたのに、｛急[きゅう]に｝雨[あめ]が降[ふ]り出[だ]した。", vi: "Đang nắng thì đột nhiên trời đổ mưa.", dis: ["めったに", "一度も", "二度と"] }
+      ]
+    },
+    {
+      title: "Quá khứ gần · tương lai gần (さっき・この間・そのうち・間もなく…)",
+      desc: "Chia theo **thì**: quá khứ gần (さっき・この間・先日・最近) đi với **〜た / 〜ている**; tương lai (もうすぐ・間もなく・近いうちに・そのうち・いずれ・これから・今後) đi với **thể từ điển / ý chí / 〜ます**. Nhìn đuôi câu là loại được một nửa đáp án.",
+      compare: [
+        ["さっき", "lúc nãy (vài phút ~ vài giờ trước, khẩu ngữ)", "さっき電話[でんわ]があった"],
+        ["この間[あいだ] / 先日[せんじつ]", "hôm trước, mấy hôm trước (先日: lịch sự)", "先日[せんじつ]はどうも"],
+        ["最近[さいきん] / このごろ", "gần đây, dạo này (このごろ: chỉ trạng thái kéo dài)", "このごろ寒[さむ]い"],
+        ["もうすぐ / 間[ま]もなく", "sắp (間もなく: trang trọng, thông báo)", "間[ま]もなく発車[はっしゃ]します"],
+        ["近[ちか]いうちに / そのうち / いずれ", "nay mai / rồi sẽ / sớm muộn gì cũng (mốc mơ hồ)", "近[ちか]いうちに会[あ]おう"],
+        ["これから / 今後[こんご]", "từ giờ trở đi (今後: trang trọng)", "今後[こんご]気[き]をつけます"]
+      ],
+      tips: [
+        "**最近** dùng được cho 1 sự kiện (最近、結婚した); **このごろ** chỉ dùng cho trạng thái / thói quen kéo dài (このごろよく眠れない) → ×このごろ結婚した.",
+        "**さっき** là khẩu ngữ; văn lịch sự dùng **先ほど** (先ほどはどうも).",
+        "**近いうちに** = trong vài ngày tới (gần, khá chắc); **そのうち / いずれ** = \"rồi sẽ\", không rõ lúc nào.",
+        "Bẫy: trong văn kể chuyện quá khứ, **そのうち** = \"một lúc sau\" (待っていると、そのうち雨が降ってきた) và **〜て間もなく** = \"không lâu sau khi\"."
+      ],
+      items: [
+        { w: "さっき", pos: "adv", lv: "N4", m: "lúc nãy, vừa nãy", ex: "｛さっき｝田中[たなか]さんから電話[でんわ]がありましたよ。", vi: "Lúc nãy có điện thoại của anh Tanaka đấy.", dis: ["近いうちに", "もうすぐ", "これから"], note: "Cách nói lịch sự: **先ほど**." },
+        { w: "この間[あいだ]", pos: "n", lv: "N4", m: "hôm trước, mấy hôm trước (khẩu ngữ)", syn: "theotherday", ex: "｛この間[あいだ]｝貸[か]した本[ほん]、もう読[よ]んだ？", vi: "Cuốn sách hôm trước tớ cho mượn, cậu đọc xong chưa?", dis: ["いずれ", "近いうちに", "今後"] },
+        { w: "先日[せんじつ]", pos: "n", lv: "N3", m: "hôm trước, mấy hôm trước (lịch sự)", syn: "theotherday", ex: "｛先日[せんじつ]｝はお忙[いそが]しいところ、ありがとうございました。", vi: "Cảm ơn anh/chị hôm trước đã dành thời gian dù đang bận.", dis: ["今後", "いずれ", "近いうちに"] },
+        { w: "最近[さいきん]", pos: "n", lv: "N4", m: "gần đây, dạo này", syn: "lately", ex: "｛最近[さいきん]｝、駅[えき]の前[まえ]に新[あたら]しいスーパーができた。", vi: "Gần đây trước ga mới mở một siêu thị.", dis: ["いずれ", "今後", "もうすぐ"], note: "Dùng được cho sự kiện 1 lần (〜た); **このごろ** thì không." },
+        { w: "このごろ", pos: "n", lv: "N3", m: "dạo này (trạng thái, thói quen kéo dài)", syn: "lately", ex: "｛このごろ｝仕事[しごと]が忙[いそが]しくて、ゆっくり寝[ね]る時間[じかん]がない。", vi: "Dạo này công việc bận, chẳng có thời gian ngủ cho thoải mái.", dis: ["さっき", "とっくに", "そろそろ"], note: "×このごろ結婚した (sự kiện 1 lần) → dùng **最近**." },
+        { w: "もうすぐ", pos: "adv", lv: "N4", m: "sắp, sắp sửa", syn: "soon", ex: "｛もうすぐ｝夏休[なつやす]みだから、旅行[りょこう]の計画[けいかく]を立[た]てよう。", vi: "Sắp nghỉ hè rồi, lên kế hoạch du lịch thôi.", dis: ["さっき", "先日", "以前"] },
+        { w: "間[ま]もなく", pos: "adv", lv: "N3", m: "sắp, chẳng mấy chốc (trang trọng)", syn: "soon", ex: "｛間[ま]もなく｝一番線[いちばんせん]に電車[でんしゃ]が参[まい]ります。", vi: "Tàu sắp vào sân ga số 1.", dis: ["さっき", "とっくに", "この間"], note: "Câu thông báo ở ga, sân bay. Kể quá khứ: **〜て間もなく** = không lâu sau khi." },
+        { w: "近[ちか]いうちに", pos: "exp", lv: "N3", m: "nay mai, trong ít hôm nữa", syn: "someday", ex: "｛近[ちか]いうちに｝、またみんなで集[あつ]まりましょう。", vi: "Nay mai cả nhóm lại tụ tập nhé.", dis: ["さっき", "この間", "とっくに"] },
+        { w: "そのうち", pos: "adv", lv: "N3", m: "rồi sẽ, chẳng bao lâu nữa (không rõ lúc nào)", syn: "someday", ex: "今[いま]はわからなくても、｛そのうち｝わかるようになるよ。", vi: "Bây giờ chưa hiểu thì rồi cũng sẽ hiểu thôi.", dis: ["さっき", "先日", "とっくに"] },
+        { w: "いずれ", pos: "adv", lv: "N3", m: "rồi sẽ, sớm muộn gì cũng", syn: "someday", ex: "隠[かく]していても、本当[ほんとう]のことは｛いずれ｝わかるだろう。", vi: "Dù có giấu thì sớm muộn gì sự thật cũng sẽ lộ ra.", dis: ["さっき", "先日", "当時"], note: "Văn viết còn có nghĩa \"cái nào\": いずれの場合も = trong trường hợp nào cũng." },
+        { w: "これから", pos: "adv", lv: "N4", m: "từ bây giờ, sắp (làm gì)", syn: "fromnow", ex: "｛これから｝出[で]かけるので、後[あと]で電話[でんわ]します。", vi: "Giờ tôi chuẩn bị ra ngoài nên lát nữa tôi sẽ gọi lại.", dis: ["さっき", "とっくに", "以前"] },
+        { w: "今後[こんご]", pos: "n", lv: "N3", m: "từ nay về sau, sau này (trang trọng)", syn: "fromnow", ex: "ご迷惑[めいわく]をおかけしました。｛今後[こんご]｝は十分[じゅうぶん]注意[ちゅうい]いたします。", vi: "Tôi đã gây phiền phức. Từ nay về sau tôi sẽ hết sức chú ý.", dis: ["先日", "当時", "以前"] }
+      ]
+    },
+    {
+      title: "Đột ngột · ngay lập tức (突然・いきなり・たちまち・すぐに)",
+      desc: "**Đột ngột, không báo trước**: 急に・突然・いきなり; **ngay lập tức**: すぐに・さっそく・たちまち. Nhóm này đi với **câu khẳng định**, khi kể chuyện thường ở thì quá khứ.",
+      compare: [
+        ["急[きゅう]に / 突然[とつぜん]", "đột nhiên (突然: bất ngờ hoàn toàn, mạnh hơn)", "突然[とつぜん]停電[ていでん]した"],
+        ["いきなり", "bỗng dưng, chẳng nói chẳng rằng (bỏ qua bước thông thường)", "いきなり怒[おこ]り出[だ]す"],
+        ["すぐに", "ngay, liền (dùng cả quá khứ lẫn tương lai, nhờ vả)", "すぐに来[き]てください"],
+        ["さっそく", "ngay (làm việc vừa nhận được / vừa nghe được)", "さっそく試[ため]す"],
+        ["たちまち", "trong chớp mắt (kết quả xảy ra rất nhanh)", "たちまち売[う]り切[き]れた"]
+      ],
+      tips: [
+        "**たちまち** dùng cho sự việc xảy ra / thay đổi nhanh, **không dùng cho ý chí, nhờ vả**: ×たちまち来てください → すぐに来てください.",
+        "**さっそく** là hành động **có chủ ý** ngay sau khi nhận được gì đó (さっそく使ってみた); ×さっそく売り切れた.",
+        "**いきなり** nhấn mạnh \"không có bước chuẩn bị\": いきなり質問された, いきなり本番."
+      ],
+      items: [
+        { w: "突然[とつぜん]", pos: "adv", lv: "N3", m: "đột nhiên, bất thình lình", syn: "suddenly", ex: "会議中[かいぎちゅう]に、｛突然[とつぜん]｝電気[でんき]が消[き]えた。", vi: "Đang họp thì đột nhiên mất điện.", dis: ["めったに", "これから", "二度と"] },
+        { w: "いきなり", pos: "adv", lv: "N3", m: "bỗng dưng, đột ngột (không báo trước)", syn: "suddenly", ex: "知[し]らない人[ひと]に｛いきなり｝話[はな]しかけられて、びっくりした。", vi: "Bị một người lạ bất ngờ bắt chuyện nên tôi giật mình.", dis: ["めったに", "とっくに", "そろそろ"] },
+        { w: "たちまち", pos: "adv", lv: "N3", m: "ngay lập tức, trong chớp mắt", syn: "instantly", ex: "新[あたら]しいゲームは発売[はつばい]されると、｛たちまち｝売[う]り切[き]れた。", vi: "Trò chơi mới vừa bán ra là hết hàng trong chớp mắt.", dis: ["めったに", "そろそろ", "いまだに"] },
+        { w: "すぐに", pos: "adv", lv: "N4", m: "ngay, liền", syn: "instantly", ex: "熱[ねつ]があるなら、｛すぐに｝病院[びょういん]へ行[い]ったほうがいい。", vi: "Nếu bị sốt thì nên đi bệnh viện ngay.", dis: ["めったに", "とっくに", "さっき"] }
+      ]
+    },
+    {
+      title: "Trước đây · hồi đó · tạm thời · cả đời (以前・当時・当分・一時…)",
+      desc: "Mốc **trong quá khứ** (以前・当時), **từ trước đến nay** (今まで) và **khoảng thời gian** (当分・一時・一生). Chú ý thì: 以前・当時・一時 thường đi với quá khứ; 当分・一生 hướng về tương lai.",
+      compare: [
+        ["以前[いぜん]", "trước đây (chung chung)", "以前[いぜん]ここは公園[こうえん]だった"],
+        ["当時[とうじ]", "hồi đó (mốc quá khứ đã nói tới)", "当時[とうじ]はまだ学生[がくせい]だった"],
+        ["今[いま]まで", "từ trước đến giờ (+ 〜た / 〜たことがない)", "今[いま]まで見[み]たことがない"],
+        ["当分[とうぶん]", "tạm thời, một thời gian (từ giờ trở đi)", "当分[とうぶん]休[やす]みます"],
+        ["一時[いちじ]", "có một dạo (đã qua) / tạm thời", "一時[いちじ]は危[あぶ]なかった"],
+        ["一生[いっしょう]", "cả đời, suốt đời", "一生[いっしょう]忘[わす]れない"]
+      ],
+      tips: [
+        "**当分** ≈ しばらく nhưng hướng về **tương lai** (当分の間, 当分雨は降らない); không dùng để kể việc đã xong.",
+        "**一時** có 2 nghĩa: \"có một dạo\" (一時は〜た) và \"tạm thời\" (一時停止, 晴れ一時雨). Đọc giống \"1 giờ\" (一時) – phân biệt bằng ngữ cảnh.",
+        "**当時** chỉ dùng khi mốc quá khứ đã rõ (hồi còn đi học, năm 2010…); **以前** = \"trước đây\" chung chung."
+      ],
+      items: [
+        { w: "以前[いぜん]", pos: "n", lv: "N3", m: "trước đây", syn: "formerly", ex: "｛以前[いぜん]｝はこの町[まち]にも映画館[えいがかん]があったが、今[いま]はない。", vi: "Trước đây thị trấn này cũng có rạp chiếu phim, nhưng giờ thì không còn.", dis: ["今後", "そのうち", "もうすぐ"] },
+        { w: "当時[とうじ]", pos: "n", lv: "N3", m: "hồi đó, lúc bấy giờ", syn: "formerly", ex: "私[わたし]は二十年前[にじゅうねんまえ]に来日[らいにち]した。｛当時[とうじ]｝は日本語[にほんご]が全然[ぜんぜん]話[はな]せなかった。", vi: "Tôi đến Nhật 20 năm trước. Hồi đó tôi hoàn toàn không nói được tiếng Nhật.", dis: ["今後", "近いうちに", "これから"] },
+        { w: "今[いま]まで", pos: "exp", lv: "N4", m: "từ trước đến nay, cho tới bây giờ", ex: "こんなにきれいな景色[けしき]は、｛今[いま]まで｝見[み]たことがない。", vi: "Cảnh đẹp thế này từ trước tới giờ tôi chưa từng thấy.", dis: ["これから", "今後", "そのうち"] },
+        { w: "当分[とうぶん]", pos: "adv", lv: "N3", m: "tạm thời, trong một thời gian (từ nay)", syn: "forawhile", ex: "足[あし]をけがしたので、｛当分[とうぶん]｝サッカーはできない。", vi: "Vì bị thương ở chân nên một thời gian tới tôi không chơi bóng đá được.", dis: ["さっき", "とっくに", "この間"] },
+        { w: "一時[いちじ]", pos: "n", lv: "N3", m: "có một dạo; tạm thời", ex: "祖父[そふ]は｛一時[いちじ]｝入院[にゅういん]していたが、今[いま]はすっかり元気[げんき]だ。", vi: "Ông tôi có một dạo phải nằm viện, nhưng giờ đã khỏe hẳn.", dis: ["今後", "いずれ", "二度と"] },
+        { w: "一生[いっしょう]", pos: "n", lv: "N3", m: "cả đời, suốt đời", ex: "先生[せんせい]に助[たす]けていただいたことは、｛一生[いっしょう]｝忘[わす]れません。", vi: "Việc thầy đã giúp đỡ, cả đời em sẽ không quên.", dis: ["さっき", "とっくに", "この間"] }
+      ]
+    },
+    {
+      title: "Đã – chưa (もう・まだ・とっくに・ちょうど)",
+      desc: "**もう + 〜た** = đã… rồi; **まだ + 〜ていない** = vẫn chưa; **とっくに** = đã… từ lâu rồi; **すでに** = もう (văn viết). Bẫy: もう / まだ đi với phủ định thì **đổi nghĩa**.",
+      compare: [
+        ["もう + 〜た", "đã… rồi", "もう食[た]べた"],
+        ["もう + 〜ない", "không… nữa", "もう食[た]べない"],
+        ["まだ + 〜ていない", "vẫn chưa", "まだ食[た]べていない"],
+        ["まだ + khẳng định", "vẫn còn", "まだ雨[あめ]が降[ふ]っている"],
+        ["とっくに", "đã… từ lâu rồi (khẩu ngữ, mạnh hơn もう)", "とっくに終[お]わった"],
+        ["ちょうど〜たところ", "vừa đúng lúc, vừa mới", "ちょうど今[いま]着[つ]いたところ"]
+      ],
+      tips: [
+        "Trả lời \"もう〜ましたか\": はい、もう〜ました / いいえ、**まだです** hoặc まだ〜ていません (×まだ〜ませんでした).",
+        "**とっくに** ≈ ずっと前に; thường đi với 〜た / 〜ている: とっくに知っている, とっくに終わった.",
+        "**いまだに** (nhóm Thời điểm & tiến trình) ≈ まだ nhưng nhấn mạnh \"đến giờ mà vẫn…\" (ý bất ngờ, bực bội)."
+      ],
+      items: [
+        { w: "もう", pos: "adv", lv: "N5", m: "đã… rồi; (+ない) không… nữa", syn: "already", ex: "宿題[しゅくだい]は｛もう｝終[お]わったから、遊[あそ]びに行[い]ってもいい？", vi: "Bài tập con làm xong rồi, con đi chơi được không?", dis: ["まだ", "いずれ", "これから"] },
+        { w: "まだ", pos: "adv", lv: "N5", m: "vẫn chưa (+ていない); vẫn còn", syn: "still", ex: "レポートは｛まだ｝書[か]き終[お]わっていない。", vi: "Bản báo cáo tôi vẫn chưa viết xong.", dis: ["とっくに", "さっき", "もう"] },
+        { w: "とっくに", pos: "adv", lv: "N3", m: "đã… từ lâu rồi", syn: "already", ex: "そんな話[はなし]は、みんな｛とっくに｝知[し]っているよ。", vi: "Chuyện đó mọi người biết từ lâu rồi.", dis: ["そのうち", "これから", "近いうちに"] },
+        { w: "ちょうど", pos: "adv", lv: "N4", m: "vừa đúng; vừa mới (〜たところ)", ex: "駅[えき]に着[つ]いたら、｛ちょうど｝電車[でんしゃ]が来[き]たところだった。", vi: "Tôi đến ga thì vừa đúng lúc tàu tới.", dis: ["とっくに", "そのうち", "めったに"] }
       ]
     }
   ],
@@ -146,7 +252,8 @@ window.N3_TOPIC = {
       "**Bước 1 – nhìn đuôi câu**: có **ない** → ưu tiên めったに・ほとんど・ちっとも・決して…; khẳng định → loại ngay nhóm đó.",
       "**Bước 2 – tìm từ khoá tần suất**: 毎日/毎朝 → いつも; 年に一度 → めったに/たまに; 毎日のように → しょっちゅう.",
       "**Bước 3 – xem kết quả tốt hay xấu**: kết quả xấu (来なかった) → とうとう, không phải やっと/ようやく.",
-      "**Bước 4 – xem đuôi đặc biệt**: 〜そうだ → 今にも; 〜たことがない → 一度も; 〜ないでください → 決して."
+      "**Bước 4 – xem đuôi đặc biệt**: 〜そうだ → 今にも; 〜たことがない → 一度も; 〜ないでください → 決して.",
+      "**Bước 5 – xem thì của câu**: 〜た → さっき・この間・先日・以前・当時; thể từ điển / 〜ましょう → そのうち・いずれ・近いうちに・これから・今後."
     ] },
     { h: "Cặp hay bị đánh tráo", li: [
       "**たまに (khẳng định) ↔ めったに (+ない)** – cùng tần suất thấp, khác cấu trúc.",

@@ -60,16 +60,14 @@ a { color: var(--primary); }
 
 .jp { font-family: var(--font-jp); }
 
-/* ---------- Header ---------- */
+/* ---------- Header ----------
+   Gọn & KHÔNG dính: cuộn xuống là header trôi đi, toàn bộ màn hình dành cho nội dung.
+   (Lên lại đầu trang bằng nút ↑ ở góc phải dưới.) */
 .top {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  background: var(--bg-card);
   border-bottom: 1px solid var(--border);
-  padding: max(10px, env(safe-area-inset-top)) 16px 10px;
+  padding: max(6px, env(safe-area-inset-top)) 14px 7px;
 }
 
 .top__row {
@@ -77,48 +75,57 @@ a { color: var(--primary); }
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .top__back {
+  flex: none;
   text-decoration: none;
-  font-size: 14px;
-  padding: 6px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 3px 9px;
   border-radius: 999px;
   border: 1px solid var(--border);
-  color: var(--text);
-  background: var(--bg-card);
+  color: var(--text-muted);
+  background: transparent;
+  white-space: nowrap;
 }
 
+.top__back:hover { color: var(--primary); border-color: var(--primary); }
+
 .top__title {
-  font-size: 18px;
+  font-size: 15.5px;
   font-weight: 700;
+  line-height: 1.35;
   margin: 0;
   flex: 1;
-  min-width: 140px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .top__title small {
   font-weight: 500;
   color: var(--text-muted);
-  font-size: 13px;
-  margin-left: 6px;
+  font-size: 12px;
+  margin-left: 4px;
 }
 
 .progress {
   max-width: 1100px;
-  margin: 8px auto 0;
+  margin: 5px auto 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 11px;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .progress__bar {
   flex: 1;
-  height: 6px;
+  height: 4px;
   background: var(--bg-soft);
   border-radius: 999px;
   overflow: hidden;
@@ -134,9 +141,9 @@ a { color: var(--primary); }
 /* ---------- Tabs / toolbar ---------- */
 .views {
   max-width: 1100px;
-  margin: 10px auto 0;
+  margin: 6px auto 0;
   display: flex;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -146,13 +153,16 @@ a { color: var(--primary); }
 .view-btn {
   flex: none;
   border: 1px solid var(--border);
-  background: var(--bg-card);
+  background: var(--bg);
   color: var(--text);
-  padding: 7px 14px;
+  padding: 4px 11px;
   border-radius: 999px;
-  font-size: 14px;
+  font-size: 13px;
+  line-height: 1.45;
   cursor: pointer;
 }
+
+.view-btn:hover { border-color: var(--primary); }
 
 .view-btn--active {
   background: var(--primary);
@@ -162,38 +172,56 @@ a { color: var(--primary); }
 
 html.theme-dark .view-btn--active { color: #1c1917; }
 
+/* Màn rộng: thanh tiến độ nằm cùng hàng với các tab → header chỉ còn 2 dòng mỏng */
+@media (min-width: 761px) {
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 260px);
+    column-gap: 18px;
+    align-items: center;
+    padding-left: max(14px, calc((100% - 1100px) / 2));
+    padding-right: max(14px, calc((100% - 1100px) / 2));
+  }
+  .top > * { max-width: none; margin-left: 0; margin-right: 0; }
+  .top__row { grid-column: 1 / -1; }
+  .views { grid-column: 1; grid-row: 2; }
+  .progress { grid-column: 2; grid-row: 2; margin-top: 6px; }
+}
+
 .wrap {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 14px 16px;
+  padding: 12px 14px;
 }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px 10px;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .search {
   flex: 1 1 220px;
   min-width: 0;
-  padding: 9px 12px;
-  border-radius: 10px;
+  padding: 7px 11px;
+  border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text);
-  font-size: 15px;
+  font-size: 14px;
 }
+
+.search:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
 
 .chip {
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text);
-  padding: 6px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -206,23 +234,23 @@ html.theme-dark .view-btn--active { color: #1c1917; }
 
 .chips {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 5px;
+  font-size: 12.5px;
   color: var(--text-muted);
   cursor: pointer;
   user-select: none;
-  padding: 4px 2px;
+  padding: 2px 0;
 }
 
-.toggle input { accent-color: var(--primary); width: 16px; height: 16px; }
+.toggle input { accent-color: var(--primary); width: 15px; height: 15px; margin: 0; }
 
 .btn {
   border: none;
@@ -245,7 +273,7 @@ html.theme-dark .btn { color: #1c1917; }
 
 html.theme-dark .btn--ghost { color: var(--text); }
 
-.btn--sm { padding: 5px 10px; font-size: 13px; font-weight: 500; }
+.btn--sm { padding: 3px 10px; font-size: 12.5px; font-weight: 500; border-radius: 8px; }
 
 .muted { color: var(--text-muted); }
 
@@ -261,7 +289,7 @@ html.theme-dark .btn--ghost { color: var(--text); }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   overflow: hidden;
 }
 
@@ -269,7 +297,7 @@ html.theme-dark .btn--ghost { color: var(--text); }
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 10px 13px;
   cursor: pointer;
 }
 
@@ -290,7 +318,7 @@ html.theme-dark .btn--ghost { color: var(--text); }
 
 .card__body {
   border-top: 1px dashed var(--border);
-  padding: 12px 14px 14px;
+  padding: 11px 13px 13px;
 }
 
 .card--collapsed .card__body { display: none; }
@@ -528,14 +556,15 @@ ruby rt { font-size: 0.55em; color: var(--text-muted); }
   right: 16px;
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 40;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text);
   box-shadow: var(--shadow);
-  font-size: 18px;
+  font-size: 16px;
+  opacity: 0.9;
   cursor: pointer;
 }
 
@@ -581,18 +610,46 @@ ruby rt { font-size: 0.55em; color: var(--text-muted); }
 .fab-next {
   position: fixed;
   right: 16px;
-  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 54px);
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 48px);
   z-index: 40;
   border: none;
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: 7px 12px;
   background: var(--primary);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   box-shadow: var(--shadow);
+  opacity: 0.92;
   cursor: pointer;
 }
 
 html.theme-dark .fab-next { color: #1c1917; }
 .fab-next[hidden] { display: none; }
+
+/* Nút nghe (đọc to tiếng Nhật) */
+.say-btn {
+  border: 1px solid var(--border); background: var(--bg-card); color: var(--blue);
+  border-radius: 999px; padding: 2px 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+  line-height: 1.6; vertical-align: middle; white-space: nowrap; font-family: system-ui, sans-serif;
+}
+.say-btn:active { transform: scale(0.96); }
+.say-btn--ic { padding: 0 6px; font-size: 13px; border-color: transparent; background: transparent; }
+.quiz__listen { display: flex; gap: 8px; justify-content: center; margin: 4px 0 10px; }
+.quiz__listen .say-btn { font-size: 15px; padding: 8px 16px; }
+.quiz__listen .say-btn:first-child { background: var(--blue-soft); border-color: var(--blue); }
+.quiz__hidden { color: var(--text-muted); font-size: 15px; font-family: system-ui, sans-serif; }
+
+/* ---------- Điện thoại: header & lề gọn hơn nữa (mọi trang) ---------- */
+@media (max-width: 560px) {
+  .top { padding: max(5px, env(safe-area-inset-top)) 8px 6px; }
+  .top__row { gap: 6px; }
+  .top__back { padding: 2px 8px; font-size: 12px; }
+  .top__title { font-size: 14.5px; }
+  .top__title small { display: none; }
+  .progress { margin-top: 4px; }
+  .views { margin-top: 5px; gap: 4px; }
+  .view-btn { padding: 3px 10px; font-size: 12.5px; }
+  .wrap { padding: 8px 8px; }
+  .toolbar { gap: 4px 10px; margin-bottom: 8px; }
+}

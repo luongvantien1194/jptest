@@ -72,10 +72,16 @@
   // Ví dụ phụ (mảng {jp, vi})
   function exsHtml(x) {
     return (x.exs || []).map(function (e) {
-      return '<div class="ex">' + ruby(e.jp) + (e.vi ? '<div class="ex__vi hideable">' + esc(e.vi) + "</div>" : "") + "</div>";
+      return '<div class="ex">' + ruby(e.jp) + sb(e.jp) + (e.vi ? '<div class="ex__vi hideable">' + esc(e.vi) + "</div>" : "") + "</div>";
     }).join("");
   }
   function hl(s) { return ruby(s).replace(/｛/g, '<mark class="hl">').replace(/｝/g, "</mark>"); }
+  // Nút 🔊 nhỏ (đọc to tiếng Nhật)
+  function sb(raw) { return N3.ttsOk() ? ' <button type="button" class="say-btn say-btn--ic" data-say="' + esc(raw) + '" aria-label="Nghe">🔊</button>' : ""; }
+  // Câu trả lời mẫu (即時応答) của trang Nghe
+  function resHtml(x) {
+    return x.res ? '<div class="ex ex--res"><b>↪</b> ' + ruby(x.res) + sb(x.res) + (x.resVi ? '<div class="ex__vi hideable">' + esc(x.resVi) + "</div>" : "") + "</div>" : "";
+  }
   function blank(s) { return ruby(String(s).replace(/｛[^｝]*｝/g, "\u0000")).replace("\u0000", '<span class="blank">　？　</span>'); }
 
   function lvBadge(lv) {
@@ -99,8 +105,8 @@
     if (x.form) h += '<div class="titem__form jp">' + rmd(x.form) + "</div>";
     h += '<div class="titem__m hideable">' + md(x.m) + "</div>";
     if (x.pair) h += '<div class="titem__pair">' + SYM + " " + pairInline(x.pair, " ・ ", x.pm) + "</div>";
-    if (x.ex) h += '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>";
-    h += exsHtml(x);
+    if (x.ex) h += '<div class="ex">' + hl(x.ex) + sb(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>";
+    h += resHtml(x) + exsHtml(x);
     if (x.note) h += '<div class="titem__note">💡 ' + rmd(x.note) + "</div>";
     return h + "</div>";
   }
@@ -195,8 +201,8 @@
 
   function detailHtml(row) {
     return row.items.map(function (x) {
-      return '<div class="pdet__it"><b class="jp">' + ruby(x.w) + "</b>" +
-        (x.ex ? '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>" : "") + exsHtml(x) +
+      return '<div class="pdet__it"><b class="jp">' + ruby(x.w) + "</b>" + sb(x.say || x.w) +
+        (x.ex ? '<div class="ex">' + hl(x.ex) + sb(x.ex) + (x.vi ? '<div class="ex__vi hideable">' + esc(x.vi) + "</div>" : "") + "</div>" : "") + resHtml(x) + exsHtml(x) +
         (x.note ? '<div class="titem__note">💡 ' + rmd(x.note) + "</div>" : "") + "</div>";
     }).join("");
   }
@@ -221,7 +227,7 @@
         var x = r.a, k = known.has(x.id);
         var left = IS_G
           ? '<div class="pc__w jp">' + ruby(x.w) + " " + stars(x.star) + "</div>" + (x.form ? '<div class="pc__form jp">' + rmd(x.form) + "</div>" : "")
-          : '<div class="pc__w jp">' + ruby(x.w) + (x.star ? " " + stars(x.star) : "") + "</div>";
+          : '<div class="pc__w jp">' + ruby(x.w) + (x.star ? " " + stars(x.star) : "") + (x.ctx ? ' <span class="pc__ctx">（' + ruby(x.ctx) + "）</span>" : "") + "</div>";
         h += "<tr" + attrs.replace('class="prow', 'class="prow' + (k ? " prow--known" : "")) + ' id="it-' + esc(x.id) + '"><td class="pw">' + left + "</td>" +
           '<td class="pm"><span class="hideable">' + md(x.m) + "</span>" + (x.pair ? '<div class="pm__pair">' + SYM + " " + pairInline(x.pair, " ・ ", x.pm) + "</div>" : "") + "</td>" +
           '<td class="pok">' + okBox(x) + "</td></tr>";
@@ -312,7 +318,7 @@
       html += '<div class="table-scroll"><table class="cmp sumt"><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") + '<th class="c-narrow">✓</th></tr>' +
         rows.map(function (x) {
           var k = known.has(x.id);
-          return '<tr data-goto="' + esc(x.id) + '"' + (k ? ' class="known"' : "") + "><td>" + ruby(x.w) + (x.ctx ? ' <span class="muted">（' + ruby(x.ctx) + "）</span>" : "") + "</td>" +
+          return '<tr data-goto="' + esc(x.id) + '" data-anchor="r:' + esc(x.id) + '"' + (k ? ' class="known"' : "") + "><td>" + ruby(x.w) + (x.ctx ? ' <span class="muted">（' + ruby(x.ctx) + "）</span>" : "") + "</td>" +
             '<td class="hideable">' + md(x.m) + "</td>" +
             '<td>' + (IS_G ? '<span class="jp">' + rmd(x.form || "") + "</span>" : pairInline(x.pair || "", "<br>", x.pm)) + "</td>" +
             '<td class="c-narrow"><button type="button" class="ok-box' + (k ? " ok-box--on" : "") + '" data-known="' + esc(x.id) + '" aria-label="Đã thuộc">' + (k ? "✓" : "") + "</button></td></tr>";
@@ -336,8 +342,8 @@
   // ---------- Mẹo thi ----------
   function renderTips() {
     var h = T.intro ? '<div class="tip">' + rmd(T.intro) + "</div>" : "";
-    (T.tips || []).forEach(function (s) {
-      h += '<div class="card"><div class="card__body" style="border-top:none"><h2>' + md(s.h) + "</h2>";
+    (T.tips || []).forEach(function (s, i) {
+      h += '<div class="card" data-anchor="t:' + i + '"><div class="card__body" style="border-top:none"><h2>' + md(s.h) + "</h2>";
       if (s.p) h += "<p>" + rmd(s.p) + "</p>";
       if (s.li) h += "<ul>" + s.li.map(function (t) { return "<li>" + rmd(t) + "</li>"; }).join("") + "</ul>";
       h += "</div></div>";
@@ -386,17 +392,18 @@
   function explainOf(x) {
     return '<b class="jp">' + ruby(x.w) + "</b>" + (x.form ? ' <span class="muted jp">' + rmd(x.form) + "</span>" : "") + " – " + md(x.m) +
       (x.pair ? "<br>" + SYM + " " + pairInline(x.pair, " ・ ", x.pm) : "") +
-      (x.ex ? '<div class="ex">' + hl(x.ex) + (x.vi ? '<div class="ex__vi">' + esc(x.vi) + "</div>" : "") + "</div>" : "") +
+      (x.ex ? '<div class="ex">' + hl(x.ex) + sb(x.ex) + (x.vi ? '<div class="ex__vi">' + esc(x.vi) + "</div>" : "") + "</div>" : "") +
+      resHtml(x).replace(/ hideable/g, "") +
       (x.note ? '<div class="muted" style="margin-top:6px">💡 ' + rmd(x.note) + "</div>" : "");
   }
 
   function questionsFor(x) {
     var out = [], ex = explainOf(x);
     // 1) Điền vào chỗ trống (文脈規定)
-    if (x.ex && x.ans && !T.synMode) {
+    if (x.ex && x.ans && !T.synMode && !T.listen) {
       var surf = IS_G || T.fillSurface;
       var ans = surf ? x.ans : x.base;
-      var wr = (x.dis && x.dis.length >= 3) ? x.dis.slice() : (T.binary && x.pa) ? [x.pa] : [];
+      var wr = (x.dis && x.dis.length >= 3) ? x.dis.map(plain) : (T.binary && x.pa) ? [x.pa] : [];
       if (!wr.length) {
         // Từ cặp (trái nghĩa / tự–tha) là đáp án nhiễu "đắt" nhất
         if (x.pair) { var pp = surf ? (x.pa || "") : pairs(x)[0]; if (pp && pp !== ans) wr.push(pp); }
@@ -440,6 +447,39 @@
       out.push(mkQ("Chữ Hán đúng là? (表記)", '<span class="jp" style="font-size:1.3em">' + esc(x.r) + '</span><div class="muted" style="font-size:0.64em">' + md(x.m) + "</div>",
         plain(x.w), kw, ex));
     }
+    // 1c) Câu hỏi NGHE (trang có T.listen): câu được đọc to, chữ ẩn đến khi trả lời
+    if (T.listen && N3.ttsOk() && x.ex) {
+      var hid = '<span class="quiz__hidden">🎧 Câu nói đang được ẩn – bấm <b>🔊 Nghe lại</b> nếu chưa nghe rõ</span>';
+      var spoken = x.say || x.ex, qt = ruby(String(spoken).replace(/[｛｝]/g, ""));
+      var L = function (kind, ans, wrongs, html) {
+        var q = mkQ(kind, hid, ans, wrongs, ex, html);
+        if (q) { q.say = spoken; q.qText = qt; }
+        return q;
+      };
+      // (a) 即時応答: nghe câu → chọn câu đáp phù hợp (3 lựa chọn như đề)
+      if (x.res && x.resDis) out.push(L("🎧 即時応答 – Nghe rồi chọn câu đáp phù hợp", x.res, x.resDis.slice(0, 2)));
+      // (b) Nghe câu → chọn nghĩa (tiếng Việt)
+      if (x.vi) {
+        var vw = [];
+        [function (y) { return y.gid === x.gid; }, function () { return true; }].forEach(function (f) {
+          N3.shuffle(ITEMS.filter(function (y) { return y !== x && y.vi && y.vi !== x.vi && f(y); })).forEach(function (y) {
+            if (vw.length < 3 && vw.indexOf(y.vi) < 0) vw.push(y.vi);
+          });
+        });
+        out.push(L("🎧 Nghe câu – chọn nghĩa đúng", esc(x.vi), vw.map(esc), true));
+      }
+      // (c) Nghe câu → câu vừa nghe dùng cụm nào (phân biệt cách nói tắt, âm gần giống)
+      if (x.ans && x.dis && x.dis.length >= 3 && !x.say) out.push(L("🎧 Câu vừa nghe có cụm nào?", x.ans, x.dis.map(plain)));
+    }
+    // 1d) Cách nói tắt (縮約形): x.full = true → ctx là dạng đầy đủ
+    if (x.full && x.ctx) {
+      var fw = [];
+      N3.shuffle(ITEMS.filter(function (y) { return y !== x && y.full && y.ctx && plain(y.ctx) !== plain(x.ctx); })).forEach(function (y) {
+        if (fw.length < 3 && fw.indexOf(y.ctx) < 0) fw.push(y.ctx);
+      });
+      var fq = mkQ("🎧 縮約形 – Dạng đầy đủ là?", '<span class="jp" style="font-size:1.3em">' + ruby(x.w) + "</span>" + sb(x.w), x.ctx, fw, ex);
+      if (fq) out.push(fq);
+    }
     // 2) Nghĩa → từ
     out.push(mkQ(IS_G ? "Mẫu nào mang nghĩa này?" : "Từ nào mang nghĩa này?", '<span style="font-family:system-ui,sans-serif;font-size:0.86em">' + md(x.m) + "</span>" +
       (x.ctx ? '<div class="muted" style="font-size:0.64em">（' + ruby(x.ctx) + "）</div>" : ""),
@@ -476,7 +516,7 @@
     N3.shuffle(items).forEach(function (x) {
       var list = questionsFor(x);
       // Mỗi mục 1 câu: ưu tiên điền chỗ trống / trái nghĩa (giống đề thật), đôi khi hỏi nghĩa
-      var pref = list.filter(function (q) { return /chỗ trống|trái nghĩa|漢字読み|表記|言い換え/.test(q.kind); });
+      var pref = list.filter(function (q) { return T.listen ? /🎧/.test(q.kind) : /chỗ trống|trái nghĩa|漢字読み|表記|言い換え/.test(q.kind); });
       var pick = (pref.length && Math.random() < 0.75) ? N3.sample(pref, 1)[0] : N3.sample(list, 1)[0];
       if (pick) qs.push(pick);
     });
@@ -614,7 +654,7 @@
   var optFuri = document.getElementById("opt-furi");
   optFuri.checked = ui.furi !== false;
   document.body.classList.toggle("no-furi", ui.furi === false);
-  optFuri.addEventListener("change", function () { ui.furi = optFuri.checked; document.body.classList.toggle("no-furi", !ui.furi); saveUi(); });
+  optFuri.addEventListener("change", function () { mem.keep(function () { ui.furi = optFuri.checked; document.body.classList.toggle("no-furi", !ui.furi); }); saveUi(); });
 
   // ---------- Cỡ chữ ----------
   var FS = [0.85, 1, 1.15, 1.3, 1.5, 1.75, 2];
@@ -631,24 +671,22 @@
     if (!b) return;
     var i = FS.indexOf(ui.fs) + Number(b.getAttribute("data-fs"));
     ui.fs = FS[Math.max(0, Math.min(FS.length - 1, i))];
-    applyFs();
+    mem.keep(applyFs);
     saveUi();
   });
 
   var optDetail = document.getElementById("opt-detail");
   optDetail.checked = !!ui.detail;
-  optDetail.addEventListener("change", function () { ui.detail = optDetail.checked; saveUi(); renderGroups(); });
+  optDetail.addEventListener("change", function () { ui.detail = optDetail.checked; saveUi(); mem.keep(renderGroups); });
 
   var optUnknown = document.getElementById("opt-unknown");
   optUnknown.checked = !!ui.unknown;
-  optUnknown.addEventListener("change", function () { ui.unknown = optUnknown.checked; saveUi(); renderGroups(); });
+  optUnknown.addEventListener("change", function () { ui.unknown = optUnknown.checked; saveUi(); mem.keep(renderGroups); });
 
   document.getElementById("expand-all").addEventListener("click", function () {
-    filteredGroups().forEach(function (g) { openSet.add(g.id); });
-    renderGroups();
-    mem.save();
+    mem.keep(function () { filteredGroups().forEach(function (g) { openSet.add(g.id); }); renderGroups(); });
   });
-  document.getElementById("collapse-all").addEventListener("click", function () { openSet.clear(); renderGroups(); mem.save(); });
+  document.getElementById("collapse-all").addEventListener("click", function () { mem.keep(function () { openSet.clear(); renderGroups(); }); });
 
   document.getElementById("sum-chips").addEventListener("click", function (e) {
     var b = e.target.closest("[data-sf]");

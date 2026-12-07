@@ -11,7 +11,8 @@ window.N3_TOPIC = {
     "寒い": "lạnh (thời tiết)", "遅い": "muộn (thời điểm); chậm (tốc độ)", "簡単": "đơn giản, dễ", "不利": "bất lợi",
     "貧しい": "nghèo, nghèo nàn", "抽象的": "trừu tượng", "主観的": "chủ quan", "楽": "nhàn, thoải mái",
     "得る": "có được, đạt được", "捨てる": "vứt bỏ", "反対": "phản đối", "失敗": "thất bại", "結果": "kết quả",
-    "短所": "nhược điểm", "輸出": "xuất khẩu", "減少": "sự giảm sút", "現実": "hiện thực", "辛い": "cay"
+    "短所": "nhược điểm", "輸出": "xuất khẩu", "減少": "sự giảm sút", "現実": "hiện thực", "辛い": "cay",
+    "権利": "quyền, quyền lợi"
   },
   intro: "Đề N3 rất thích đặt **từ trái nghĩa làm đáp án nhiễu** ở phần 文脈規定, và hỏi **1 từ có nhiều từ trái nghĩa** (薄い ↔ 厚い / 濃い). Học theo **cụm từ** (薄いコーヒー, 甘い親) thay vì học từ đơn.",
   groups: [
@@ -81,7 +82,12 @@ window.N3_TOPIC = {
         { w: "得意[とくい]", pos: "na", lv: "N4", m: "giỏi, sở trường", pair: "苦手[にがて]", ex: "私[わたし]は数学[すうがく]が｛得意[とくい]｝で、テストはいつも満点[まんてん]だ。", vi: "Tôi giỏi toán, bài kiểm tra lúc nào cũng điểm tối đa.", dis: ["苦手", "下手", "地味"] },
         { w: "苦手[にがて]", pos: "na", lv: "N4", m: "kém, không giỏi; không ưa", pair: "得意[とくい]", ex: "辛[から]いものが｛苦手[にがて]｝なので、カレーはいつも甘口[あまくち]にしている。", vi: "Tôi không ăn được đồ cay nên cà ri lúc nào cũng chọn vị ngọt.", dis: ["得意", "上手", "派手"] },
         { w: "具体的[ぐたいてき]", pos: "na", lv: "N3", m: "cụ thể", pair: "抽象的[ちゅうしょうてき]", ex: "もっと｛具体的[ぐたいてき]｝に説明[せつめい]してください。例[たと]えば、どんな問題[もんだい]がありますか。", vi: "Hãy giải thích cụ thể hơn. Ví dụ, có vấn đề gì?", dis: ["抽象的", "消極的", "派手"] },
-        { w: "客観的[きゃっかんてき]", pos: "na", lv: "N2", m: "khách quan", pair: "主観的[しゅかんてき]", ex: "自分[じぶん]の気持[きも]ちではなく、｛客観的[きゃっかんてき]｝な事実[じじつ]に基[もと]づいて判断[はんだん]しなさい。", vi: "Đừng dựa vào cảm xúc mà hãy phán đoán dựa trên sự thật khách quan.", dis: ["主観的", "抽象的", "単純"] }
+        { w: "客観的[きゃっかんてき]", pos: "na", lv: "N2", m: "khách quan", pair: "主観的[しゅかんてき]", ex: "自分[じぶん]の気持[きも]ちではなく、｛客観的[きゃっかんてき]｝な事実[じじつ]に基[もと]づいて判断[はんだん]しなさい。", vi: "Đừng dựa vào cảm xúc mà hãy phán đoán dựa trên sự thật khách quan.", dis: ["主観的", "抽象的", "単純"] },
+        { w: "不利[ふり]", pos: "na", lv: "N3", m: "bất lợi", pair: "有利[ゆうり]", ex: "日本語[にほんご]が話[はな]せないと、日本[にほん]での就職[しゅうしょく]には｛不利[ふり]｝だ。", vi: "Không nói được tiếng Nhật thì bất lợi khi xin việc ở Nhật.", dis: ["有利", "得意", "豊か"] },
+        { w: "貧[まず]しい", pos: "i", lv: "N3", m: "nghèo, nghèo nàn", pair: "豊[ゆた]か", ex: "子供[こども]の頃[ころ]、家[いえ]が｛貧[まず]しく｝て、新[あたら]しい服[ふく]を買[か]ってもらえなかった。", vi: "Hồi nhỏ nhà nghèo nên tôi không được mua quần áo mới.", dis: ["豊か", "有利", "単純"] },
+        { w: "抽象的[ちゅうしょうてき]", pos: "na", lv: "N2", m: "trừu tượng", pair: "具体的[ぐたいてき]", ex: "この説明[せつめい]は｛抽象的[ちゅうしょうてき]｝で、何[なに]をすればいいのかよくわからない。", vi: "Lời giải thích này trừu tượng quá, không rõ phải làm gì.", dis: ["具体的", "積極的", "有利"] },
+        { w: "積極的[せっきょくてき]", pos: "na", lv: "N3", m: "tích cực, chủ động", pair: "消極的[しょうきょくてき]", ex: "彼女[かのじょ]は授業[じゅぎょう]で、いつも｛積極的[せっきょくてき]｝に手[て]を挙[あ]げて質問[しつもん]する。", vi: "Trong giờ học cô ấy luôn chủ động giơ tay đặt câu hỏi.", dis: ["消極的", "抽象的", "客観的"] },
+        { w: "消極的[しょうきょくてき]", pos: "na", lv: "N3", m: "thụ động, thiếu chủ động, ngại ngần", pair: "積極的[せっきょくてき]", ex: "彼[かれ]は失敗[しっぱい]を恐[おそ]れて、新[あたら]しいことに挑戦[ちょうせん]するのに｛消極的[しょうきょくてき]｝だ。", vi: "Anh ấy sợ thất bại nên ngại thử sức với cái mới.", dis: ["積極的", "具体的", "有利"], note: "**消極的** = thụ động, không chủ động; khác với “tiêu cực, bi quan” (→ **悲観的**)." }
       ]
     },
     {
@@ -135,7 +141,57 @@ window.N3_TOPIC = {
         { w: "長所[ちょうしょ]", pos: "n", lv: "N3", m: "ưu điểm, sở trường", pair: "短所[たんしょ]", ex: "彼[かれ]の｛長所[ちょうしょ]｝は、誰[だれ]にでも優[やさ]しいところだ。", vi: "Ưu điểm của anh ấy là tốt bụng với tất cả mọi người.", dis: ["短所", "原因", "結果"] },
         { w: "輸入[ゆにゅう]", pos: "n", lv: "N3", m: "nhập khẩu", pair: "輸出[ゆしゅつ]", ex: "日本[にほん]は石油[せきゆ]のほとんどを外国[がいこく]から｛輸入[ゆにゅう]｝している。", vi: "Nhật Bản nhập khẩu gần như toàn bộ dầu mỏ từ nước ngoài.", dis: ["輸出", "増加", "成功"] },
         { w: "増加[ぞうか]", pos: "n", lv: "N3", m: "sự gia tăng", pair: "減少[げんしょう]", ex: "高齢化[こうれいか]が進[すす]み、高齢者[こうれいしゃ]の数[かず]は年々[ねんねん]｛増加[ぞうか]｝している。", vi: "Già hóa tiến triển, số người cao tuổi tăng lên hằng năm.", dis: ["減少", "輸入", "成功"] },
-        { w: "理想[りそう]", pos: "n", lv: "N3", m: "lý tưởng", pair: "現実[げんじつ]", ex: "結婚[けっこん]相手[あいて]の｛理想[りそう]｝は高[たか]いが、現実[げんじつ]はなかなか厳[きび]しい。", vi: "Hình mẫu lý tưởng về người kết hôn thì cao, nhưng thực tế khá khắc nghiệt.", dis: ["現実", "長所", "原因"] }
+        { w: "理想[りそう]", pos: "n", lv: "N3", m: "lý tưởng", pair: "現実[げんじつ]", ex: "結婚[けっこん]相手[あいて]の｛理想[りそう]｝は高[たか]いが、現実[げんじつ]はなかなか厳[きび]しい。", vi: "Hình mẫu lý tưởng về người kết hôn thì cao, nhưng thực tế khá khắc nghiệt.", dis: ["現実", "長所", "原因"] },
+        { w: "得[え]る", pos: "v", lv: "N3", m: "có được, đạt được", pair: "失[うしな]う", ex: "アルバイトを通[とお]して、たくさんの経験[けいけん]を｛得[え]た｝。", vi: "Qua công việc làm thêm, tôi đã có được nhiều kinh nghiệm.", dis: ["失う", "捨てる", "減る"] },
+        { w: "捨[す]てる", pos: "v", lv: "N4", m: "vứt, bỏ", pair: "拾[ひろ]う", ex: "空[あ]き缶[かん]は、決[き]められた日[ひ]にごみ置[お]き場[ば]に｛捨[す]てて｝ください。", vi: "Lon rỗng hãy vứt ở chỗ để rác vào ngày quy định.", dis: ["拾う", "得る", "増える"] },
+        { w: "反対[はんたい]", pos: "n", lv: "N4", m: "phản đối; ngược lại", pair: "賛成[さんせい]", ex: "家[いえ]の前[まえ]がうるさくなるので、住民[じゅうみん]の多[おお]くが新[あたら]しい道路[どうろ]の建設[けんせつ]に｛反対[はんたい]｝している。", vi: "Vì trước nhà sẽ ồn ào nên nhiều cư dân phản đối việc xây con đường mới.", dis: ["賛成", "原因", "輸入"] },
+        { w: "失敗[しっぱい]", pos: "n", lv: "N4", m: "thất bại", pair: "成功[せいこう]", ex: "準備[じゅんび]が足[た]りなかったので、発表[はっぴょう]は｛失敗[しっぱい]｝してしまった。", vi: "Vì chuẩn bị chưa đủ nên bài thuyết trình đã thất bại.", dis: ["成功", "反対", "減少"] },
+        { w: "結果[けっか]", pos: "n", lv: "N4", m: "kết quả", pair: "原因[げんいん]", ex: "一生懸命[いっしょうけんめい]勉強[べんきょう]したが、試験[しけん]の｛結果[けっか]｝はよくなかった。", vi: "Đã học chăm chỉ nhưng kết quả thi không tốt.", dis: ["原因", "長所", "理想"] },
+        { w: "短所[たんしょ]", pos: "n", lv: "N3", m: "nhược điểm, khuyết điểm", pair: "長所[ちょうしょ]", ex: "すぐに怒[おこ]ってしまうところが、私[わたし]の｛短所[たんしょ]｝だ。", vi: "Hay nổi nóng là nhược điểm của tôi.", dis: ["長所", "結果", "原因"] },
+        { w: "輸出[ゆしゅつ]", pos: "n", lv: "N3", m: "xuất khẩu", pair: "輸入[ゆにゅう]", ex: "この会社[かいしゃ]は、国内[こくない]で作[つく]った車[くるま]を海外[かいがい]に｛輸出[ゆしゅつ]｝している。", vi: "Công ty này xuất khẩu ô tô sản xuất trong nước ra nước ngoài.", dis: ["輸入", "増加", "賛成"] },
+        { w: "減少[げんしょう]", pos: "n", lv: "N3", m: "sự giảm sút", pair: "増加[ぞうか]", ex: "子供[こども]が少[すく]なくなり、この町[まち]の人口[じんこう]は年々[ねんねん]｛減少[げんしょう]｝している。", vi: "Trẻ em ít đi, dân số thị trấn này giảm dần qua từng năm.", dis: ["増加", "輸出", "失敗"] },
+        { w: "現実[げんじつ]", pos: "n", lv: "N3", m: "hiện thực, thực tế", pair: "理想[りそう]", ex: "夢[ゆめ]ばかり見[み]ていないで、もっと｛現実[げんじつ]｝を見[み]なさい。", vi: "Đừng chỉ mơ mộng, hãy nhìn vào thực tế đi.", dis: ["理想", "輸入", "減少"] }
+      ]
+    },
+    {
+      title: "Danh từ Hán đối nghĩa: đi lại · trường học · kinh tế",
+      desc: "Các cặp danh từ Hán hay gặp trong thông báo, đọc hiểu, biểu đồ. Phần lớn dùng được với **する**, và hai từ trong cặp thường **đi với trợ từ khác nhau** → nhìn trợ từ để loại đáp án.",
+      compare: [
+        ["出発[しゅっぱつ] ↔ 到着[とうちゃく]", "〜を出発する ↔ 〜に到着する", "駅[えき]を出発 → 空港[くうこう]に到着"],
+        ["入学[にゅうがく] ↔ 卒業[そつぎょう]", "〜に入学する ↔ 〜を卒業する", "大学[だいがく]に入学 → 大学を卒業"],
+        ["出席[しゅっせき] ↔ 欠席[けっせき]", "〜に出席する ↔ 〜を欠席する", "会議[かいぎ]に出席／授業[じゅぎょう]を欠席"]
+      ],
+      head: ["Cặp", "Trợ từ đi kèm", "Ví dụ"],
+      items: [
+        { w: "出発[しゅっぱつ]", pos: "n", lv: "N4", m: "xuất phát, khởi hành", pair: "到着[とうちゃく]", ex: "飛行機[ひこうき]は午前[ごぜん]十時[じゅうじ]に成田[なりた]を｛出発[しゅっぱつ]｝する予定[よてい]だ。", vi: "Máy bay dự kiến khởi hành từ Narita lúc 10 giờ sáng.", dis: ["到着", "卒業", "出席"] },
+        { w: "到着[とうちゃく]", pos: "n", lv: "N3", m: "đến nơi", pair: "出発[しゅっぱつ]", ex: "大阪[おおさか]を出[で]た新幹線[しんかんせん]は、二時間[にじかん]半[はん]後[ご]に東京[とうきょう]に｛到着[とうちゃく]｝した。", vi: "Tàu Shinkansen rời Osaka, hai tiếng rưỡi sau đã đến Tokyo.", dis: ["出発", "卒業", "出席"] },
+        { w: "出席[しゅっせき]", pos: "n", lv: "N4", m: "có mặt, tham dự", pair: "欠席[けっせき]", ex: "大切[たいせつ]な会議[かいぎ]なので、社長[しゃちょう]も必[かなら]ず｛出席[しゅっせき]｝するそうだ。", vi: "Vì là cuộc họp quan trọng nên nghe nói giám đốc nhất định cũng sẽ tham dự.", dis: ["欠席", "入学", "卒業"] },
+        { w: "欠席[けっせき]", pos: "n", lv: "N3", m: "vắng mặt, nghỉ", pair: "出席[しゅっせき]", ex: "熱[ねつ]が出[で]たので、今日[きょう]は学校[がっこう]を｛欠席[けっせき]｝した。", vi: "Vì bị sốt nên hôm nay tôi nghỉ học.", dis: ["出席", "入学", "到着"] },
+        { w: "入学[にゅうがく]", pos: "n", lv: "N4", m: "nhập học", pair: "卒業[そつぎょう]", ex: "四月[しがつ]に、弟[おとうと]が小学校[しょうがっこう]に｛入学[にゅうがく]｝した。", vi: "Tháng tư, em trai tôi đã vào tiểu học.", dis: ["卒業", "欠席", "黒字"] },
+        { w: "卒業[そつぎょう]", pos: "n", lv: "N4", m: "tốt nghiệp", pair: "入学[にゅうがく]", ex: "大学[だいがく]を｛卒業[そつぎょう]｝したら、日本[にほん]の会社[かいしゃ]で働[はたら]きたい。", vi: "Tốt nghiệp đại học xong, tôi muốn làm việc ở công ty Nhật.", dis: ["入学", "到着", "欠席"] },
+        { w: "往復[おうふく]", pos: "n", lv: "N3", m: "khứ hồi, cả đi lẫn về", pair: "片道[かたみち]", ex: "会社[かいしゃ]まで片道[かたみち]一時間半[いちじかんはん]かかるので、｛往復[おうふく]｝で三時間[さんじかん]になる。", vi: "Đến công ty mất một tiếng rưỡi một chiều, nên cả đi lẫn về là ba tiếng.", dis: ["片道", "出発", "黒字"] },
+        { w: "片道[かたみち]", pos: "n", lv: "N3", m: "một chiều (chỉ lượt đi hoặc về)", pair: "往復[おうふく]", ex: "帰[かえ]りは友達[ともだち]の車[くるま]で送[おく]ってもらうので、電車[でんしゃ]の切符[きっぷ]は｛片道[かたみち]｝だけ買[か]った。", vi: "Lượt về được bạn chở bằng ô tô nên tôi chỉ mua vé tàu một chiều.", dis: ["往復", "到着", "赤字"] },
+        { w: "都会[とかい]", pos: "n", lv: "N3", m: "thành phố, đô thị", pair: "田舎[いなか]", ex: "｛都会[とかい]｝は便利[べんり]だが、人[ひと]や車[くるま]が多[おお]くて、空気[くうき]もあまりきれいではない。", vi: "Thành phố thì tiện lợi nhưng người và xe đông, không khí cũng không trong lành lắm.", dis: ["田舎", "片道", "黒字"] },
+        { w: "田舎[いなか]", pos: "n", lv: "N4", m: "nông thôn, miền quê; quê nhà", pair: "都会[とかい]", ex: "祖父[そふ]は、山[やま]と畑[はたけ]しかない静[しず]かな｛田舎[いなか]｝で暮[く]らしている。", vi: "Ông tôi sống ở một vùng quê yên tĩnh chỉ có núi và ruộng.", dis: ["都会", "往復", "到着"], note: "**田舎に帰る** = về quê." },
+        { w: "黒字[くろじ]", pos: "n", lv: "N3", m: "có lãi, thặng dư", pair: "赤字[あかじ]", ex: "新[あたら]しい商品[しょうひん]がよく売[う]れて、会社[かいしゃ]は三年[さんねん]ぶりに｛黒字[くろじ]｝になった。", vi: "Sản phẩm mới bán chạy, sau ba năm công ty lại có lãi.", dis: ["赤字", "往復", "出席"] },
+        { w: "赤字[あかじ]", pos: "n", lv: "N3", m: "thua lỗ, thâm hụt", pair: "黒字[くろじ]", ex: "客[きゃく]が減[へ]って、この店[みせ]は毎月[まいつき]｛赤字[あかじ]｝が続[つづ]いている。", vi: "Khách giảm nên cửa hàng này tháng nào cũng lỗ.", dis: ["黒字", "片道", "到着"], note: "Nghĩa đen “chữ đỏ”: số âm trong sổ sách được ghi bằng mực đỏ." },
+        { w: "義務[ぎむ]", pos: "n", lv: "N3", m: "nghĩa vụ", pair: "権利[けんり]", ex: "税金[ぜいきん]を払[はら]うことは、国民[こくみん]の｛義務[ぎむ]｝だ。", vi: "Nộp thuế là nghĩa vụ của công dân.", dis: ["権利", "理想", "長所"], note: "**権利** = quyền: 選挙[せんきょ]に行[い]くのは国民[こくみん]の権利[けんり]だ。" }
+      ]
+    },
+    {
+      title: "Động từ đối nghĩa",
+      desc: "Cặp động từ cơ bản nhưng rất hay bị đặt làm **đáp án nhiễu** ở 文脈規定. Chú ý hướng hành động: 友達**に**本を**貸す** (cho mượn) ↔ 友達**に／から**本を**借りる** (mượn).",
+      items: [
+        { w: "勝[か]つ", pos: "v", lv: "N4", m: "thắng", pair: "負[ま]ける", ex: "三対一[さんたいいち]で相手[あいて]チームに｛勝[か]って｝、優勝[ゆうしょう]した。", vi: "Thắng đội đối thủ 3–1 và giành chức vô địch.", dis: ["負ける", "沈む", "貸す"] },
+        { w: "負[ま]ける", pos: "v", lv: "N4", m: "thua", pair: "勝[か]つ", ex: "一点差[いってんさ]で｛負[ま]けて｝、選手[せんしゅ]たちは悔[くや]しくて泣[な]いていた。", vi: "Thua có 1 điểm, các cầu thủ cay cú đến bật khóc.", dis: ["勝つ", "浮く", "借りる"] },
+        { w: "貸[か]す", pos: "v", lv: "N5", m: "cho mượn, cho vay", pair: "借[か]りる", ex: "傘[かさ]を持[も]っていない友達[ともだち]に、自分[じぶん]の傘[かさ]を｛貸[か]して｝あげた。", vi: "Tôi cho người bạn không mang ô mượn ô của mình.", dis: ["借りる", "沈む", "勝つ"] },
+        { w: "借[か]りる", pos: "v", lv: "N5", m: "mượn, vay", pair: "貸[か]す", ex: "財布[さいふ]を家[いえ]に忘[わす]れたので、友達[ともだち]に千円[せんえん]｛借[か]りた｝。", vi: "Quên ví ở nhà nên tôi mượn bạn một nghìn yên.", dis: ["貸す", "浮く", "乾く"], note: "Mượn rồi thì phải **返[かえ]す** (trả lại)." },
+        { w: "浮[う]く", pos: "v", lv: "N3", m: "nổi", pair: "沈[しず]む", ex: "氷[こおり]は水[みず]より軽[かる]いので、水[みず]に｛浮[う]く｝。", vi: "Băng nhẹ hơn nước nên nổi trên nước.", dis: ["沈む", "乾く", "負ける"], note: "Nghĩa bóng: クラスで**浮[う]いて**いる = lạc lõng trong lớp." },
+        { w: "沈[しず]む", pos: "v", lv: "N3", m: "chìm; (mặt trời) lặn", pair: "浮[う]く", ex: "石[いし]は重[おも]いので、水[みず]に入[い]れるとすぐに｛沈[しず]む｝。", vi: "Đá nặng nên thả vào nước là chìm ngay.", dis: ["浮く", "乾く", "勝つ"], note: "日[ひ]が沈む (mặt trời lặn) ↔ 日が昇[のぼ]る (mặt trời mọc)." },
+        { w: "守[まも]る", ctx: "約束[やくそく]を守[まも]る", pos: "v", lv: "N3", m: "giữ (lời hứa, luật lệ); bảo vệ", pair: "破[やぶ]る", ex: "彼[かれ]はいつも約束[やくそく]を｛守[まも]る｝ので、みんなに信頼[しんらい]されている。", vi: "Anh ấy luôn giữ lời hứa nên được mọi người tin tưởng.", dis: ["破る", "捨てる", "負ける"] },
+        { w: "破[やぶ]る", ctx: "約束[やくそく]を破[やぶ]る", pos: "v", lv: "N3", m: "phá (lời hứa), vi phạm (luật); xé", pair: "守[まも]る", ex: "約束[やくそく]を｛破[やぶ]った｝ので、友達[ともだち]を怒[おこ]らせてしまった。", vi: "Vì thất hứa nên tôi đã làm bạn giận.", dis: ["守る", "拾う", "沈む"], note: "Nghĩa khác: 紙[かみ]を破る (xé giấy), 相手[あいて]を破る (đánh bại đối thủ)." },
+        { w: "乾[かわ]く", pos: "v", lv: "N3", m: "khô", pair: "濡[ぬ]れる", ex: "今日[きょう]は天気[てんき]がいいから、洗濯物[せんたくもの]がすぐ｛乾[かわ]く｝だろう。", vi: "Hôm nay trời đẹp nên quần áo phơi chắc sẽ khô nhanh.", dis: ["濡れる", "沈む", "負ける"], note: "Đừng nhầm với **渇[かわ]く** (khát): 喉[のど]が渇く." },
+        { w: "濡[ぬ]れる", pos: "v", lv: "N3", m: "bị ướt", pair: "乾[かわ]く", ex: "傘[かさ]を持[も]っていなかったので、雨[あめ]で服[ふく]が｛濡[ぬ]れて｝しまった。", vi: "Không mang ô nên quần áo bị mưa làm ướt.", dis: ["乾く", "浮く", "勝つ"] }
       ]
     }
   ],
@@ -144,6 +200,7 @@ window.N3_TOPIC = {
       "Gặp chỗ trống tính từ: **tìm danh từ đi kèm trước** (コーヒー → 濃い/薄い; 本 → 厚い/薄い) rồi mới xét nghĩa.",
       "Đáp án nhiễu thường là **từ trái nghĩa** → đọc kỹ dấu hiệu ngữ cảnh (ので, のに, から) để biết chiều nghĩa.",
       "**のに** (trái kỳ vọng) đảo chiều nghĩa: 高いのに、おいしくない. **ので / から** giữ chiều: 浅いから、安全だ.",
+      "Cặp danh từ Hán + する thường **khác trợ từ**: 〜を出発する ↔ 〜に到着する, 〜に入学する ↔ 〜を卒業する → nhìn trợ từ trước chỗ trống để loại đáp án.",
       "Phần 表記 hay hỏi cặp cùng âm: 暑い/熱い/厚い (あつい), 早い/速い (はやい), 硬い/固い/堅い (かたい), 温かい/暖かい (あたたかい)."
     ] },
     { h: "Chiến thuật học", li: [

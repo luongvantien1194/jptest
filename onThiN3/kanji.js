@@ -621,18 +621,14 @@
   optUnknown.addEventListener("change", function () {
     ui.unknown = optUnknown.checked;
     saveUi();
-    renderGroups();
+    mem.keep(renderGroups);
   });
 
   document.getElementById("expand-all").addEventListener("click", function () {
-    filteredGroups().forEach(function (g) { openSet.add(g.id); });
-    renderGroups();
-    mem.save();
+    mem.keep(function () { filteredGroups().forEach(function (g) { openSet.add(g.id); }); renderGroups(); });
   });
   document.getElementById("collapse-all").addEventListener("click", function () {
-    openSet.clear();
-    renderGroups();
-    mem.save();
+    mem.keep(function () { openSet.clear(); renderGroups(); });
   });
 
   document.getElementById("all-chips").addEventListener("click", function (e) {

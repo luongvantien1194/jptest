@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="common.css?v=1096">
+  <link rel="stylesheet" href="common.css?v=1099">
   <style>
     .hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .hub a {
@@ -22,6 +22,11 @@
     .hub__t { font-weight: 700; font-size: 15.5px; }
     .hub__d { font-size: 13px; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
     .hub__p { font-size: 12px; margin-top: 6px; color: var(--green); font-weight: 600; }
+    .plan { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; font-size: 14px; line-height: 1.65; }
+    .plan summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .plan ol { margin: 8px 0 0; padding-left: 20px; }
+    .plan li { margin-bottom: 4px; }
+    .hub__new { font-size: 10.5px; font-weight: 800; color: #fff; background: var(--primary); border-radius: 999px; padding: 1px 6px; margin-left: 4px; vertical-align: 2px; }
     h2.sec { font-size: 15px; color: var(--text-muted); margin: 20px 0 10px; text-transform: uppercase; letter-spacing: 0.04em; }
   </style>
 </head>
@@ -35,12 +40,35 @@
   </header>
 
   <main class="wrap">
+    <details class="plan">
+      <summary>🗺️ Lộ trình ôn lại để thi lần tới (bấm để xem)</summary>
+      <ol>
+        <li><b>Mỗi ngày nghe 20–30 phút</b> ở trang <a href="choukai.html">聴解 Luyện nghe</a>: cách nói tắt → từ khoá đổi đáp án → 即時応答. Phần nghe chiếm 1/3 tổng điểm và có điểm liệt riêng.</li>
+        <li><b>Ngữ pháp</b>: <a href="nguphap.html">Ngữ pháp hay ra thi</a> (★★★ trước) → <a href="nguphapn3.html">110 mẫu bản gọn</a>. Mỗi ngày 1–2 cụm + 🎯 Kiểm tra.</li>
+        <li><b>Từ vựng</b>: phó từ, tần suất, động từ ghép, tiền tố/hậu tố, Katakana, quán ngữ… Đánh dấu ✓ từ đã chắc, ôn lại phần chưa thuộc.</li>
+        <li><b>Kanji</b>: <a href="dongtu.html">động từ đọc Kun</a>, <a href="kanji.html">kanji theo cụm</a>, <a href="truongam.html">trick trường âm</a> cho 漢字読み.</li>
+        <li>Cuối tuần: tab <b>🤖 Test AI</b> ở mỗi chủ đề để làm đề mới (dạng giống đề thật), rồi ôn lại câu sai.</li>
+      </ol>
+      <div class="muted" style="margin-top:6px;font-size:12.5px">Điểm đỗ N3: tổng ≥ 95/180, và mỗi phần (Từ vựng·Ngữ pháp / Đọc / Nghe) ≥ 19/60.</div>
+    </details>
+
+    <h2 class="sec">Nghe hiểu</h2>
+    <div class="hub">
+      <a href="choukai.html"><span class="hub__ic">聴解</span><div><div class="hub__t">Luyện nghe N3<span class="hub__new">MỚI</span></div><div class="hub__d">Cách nói tắt (〜ちゃう・〜とく・〜なきゃ), từ khoá đổi đáp án, 即時応答, kính ngữ thông báo, âm dễ nhầm – có 🔊 đọc to & câu hỏi chỉ nghe</div><div class="hub__p" data-k="choukai"></div></div></a>
+    </div>
+
     <h2 class="sec">Từ vựng theo chủ đề</h2>
     <div class="hub">
       <a href="tinhcach.html"><span class="hub__ic">性格</span><div><div class="hub__t">Từ vựng tính cách</div><div class="hub__d">Tốt / xấu, thành ngữ 気が〜, 〜っぽい・〜屋・〜者</div><div class="hub__p" data-k="tinhcach"></div></div></a>
       <a href="tansuat.html"><span class="hub__ic">頻度</span><div><div class="hub__t">Từ chỉ tần suất & thời gian</div><div class="hub__d">Thang いつも→めったに, phó từ + ない, そろそろ・いよいよ・ようやく</div><div class="hub__p" data-k="tansuat"></div></div></a>
       <a href="doinghia.html"><span class="hub__ic">対義</span><div><div class="hub__t">Tính từ & từ đối nghĩa</div><div class="hub__d">1 từ nhiều từ trái nghĩa (薄い↔厚い/濃い), tính từ cảm xúc, cặp từ Hán</div><div class="hub__p" data-k="doinghia"></div></div></a>
       <a href="dongnghia.html"><span class="hub__ic">類義</span><div><div class="hub__t">Từ đồng nghĩa & 言い換え</div><div class="hub__d">Cặp nghĩa gần giống hay ra 問題4: phó từ, tính từ, động từ, Katakana, thành ngữ</div><div class="hub__p" data-k="dongnghia"></div></div></a>
+      <a href="fukushi.html"><span class="hub__ic">副詞</span><div><div class="hub__t">Phó từ hay ra<span class="hub__new">MỚI</span></div><div class="hub__d">きっと・せっかく・わざわざ・どうせ・必ずしも〜ない, phó từ đi với đuôi câu cố định</div><div class="hub__p" data-k="fukushi"></div></div></a>
+      <a href="onomatope.html"><span class="hub__ic">擬音</span><div><div class="hub__t">Từ tượng thanh / tượng hình<span class="hub__new">MỚI</span></div><div class="hub__d">どきどき・いらいら・ぐっすり・ぴかぴか・ぎりぎり… theo cảm xúc, cơ thể, đồ vật</div><div class="hub__p" data-k="onomatope"></div></div></a>
+      <a href="katakana.html"><span class="hub__ic">カナ</span><div><div class="hub__t">Từ Katakana hay ra<span class="hub__new">MỚI</span></div><div class="hub__d">Công việc, đời sống, mua sắm, máy tính + bẫy nghĩa khác tiếng Anh (クレーム, マンション…)</div><div class="hub__p" data-k="katakana"></div></div></a>
+      <a href="fukugo.html"><span class="hub__ic">複合</span><div><div class="hub__t">Động từ ghép<span class="hub__new">MỚI</span></div><div class="hub__d">〜出す・〜込む・〜合う・〜切る・〜直す, 取り〜・引き〜・見〜</div><div class="hub__p" data-k="fukugo"></div></div></a>
+      <a href="settou.html"><span class="hub__ic">接辞</span><div><div class="hub__t">Tiền tố & hậu tố<span class="hub__new">MỚI</span></div><div class="hub__d">不・無・未・非, 〜料・〜代・〜費・〜賃, 〜的・〜化・〜性, 〜家・〜者・〜員</div><div class="hub__p" data-k="settou"></div></div></a>
+      <a href="kanyouku.html"><span class="hub__ic">慣用</span><div><div class="hub__t">Quán ngữ thường gặp<span class="hub__new">MỚI</span></div><div class="hub__d">気になる・手が空く・目を通す・顔が広い・腹が立つ…</div><div class="hub__p" data-k="kanyouku"></div></div></a>
       <a href="noicau.html"><span class="hub__ic">接続</span><div><div class="hub__t">Từ nối câu</div><div class="hub__d">順接・逆接・添加・対比・説明・転換 – それで/そこで, ところが/ところで</div><div class="hub__p" data-k="noicau"></div></div></a>
       <a href="jita.html"><span class="hub__ic">自他</span><div><div class="hub__t">Tự / tha động từ (trick)</div><div class="hub__d">5 quy tắc đuôi 〜aる・〜す・〜eる, 〜ている / 〜てある</div><div class="hub__p" data-k="jita"></div></div></a>
       <a href="dongtu.html"><span class="hub__ic">訓読</span><div><div class="hub__t">Động từ kanji N3 đọc Kun</div><div class="hub__d">172 động từ 1 chữ Hán + 送り仮名, hay ra 漢字読み/表記 ở trên</div><div class="hub__p" data-k="dongtu"></div></div></a>
@@ -61,7 +89,7 @@
     </div>
   </main>
 
-  <script src="common.js?v=1096"></script>
+  <script src="common.js?v=1099"></script>
   <script>
     // Số mục đã đánh dấu thuộc của từng chủ đề
     document.querySelectorAll(".hub__p[data-k]").forEach(function (el) {

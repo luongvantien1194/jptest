@@ -120,10 +120,10 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 .cmp-d[open] > summary::before { content: "▾ "; }
 
 /* ---------- Cỡ chữ (--fs do nút A− / A+ đặt, mặc định 1) ---------- */
-.fs-ctl { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-card); padding: 2px; flex: none; }
-.fs-ctl button { border: none; background: transparent; color: var(--text); font-size: 14px; font-weight: 700; width: 34px; height: 28px; border-radius: 999px; cursor: pointer; }
+.fs-ctl { display: inline-flex; align-items: center; gap: 1px; border: 1px solid var(--border); border-radius: 999px; background: transparent; padding: 1px; flex: none; }
+.fs-ctl button { border: none; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 700; width: 28px; height: 22px; border-radius: 999px; cursor: pointer; }
 .fs-ctl button:active { background: var(--bg-soft); }
-.fs-ctl span { font-size: 11px; color: var(--text-muted); min-width: 34px; text-align: center; }
+.fs-ctl span { font-size: 10.5px; color: var(--text-muted); min-width: 30px; text-align: center; }
 
 .card__title { font-size: calc(16px * var(--fs, 1)); }
 .card__meta { font-size: calc(12px * var(--fs, 1)); }
@@ -168,20 +168,12 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 
 /* ---------- Điện thoại: dành tối đa chỗ cho nội dung ---------- */
 @media (max-width: 560px) {
-  /* Header không dính, gọn 1 dòng: tiêu đề cắt bớt, A−/A+ cùng hàng */
-  .top { position: relative; padding: 8px 10px 8px; }
-  .top__row { flex-wrap: nowrap; gap: 6px; }
-  .top__back { padding: 5px 8px; font-size: 13px; flex: none; }
-  .top__title { font-size: 15px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Header (đã gọn & không dính ở common.css): bớt thêm chữ phụ, A−/A+ thu nhỏ */
   .top__title small { display: none; }
-  .fs-ctl button { width: 28px; height: 26px; font-size: 13px; }
   .fs-ctl span { display: none; }
-  .progress { margin-top: 6px; }
-  .views { margin-top: 8px; }
-  .view-btn { padding: 6px 11px; font-size: 13px; }
 
   /* Lề & đệm nhỏ hơn → cột nội dung rộng hơn */
-  .wrap { padding: 10px 8px; }
+  .wrap { padding: 8px 8px; }
   .card { border-radius: 12px; margin-bottom: 10px; }
   .card__head { padding: 10px 10px; }
   .card__body { padding: 10px 8px 12px; }
@@ -219,8 +211,8 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 .ai-good { color: var(--green); }
 .ai-bad { color: var(--primary); }
 .ai-hist td, .ai-hist th { font-size: 13px; }
-.ai-bar { position: sticky; top: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 2px; margin-bottom: 10px; font-size: 14px; }
+.ai-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--border); padding: 4px 2px 6px; margin-bottom: 10px; font-size: 13px; }
 .ai-q { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
 .ai-q--ok { border-color: var(--green); }
 .ai-q--ng { border-color: var(--primary); }
@@ -245,3 +237,5 @@ mark.hl { background: var(--amber-soft); color: inherit; border-bottom: 2px soli
 .ai-score { font-size: 44px; font-weight: 800; }
 .ai-types-res { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--text-muted); margin: 6px 0; }
 .ai-result .chips { justify-content: center; }
+.ex--res { border-left-color: var(--blue); }
+.ex--res > b { color: var(--blue); font-family: system-ui, sans-serif; }

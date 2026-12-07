@@ -342,10 +342,6 @@
     if (mem && !mem.lock) mem.save();
   }
 
-  function setHeadVar() {
-    document.documentElement.style.setProperty("--head-h", N3.headerLine() + "px");
-  }
-
   // ---------- Sự kiện ----------
   document.getElementById("views").addEventListener("click", function (e) {
     var b = e.target.closest("[data-view]");
@@ -420,10 +416,8 @@
   bindToggle("opt-hide", "hide", function () { document.body.classList.toggle("hide-mode", ui.hide); });
   document.body.classList.toggle("hide-mode", !!ui.hide);
   bindToggle("opt-n3k", "n3k", function () { resetAndRender("words"); });
-  bindToggle("opt-unknown", "unknown", function () { renderWords(); });
-  bindToggle("opt-kunknown", "kunknown", function () { renderKanji(); });
-
-  window.addEventListener("resize", setHeadVar);
+  bindToggle("opt-unknown", "unknown", function () { mem.keep(renderWords); });
+  bindToggle("opt-kunknown", "kunknown", function () { mem.keep(renderKanji); });
 
   // ---------- Khởi tạo: khôi phục tab, số dòng đã tải và vị trí ----------
   var mem = new N3.ScrollMemory("n3review_freq_pos", function () {
@@ -436,9 +430,7 @@
   }
   renderChips();
   updateProgress();
-  setHeadVar();
   switchView(saved.view || "words");
   N3.addToTop();
   mem.restore();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setHeadVar);
 })();
