@@ -1,4 +1,3 @@
-
 // Tab "Luyện thi" — thi thử JLPT (文字・語彙 / 文法 / 読解, không có 聴解).
 // Luồng: chọn level + lượng câu (1/3, 1/2, như đề thật) → app soạn prompt theo đúng cấu trúc đề JLPT thật rồi mở ChatGPT
 // (prompt cũng được copy sẵn) → ChatGPT tự sinh câu hỏi + đáp án theo level (không dùng data từ vựng/ngữ pháp của app)
@@ -84,7 +83,7 @@
       section: "grammar", jp: "文の組み立て", vi: "Sắp xếp câu (★)", w: 1.2, out: 3,
       ins: "つぎの文の ★ に入る最もよいものを、1・2・3・4から一つえらびなさい。",
       hint: "Sắp xếp 4 cụm thành câu đúng, chọn cụm nằm ở vị trí ★.",
-      spec: "q là câu có đúng 4 chỗ trống viết ＿＿ cách nhau bằng dấu cách, 1 trong 4 chỗ thay bằng ★ (vị trí ★ đổi giữa các câu), vd: \"あそこで ＿＿ ＿＿ ★ ＿＿ は田中さんです。\"; options là 4 cụm cần xếp vào 4 chỗ trống; answer là cụm đứng ở vị trí ★; thêm full: câu hoàn chỉnh đã xếp đúng."
+      spec: "q là câu có đúng 4 chỗ trống viết ＿＿ cách nhau bằng dấu cách, 1 trong 4 chỗ thay bằng ★ (vị trí ★ đổi giữa các câu), vd: \"あそこで ＿＿ ＿＿ ★ ＿＿ は田中さんです。\"; options là 4 cụm cần xếp vào 4 chỗ trống; answer là cụm đứng ở vị trí ★; thêm full: câu hoàn chỉnh đã xếp đúng. Tự kiểm tra trước khi trả: điền 4 cụm vào 4 chỗ trống theo đúng thứ tự phải ra y hệt full, và answer chính là cụm rơi vào ô ★."
     },
     BUNSHOU: {
       section: "grammar", jp: "文章の文法", vi: "Ngữ pháp trong đoạn văn", w: 1, out: 3, passage: true,
@@ -573,6 +572,50 @@
     return String(s == null ? "" : s).replace(/[\s　～~〜。、【】「」]/g, "").replace(/^[1-4１-４][\.．:：、)）]/, "");
   }
 
+  /**
+   * Dạng ★ (sắp xếp câu): ChatGPT hay đặt ★ lệch với câu đúng (full) / ghi answer sai.
+   * Tính lại đáp án từ chính câu hỏi: thử mọi cách xếp các cụm vào chỗ trống sao cho ra đúng câu full,
+   * rồi lấy cụm nằm ở vị trí ★. Trả về index đáp án, hoặc -1 nếu không xác định được (giữ answer cũ).
+   */
+  function starAnswer(qText, options, full) {
+    if (!qText || !full || qText.indexOf("★") === -1 || options.length < 2 || options.length > 5) return -1;
+    var BLANK = /★|[＿_]+/g;
+    var slots = qText.match(BLANK) || [];
+    if (slots.length !== options.length) return -1;
+    var star = slots.indexOf("★");
+    if (star === -1 || slots.lastIndexOf("★") !== star) return -1;
+    var segs = qText.split(BLANK);
+    function norm(t) { return String(t).replace(/<[^>]*>/g, "").replace(/[\s　【】「」。、．，,.]/g, ""); }
+    var target = norm(full), opts = options.map(norm);
+    var found = [];
+    (function perm(used, order) {
+      if (order.length === opts.length) {
+        var t = segs[0];
+        order.forEach(function (oi, k) { t += opts[oi] + segs[k + 1]; });
+        if (norm(t) === target && found.indexOf(order[star]) === -1) found.push(order[star]);
+        return;
+      }
+      for (var i = 0; i < opts.length; i++) if (!used[i]) { used[i] = 1; perm(used, order.concat(i)); used[i] = 0; }
+    })([], []);
+    if (found.length === 1) return found[0];
+    if (found.length > 1) return -1; // nhiều cách xếp cho đáp án khác nhau → không đoán
+    // Câu full lệch chữ ở phần cố định → xếp theo vị trí xuất hiện của từng cụm trong full
+    var pos = opts.map(function (o) { return o ? target.indexOf(o) : -1; });
+    if (pos.some(function (x) { return x === -1; })) return -1;
+    var order = opts.map(function (_, i) { return i; }).sort(function (a, b) { return pos[a] - pos[b]; });
+    for (var k = 1; k < order.length; k++) if (pos[order[k]] < pos[order[k - 1]] + opts[order[k - 1]].length) return -1; // chồng lấn
+    return order[star];
+  }
+
+  /** Sửa đáp án dạng ★ của 1 câu đã dựng (q.q, q.options, q.answer, q.full). Trả về true nếu có đổi. */
+  function fixStar(q) {
+    var i = starAnswer(q.q, q.options, q.full);
+    if (i === -1 || i === q.answer) return false;
+    q.answer = i;
+    q.starFixed = true;
+    return true;
+  }
+
   /** Câu hỏi: { q, options, answer (index trong options), explain, full } hoặc null nếu không hợp lệ */
   function parseQuestion(obj, code) {
     if (!obj || typeof obj !== "object") return null;
@@ -587,11 +630,13 @@
     var q = str(obj.q || obj.question);
     if (options.length < 2 || idx === -1) return null;
     if (!q && code !== "BUNSHOU") return null;
-    return {
+    var out = {
       q: q, options: options, answer: idx, explain: str(obj.explain), full: str(obj.full),
       vi: str(obj.vi || obj.translation), wrong: parseWrong(obj.wrong), words: parseWords(obj.words || obj.word),
       grammar: parseGrammar(obj.grammar), evidence: str(obj.evidence)
     };
+    fixStar(out);
+    return out;
   }
 
   // Lời giải chi tiết: ChatGPT có thể trả object / chuỗi thay vì mảng → chuẩn hoá, bỏ mục rỗng
@@ -819,6 +864,17 @@
   function loadSession() {
     var s = load(SESSION_KEY);
     if (!s || !Array.isArray(s.parts) || !s.parts.length || !s.answers) return null;
+    // Bài đã lưu từ trước bản sửa: tính lại đáp án dạng ★ (và điểm nếu đã nộp)
+    var changed = false;
+    s.parts.forEach(function (p) {
+      (p.groups || []).forEach(function (g) {
+        (g.questions || []).forEach(function (q) { if (fixStar(q)) changed = true; });
+      });
+    });
+    if (changed) {
+      if (s.submitted) s.result = grade(s);
+      save(SESSION_KEY, s);
+    }
     return s;
   }
   function saveSession() {
@@ -902,6 +958,7 @@
               answer: order.indexOf(q.answer),
               explain: q.explain,
               full: q.full,
+              starFixed: q.starFixed,
               vi: q.vi,
               wrong: q.wrong,
               words: q.words,
@@ -1915,6 +1972,9 @@
       ans.appendChild(rich("span", "ex-detail-jp", q.options[chosen]));
     }
     d.appendChild(ans);
+    if (q.starFixed) {
+      d.appendChild(el("div", "ex-ng", "⚠️ Đáp án đã được tính lại theo vị trí ★ và \"Câu đúng\" (ChatGPT ghi đáp án lệch). Phần giải thích bên dưới có thể vẫn nói theo đáp án cũ."));
+    }
 
     if (q.full) d.appendChild(detailRow("Câu đúng", rich("span", "ex-detail-jp", q.full)));
     if (q.vi) d.appendChild(detailRow("Dịch", el("span", "", q.vi)));
