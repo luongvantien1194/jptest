@@ -1598,7 +1598,7 @@ const vocabData = [
   {
     "Lesson": 3,
     "level": "n5",
-    "Hiragana": "しんおおさka",
+    "Hiragana": "しんおおさか",
     "Romaji": "shin oosaka",
     "Kanji": "新大阪",
     "Meaning": "tên một nhà ga ở Osaka",
@@ -4298,7 +4298,7 @@ const vocabData = [
   {
     "Lesson": 8,
     "level": "n5",
-    "Hiragana": "安い",
+    "Hiragana": "やすい",
     "Romaji": "yasui",
     "Kanji": "安い",
     "Meaning": "rẻ",
@@ -14030,7 +14030,7 @@ const vocabData = [
   {
     "Lesson": 30,
     "level": "n4",
-    "Hiragana": "にんにょう",
+    "Hiragana": "にんぎょう",
     "Romaji": "ningyou",
     "Kanji": "人形",
     "Meaning": "con búp bê, con rối",
@@ -15914,7 +15914,7 @@ const vocabData = [
   {
     "Lesson": 33,
     "level": "n4",
-    "Hiragana": "ちゅうしゃいはn",
+    "Hiragana": "ちゅうしゃいはん",
     "Romaji": "chuusha ihan",
     "Kanji": "駐車違反",
     "Meaning": "đỗ xe trái phép",
@@ -20606,7 +20606,7 @@ const vocabData = [
   {
     "Lesson": 42,
     "level": "n4",
-    "Hiragana": "ふろしki",
+    "Hiragana": "ふろしき",
     "Romaji": "furoshiki",
     "Kanji": "",
     "Meaning": "khăn vải gói đồ (truyền thống Nhật)",
@@ -20930,7 +20930,7 @@ const vocabData = [
   {
     "Lesson": 42,
     "level": "n4",
-    "Hiragana": "今では",
+    "Hiragana": "いまでは",
     "Romaji": "ima de wa",
     "Kanji": "今では",
     "Meaning": "hiện nay, bây giờ (so với trước kia)",
@@ -23834,7 +23834,7 @@ const vocabData = [
   {
     "Lesson": 48,
     "level": "n4",
-    "Hiragana": "おya",
+    "Hiragana": "おや",
     "Romaji": "oya",
     "Kanji": "親",
     "Meaning": "bố mẹ",
@@ -24338,7 +24338,7 @@ const vocabData = [
   {
     "Lesson": 50,
     "level": "n4",
-    "Hiragana": "おりまsu",
+    "Hiragana": "おります",
     "Romaji": "orimasu",
     "Kanji": "",
     "Meaning": "ở",

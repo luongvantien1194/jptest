@@ -803,7 +803,7 @@ window._vocabExtra1ToEdit.push(
   {"Lesson":221,"level":"n3","Hiragana":"かざり","Romaji":"kazari","Kanji":"飾り","Meaning":"đồ trang trí","category":1,"Vru":"飾りを飾ります","type":"","note":""},
   // --- Lesson 222: あそび ---
   {"Lesson":222,"level":"n3","Hiragana":"あそび","Romaji":"asobi","Kanji":"遊び","Meaning":"trò chơi, sự vui chơi","category":1,"Vru":"遊びます","type":"","note":""},
-  {"Lesson":222,"level":"n3","Hiragana":"なすあそび","Romaji":"sunaasobi","Kanji":"砂遊び","Meaning":"chơi cát","category":1,"Vru":"砂遊びします","type":"","note":""},
+  {"Lesson":222,"level":"n3","Hiragana":"すなあそび","Romaji":"sunaasobi","Kanji":"砂遊び","Meaning":"chơi cát","category":1,"Vru":"砂遊びします","type":"","note":""},
   {"Lesson":222,"level":"n3","Hiragana":"みずあそび","Romaji":"mizuasobi","Kanji":"水遊び","Meaning":"chơi nước","category":1,"Vru":"水遊びします","type":"","note":""},
   {"Lesson":222,"level":"n3","Hiragana":"にんぎょうあそび","Romaji":"ningyouasobi","Kanji":"人形遊び","Meaning":"chơi búp bê","category":1,"Vru":"人形遊びします","type":"","note":""},
   // --- Lesson 223: あつまり ---
@@ -1504,7 +1504,7 @@ window._vocabExtra1ToEdit.push(
 {"Lesson":383,"level":"n3","Hiragana":"じょうけんがわるい","Romaji":"jōken ga warui","Kanji":"条件が悪い","Meaning":"điều kiện xấu","category":10,"Vru":"","type":"","note":""},
 {"Lesson":383,"level":"n3","Hiragana":"ひつようじょうけん","Romaji":"hitsuyō jōken","Kanji":"必要条件","Meaning":"điều kiện cần thiết","category":1,"Vru":"","type":"","note":""},
 {"Lesson":384,"level":"n3","Hiragana":"しめきり","Romaji":"shimekiri","Kanji":"締め切り","Meaning":"hạn cuối","category":1,"Vru":"","type":"","note":""},
-{"Lesson":384,"level":"n3","Hiragana":"しめきりがおそびる","Romaji":"shimekiri ga nobiru","Kanji":"締め切りが延びる","Meaning":"thời hạn được kéo dài","category":10,"Vru":"締め切りが延びます","type":"","note":""},
+{"Lesson":384,"level":"n3","Hiragana":"しめきりがのびる","Romaji":"shimekiri ga nobiru","Kanji":"締め切りが延びる","Meaning":"thời hạn được kéo dài","category":10,"Vru":"締め切りが延びます","type":"","note":""},
 {"Lesson":384,"level":"n3","Hiragana":"しめきりをのばす","Romaji":"shimekiri o nobasu","Kanji":"締め切りを延ばす","Meaning":"kéo dài thời hạn","category":10,"Vru":"締め切りを延ばします","type":"","note":""},
 {"Lesson":384,"level":"n3","Hiragana":"しめきる","Romaji":"shimekiru","Kanji":"締め切る","Meaning":"chấm dứt, ngừng, thôi","category":2,"Vru":"締め切ります","type":"Nhóm I","note":"tha động từ"},
 {"Lesson":385,"level":"n3","Hiragana":"きかん","Romaji":"kikan","Kanji":"期間","Meaning":"kỳ, thời kỳ","category":1,"Vru":"","type":"","note":""},
@@ -1692,7 +1692,7 @@ window._vocabExtra1ToEdit.push(
 {"Lesson":440,"level":"n3","Hiragana":"かえす","Romaji":"kaesu","Kanji":"返す","Meaning":"trả lại","category":2,"Vru":"返します","type":"Nhóm I","note":"tha động từ"},
 {"Lesson":441,"level":"n3","Hiragana":"ゆずる","Romaji":"yuzuru","Kanji":"譲る","Meaning":"bàn giao, chuyển nhượng","category":2,"Vru":"譲ります","type":"Nhóm I","note":"tha động từ"},
 {"Lesson":442,"level":"n3","Hiragana":"たすかる","Romaji":"tasukaru","Kanji":"助かる","Meaning":"được cứu giúp, sống sót, có lợi, có ích","category":2,"Vru":"助かります","type":"Nhóm I","note":"tự động từ"},
-{"Lesson":442,"level":"n3","Hiragana":"ぞうじょする","Romaji":"zōjo suru","Kanji":"救助する","Meaning":"cứu trợ","category":2,"Vru":"救助します","type":"Nhóm III","note":"tha động từ"},
+{"Lesson":442,"level":"n3","Hiragana":"きゅうじょする","Romaji":"kyūjo suru","Kanji":"救助する","Meaning":"cứu trợ","category":2,"Vru":"救助します","type":"Nhóm III","note":"tha động từ"},
 {"Lesson":443,"level":"n3","Hiragana":"たすける","Romaji":"tasukeru","Kanji":"助ける","Meaning":"cứu, giúp","category":2,"Vru":"助けます","type":"Nhóm II","note":"tha động từ"},
 {"Lesson":443,"level":"n3","Hiragana":"たすけ","Romaji":"tasuke","Kanji":"助け","Meaning":"sự trợ giúp","category":1,"Vru":"","type":"","note":""},
 {"Lesson":443,"level":"n3","Hiragana":"たすけをよぶ","Romaji":"tasuke o yobu","Kanji":"助けを呼ぶ","Meaning":"gọi, cầu sự trợ giúp","category":10,"Vru":"助けを呼びます","type":"","note":""},
@@ -2645,8 +2645,8 @@ window._vocabExtra1ToEdit.push(
 {"Lesson":744,"level":"n3","Hiragana":"おもいやりがない","Romaji":"omoiyari ga nai","Kanji":"思いやりがない","Meaning":"không có sự quan tâm","category":10,"Vru":"","type":"","note":""},
 {"Lesson":745,"level":"n3","Hiragana":"ねっちゅうする","Romaji":"necchū suru","Kanji":"熱中する","Meaning":"mải mê, nghiện, tập trung cao độ","category":2,"Vru":"熱中します","type":"Nhóm III","note":"tự động từ"},
 {"Lesson":746,"level":"n3","Hiragana":"くらす","Romaji":"kurasu","Kanji":"暮らす","Meaning":"sống","category":2,"Vru":"暮らします","type":"Nhóm I","note":"tự động từ"},
-{"Lesson":746,"level":"n3","Hiragana":"としがらし","Romaji":"toshigurashi","Kanji":"都市暮らし","Meaning":"sống ở thành phố","category":1,"Vru":"","type":"","note":""},
-{"Lesson":746,"level":"n3","Hiragana":"ひとりぐらし","Romaji":"hitorigurashi","Kanji":"一人暮らし","Meaning":"sống một mình","category":1,"Vru":"","type":"","note":""},
+{"Lesson":746,"level":"n3","Hiragana":"としぐらし","Romaji":"toshigurashi","Kanji":"都市暮らし","Meaning":"sống ở thành phố","category":1,"Vru":"","type":"","note":""},
+{"Lesson":746,"level":"n3","Hiragana":"ひとりぐらし","Romaji":"hitorigurashi","Kanji":"一人暮らし","Meaning":"sống một mình","category":1,"Vru":"","type":"","note":""},
 {"Lesson":746,"level":"n3","Hiragana":"せいかつする","Romaji":"seikatsu suru","Kanji":"生活する","Meaning":"sống, sinh sống","category":2,"Vru":"生活します","type":"Nhóm III","note":"tự động từ"},
 {"Lesson":746,"level":"n3","Hiragana":"くらし","Romaji":"kurashi","Kanji":"暮らし","Meaning":"cuộc sống","category":1,"Vru":"","type":"","note":""},
 {"Lesson":747,"level":"n3","Hiragana":"まく","Romaji":"maku","Kanji":"巻く","Meaning":"quấn, bọc, choàng","category":2,"Vru":"巻きます","type":"Nhóm I","note":"tha động từ"},
@@ -2903,7 +2903,7 @@ window._vocabExtra1ToEdit.push(
 {"Lesson":830,"level":"n3","Hiragana":"ロボット","Romaji":"robotto","Kanji":"ロボット","Meaning":"robot","category":1,"Vru":"","type":"","note":"Từ mượn tiếng Anh: robot (gốc tiếng Séc robota)"},
 {"Lesson":830,"level":"n3","Hiragana":"さんぎょう","Romaji":"sangyō","Kanji":"産業","Meaning":"robot công nghiệp","category":1,"Vru":"","type":"","note":""},
 {"Lesson":831,"level":"n3","Hiragana":"エネルギー","Romaji":"enerugī","Kanji":"エネルギー","Meaning":"năng lượng","category":1,"Vru":"","type":"","note":"Từ mượn tiếng Đức: Energie"},
-{"Lesson":831,"level":"n3","Hiragana":"げんしか","Romaji":"genshika","Kanji":"原子力","Meaning":"năng lượng nguyên tử","category":1,"Vru":"","type":"","note":""},
+{"Lesson":831,"level":"n3","Hiragana":"げんしりょく","Romaji":"genshiryoku","Kanji":"原子力","Meaning":"năng lượng nguyên tử","category":1,"Vru":"","type":"","note":""},
 {"Lesson":831,"level":"n3","Hiragana":"ねつ","Romaji":"netsu","Kanji":"熱","Meaning":"năng lượng nhiệt","category":1,"Vru":"","type":"","note":""},
 {"Lesson":831,"level":"n3","Hiragana":"たいよう","Romaji":"taiyō","Kanji":"太陽","Meaning":"năng lượng mặt trời","category":1,"Vru":"","type":"","note":""},
 {"Lesson":831,"level":"n3","Hiragana":"しょうエネ","Romaji":"shō ene","Kanji":"省エネ","Meaning":"tiết kiệm năng lượng","category":1,"Vru":"","type":"","note":"エネ ← viết tắt của エネルギー (tiếng Đức Energie)"},
@@ -2965,8 +2965,8 @@ window._vocabExtra1ToEdit.push(
   { "Lesson": 24, "level": "n3", "Hiragana": "たいしょくきん", "Romaji": "", "Kanji": "退職金", "Meaning": "Tiền hưu trí", "category": "", "Vru": "", "type": "", "note": "" },
   // --- Lesson 25: しつぎょうりつ ---
   { "Lesson": 25, "level": "n3", "Hiragana": "しつぎょうりつ", "Romaji": "", "Kanji": "失業率", "Meaning": "Tỷ lệ thất nghiệp", "category": "", "Vru": "", "type": "", "note": "" },
-  // --- Lesson 25: しつぎょしゃ ---
-  { "Lesson": 25, "level": "n3", "Hiragana": "しつぎょしゃ", "Romaji": "", "Kanji": "失業者", "Meaning": "Người thất nghiệp", "category": "", "Vru": "", "type": "", "note": "" },
+  // --- Lesson 25: しつぎょうしゃ ---
+  { "Lesson": 25, "level": "n3", "Hiragana": "しつぎょうしゃ", "Romaji": "", "Kanji": "失業者", "Meaning": "Người thất nghiệp", "category": "", "Vru": "", "type": "", "note": "" },
   // --- Lesson 25: しつぎょうほけん ---
   { "Lesson": 25, "level": "n3", "Hiragana": "しつぎょうほけん", "Romaji": "", "Kanji": "失業保険", "Meaning": "Bảo hiểm thất nghiệp", "category": "", "Vru": "", "type": "", "note": "" },
  
