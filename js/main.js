@@ -52,9 +52,12 @@
       optionCount: 6,
       questionField: "hiragana",
       answerField: "meaning",
+      /** Hiện cả Hiragana lẫn Kanji ở câu hỏi / đáp án (chỉ có tác dụng khi field là hiragana hoặc kanji) */
+      questionShowBoth: false,
+      answerShowBoth: false,
       isStar: false,
       isNotMastered: false,
-      readAfterAnswer: true,
+      readAfterAnswer: false,
     },
     tts: {
       active: false,
@@ -2067,8 +2070,8 @@
     detailModalState.el.classList.remove("detail-modal--taitho");
     detailModalState.el.setAttribute("aria-hidden", "true");
     state.ui.detailModal.isOpen = false;
+    // Đóng khi đang làm test chỉ là tạm dừng (mapping: dừng đồng hồ), mở lại thì làm tiếp — xem resumeRunningTest
     clearMappingTestTimer();
-    state.mappingTestState.isActive = false;
     clearKanjiDetailResumeHint();
     if (vocabAutoNextPausedByKanjiDetail) {
       vocabAutoNextPausedByKanjiDetail = false;
@@ -4475,6 +4478,100 @@
     return questions;
   }
 
+  // ----- Dùng chung cho các bài test: tạm đóng / làm tiếp / kết thúc -----
+
+  /** Bài test đã bắt đầu và chưa kết thúc (kể cả đang tạm đóng modal) */
+  function isTestRunning(ts) {
+    return !!ts.isActive && !ts.isFinished;
+  }
+
+  /** Modal đang mở và đang hiện câu hỏi — các setTimeout của bài test chỉ được vẽ lại khi true,
+   *  nếu không sẽ tự bật lại modal user vừa đóng hoặc đè lên popup khác. */
+  function isTestScreenVisible() {
+    return !!state.ui.detailModal.isOpen && !!detailModalState.bodyEl &&
+      !!detailModalState.bodyEl.querySelector(".test-question, .mapping-game");
+  }
+
+  /**
+   * Đang có bài test làm dở (lỡ đóng modal) thì mở lại đúng bài đó và trả về true.
+   * family: "vocab" (tab Từ vựng / Ôn tập / Học mỗi ngày) | "kanji"
+   */
+  function resumeRunningTest(family) {
+    if (family === "kanji") {
+      if (isTestRunning(state.kanjiTestState)) {
+        resumeKanjiTest();
+        return true;
+      }
+    } else if (isTestRunning(state.testState)) {
+      renderTestQuestion();
+      return true;
+    } else if (isTestRunning(state.assembleTestState)) {
+      renderAssembleTestQuestion();
+      return true;
+    }
+    if (isTestRunning(state.mappingTestState) && state.mappingTestState.source === family) {
+      resumeMappingTest();
+      return true;
+    }
+    return false;
+  }
+
+  /** Nút "Kết thúc" trên đầu câu hỏi: cách duy nhất để dừng bài test giữa chừng (nút ✕ chỉ tạm đóng). */
+  function createEndTestButton(onEnd) {
+    var btn = createElement("button", "btn-ghost btn-ghost--danger test-end-btn", "Kết thúc");
+    btn.type = "button";
+    btn.title = "Dừng bài test và xem kết quả các câu đã làm";
+    btn.addEventListener("click", function () {
+      if (confirm("Kết thúc bài test? Các câu chưa làm sẽ được bỏ qua.")) onEnd();
+    });
+    return btn;
+  }
+
+  /** Kết thúc giữa chừng: đã làm ít nhất 1 câu thì hiện kết quả, chưa làm câu nào thì đóng luôn. */
+  function endTest(ts, renderResult) {
+    if (ts.answers.length > 0) {
+      renderResult();
+      return;
+    }
+    ts.isActive = false;
+    closeDetailModal();
+  }
+
+  /** Câu mở đầu màn kết quả, phân biệt làm hết và kết thúc sớm */
+  function getTestDoneText(done, total, doneText) {
+    return done < total ? "Đã kết thúc sớm: làm " + done + " / " + total + " câu." : doneText;
+  }
+
+  /** Text hiển thị của 1 từ theo field; showBoth: ghép cả Hiragana và Kanji, field đang chọn đứng trước (vd "わたし / 私"). */
+  function getVocabTestText(word, field, showBoth) {
+    var hira = String((word.hiragana != null ? word.hiragana : word.Hiragana) || "").trim();
+    var kanji = String((word.kanji != null ? word.kanji : word.Kanji) || "").trim();
+    if (field === "meaning") return (word.meaning != null ? word.meaning : word.Meaning) || "";
+    if (!showBoth) return field === "kanji" ? kanji : hira;
+    // Từ không có Kanji (hoặc Kanji trùng Hiragana) thì chỉ hiện 1 lần
+    var parts = field === "kanji" ? [kanji, hira] : [hira, kanji];
+    return parts.filter(function (t, i) { return t && parts.indexOf(t) === i; }).join(" / ");
+  }
+
+  /** Checkbox "Hiện cả Hira / Kanji" đặt dưới select Câu hỏi / Đáp án; tự khoá khi select đang là Nghĩa. */
+  function createShowBothCheckbox(id, select, checked) {
+    var label = createElement("label", "kt-mode-label", "");
+    var input = createElement("input", "kt-mode-cb", "");
+    input.type = "checkbox";
+    input.id = id;
+    input.checked = !!checked;
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(" Hiện cả Hira / Kanji"));
+    function sync() {
+      input.disabled = select.value === "meaning";
+      label.style.opacity = input.disabled ? "0.5" : "";
+      label.title = input.disabled ? "Chọn Hiragana hoặc Kanji để dùng tuỳ chọn này" : "";
+    }
+    select.addEventListener("change", sync);
+    sync();
+    return { label: label, input: input };
+  }
+
   function renderTestInitialMessage() {
     const container = document.getElementById("vocab-test-container");
     if (container) {
@@ -4586,6 +4683,8 @@
     });
     qFieldGroup.appendChild(qFieldLabel);
     qFieldGroup.appendChild(qFieldSelect);
+    const qShowBoth = createShowBothCheckbox("vocab-test-question-show-both", qFieldSelect, state.testState.questionShowBoth);
+    qFieldGroup.appendChild(qShowBoth.label);
     configGrid.appendChild(qFieldGroup);
 
     // Setting: Đáp án hiển thị field nào
@@ -4603,6 +4702,8 @@
     });
     aFieldGroup.appendChild(aFieldLabel);
     aFieldGroup.appendChild(aFieldSelect);
+    const aShowBoth = createShowBothCheckbox("vocab-test-answer-show-both", aFieldSelect, state.testState.answerShowBoth);
+    aFieldGroup.appendChild(aShowBoth.label);
     configGrid.appendChild(aFieldGroup);
 
     // Setting: có check star ko
@@ -4633,7 +4734,7 @@
     const readAfterAnswerField = createElement("div", "field-group", "");
     const readAfterAnswerLabel = createElement("div", "field-label", "Đọc từ vựng sau khi chọn đáp án");
     const readAfterAnswerInput = createElement("input", "", "");
-    readAfterAnswerInput.checked = state.testState.readAfterAnswer !== false;
+    readAfterAnswerInput.checked = !!state.testState.readAfterAnswer;
     readAfterAnswerInput.type = 'checkbox';
     readAfterAnswerInput.style = 'text-align: left';
     readAfterAnswerInput.id = "vocab-test-read-after-answer";
@@ -4653,6 +4754,13 @@
       var answerField = aFieldSelect.value || "meaning";
       if (questionField === answerField) {
         alert("Câu hỏi và đáp án không được trùng trường hiển thị.");
+        return;
+      }
+      var questionShowBoth = questionField !== "meaning" && qShowBoth.input.checked;
+      var answerShowBoth = answerField !== "meaning" && aShowBoth.input.checked;
+      // Một bên hiện cả Hira / Kanji mà bên kia cũng là Hira hoặc Kanji thì lộ đáp án
+      if ((questionShowBoth || answerShowBoth) && questionField !== "meaning" && answerField !== "meaning") {
+        alert("Khi hiện cả Hira / Kanji thì bên còn lại phải là Nghĩa tiếng Việt (nếu không sẽ lộ đáp án).");
         return;
       }
       var questionCount = parseInt(qCountInput.value, 10);
@@ -4753,6 +4861,8 @@
       state.testState.optionCount = optionCount;
       state.testState.questionField = questionField;
       state.testState.answerField = answerField;
+      state.testState.questionShowBoth = questionShowBoth;
+      state.testState.answerShowBoth = answerShowBoth;
       state.testState.isStar = isStar;
       state.testState.isNotMastered = isNotMastered;
       state.testState.readAfterAnswer = readAfterAnswer;
@@ -4817,11 +4927,13 @@
     const qField = testState.questionField || "hiragana";
     const aField = testState.answerField || "meaning";
 
-    const questionText = questionWord[qField] || questionWord.hiragana || questionWord.kanji || "";
-    const correctAnswer = questionWord[aField] || "";
+    const questionText = getVocabTestText(questionWord, qField, testState.questionShowBoth) || questionWord.hiragana || questionWord.kanji || "";
+    const correctAnswer = getVocabTestText(questionWord, aField, testState.answerShowBoth);
 
     var fieldLabelMap = { hiragana: "Hiragana", kanji: "Kanji", meaning: "Nghĩa" };
-    var qSubText = "Chọn " + (fieldLabelMap[aField] || "đáp án") + " đúng cho " + (fieldLabelMap[qField] || "từ") + " trên";
+    var qLabelText = testState.questionShowBoth ? "từ" : (fieldLabelMap[qField] || "từ");
+    var aLabelText = testState.answerShowBoth ? "từ" : (fieldLabelMap[aField] || "đáp án");
+    var qSubText = "Chọn " + aLabelText + " đúng cho " + qLabelText + " trên";
 
     // Lọc đáp án sai theo cùng category và phạm vi lesson đã chọn
     const selectedCategory = testState.selectedCategory || "all";
@@ -4861,9 +4973,7 @@
     const otherMeanings = answerPool
       .map(function (v) {
         if (!v) return null;
-        if (aField === "hiragana") return v.hiragana != null ? v.hiragana : v.Hiragana;
-        if (aField === "kanji") return v.kanji != null ? v.kanji : v.Kanji;
-        return v.meaning != null ? v.meaning : v.Meaning;
+        return getVocabTestText(v, aField, testState.answerShowBoth);
       })
       .filter(function (m) { return m; });
 
@@ -4897,10 +5007,19 @@
     const right = createElement("div", "", "Đã đúng: " + testState.correctCount);
     header.appendChild(left);
     header.appendChild(right);
+    header.appendChild(createEndTestButton(function () { endTest(testState, renderTestResult); }));
     questionWrapper.appendChild(header);
 
     const qMain = createElement("div", "test-question-main", "");
     const qText = createElement("div", "test-question-text", questionText || "");
+    // Hiện cả hai: đặt Hiragana nhỏ phía trên chữ Kanji; từ nào không tự khớp được thì giữ kiểu "うちます / 打ちます"
+    if (testState.questionShowBoth && window.JpFurigana) {
+      const furigana = window.JpFurigana.createElement(questionWord.hiragana, questionWord.kanji);
+      if (furigana) {
+        qText.textContent = "";
+        qText.appendChild(furigana);
+      }
+    }
     const qSub = createElement("div", "test-question-sub", qSubText);
     qMain.appendChild(qText);
     qMain.appendChild(qSub);
@@ -4987,7 +5106,8 @@
     }
 
     const testState = state.testState;
-    const total = testState.questions.length;
+    testState.isFinished = true;
+    const total = testState.answers.length;
     const score = testState.correctCount;
     const percent = total > 0 ? (score / total) * 100 : 0;
     const wrongList = testState.answers.filter(function (a) {
@@ -5003,7 +5123,7 @@
     const scoreDetail = createElement(
       "div",
       "score-detail",
-      "Hoàn thành bài test. Số câu sai: " + wrongList.length + "."
+      getTestDoneText(total, testState.questions.length, "Hoàn thành bài test.") + " Số câu sai: " + wrongList.length + "."
     );
     wrapper.appendChild(scoreMain);
     wrapper.appendChild(scoreDetail);
@@ -5161,6 +5281,7 @@
   }
 
   function startAssembleTest() {
+    if (resumeRunningTest("vocab")) return;
     var ts = state.assembleTestState;
     ts.isActive = false;
     ts.isFinished = false;
@@ -5433,6 +5554,7 @@
     var header = createElement("div", "test-question-header", "");
     header.appendChild(createElement("div", "", "Câu " + (ts.currentIndex + 1) + " / " + ts.questions.length));
     header.appendChild(createElement("div", "", "Đã đúng: " + ts.correctCount));
+    header.appendChild(createEndTestButton(function () { endTest(ts, renderAssembleTestResult); }));
     questionWrapper.appendChild(header);
 
     var qMain = createElement("div", "test-question-main", "");
@@ -5553,11 +5675,13 @@
     if (answerRow) {
       answerRow.classList.add("assemble-answer-row--wrong");
     }
+    var answersRef = ts.answers;
     setTimeout(function () {
+      assembleProcessing = false;
+      if (ts.answers !== answersRef || !isTestRunning(ts)) return;
       ts.selectedIds = [];
       ts.revealedFrom = null;
-      assembleProcessing = false;
-      renderAssembleTestQuestion();
+      if (isTestScreenVisible()) renderAssembleTestQuestion();
     }, 500);
   }
 
@@ -5596,14 +5720,16 @@
     renderAssembleTestQuestion();
 
     var builtIndexAtReveal = ts.builtIndex;
+    var answersRef = ts.answers;
     setTimeout(function () {
+      assembleProcessing = false;
+      if (ts.answers !== answersRef || !isTestRunning(ts)) return;
       // Chỉ ẩn lại nếu vẫn đang ở đúng câu hỏi lúc bấm ⚡ (chưa bị xoá/next bởi thao tác khác)
       if (ts.builtIndex === builtIndexAtReveal) {
         ts.selectedIds = keptIds;
         ts.revealedFrom = null;
       }
-      assembleProcessing = false;
-      renderAssembleTestQuestion();
+      if (isTestScreenVisible()) renderAssembleTestQuestion();
     }, 1000);
   }
 
@@ -5644,21 +5770,20 @@
       speakJapanese(hiragana, null);
     }
 
+    var answersRef = ts.answers;
     setTimeout(function () {
       assembleProcessing = false;
-      if (ts.currentIndex < ts.questions.length - 1) {
-        ts.currentIndex += 1;
-        renderAssembleTestQuestion();
-      } else {
-        ts.isFinished = true;
-        renderAssembleTestResult();
-      }
+      if (ts.answers !== answersRef || !isTestRunning(ts)) return;
+      ts.currentIndex += 1;
+      // Hết câu thì renderAssembleTestQuestion tự chuyển sang màn kết quả
+      if (isTestScreenVisible()) renderAssembleTestQuestion();
     }, 700);
   }
 
   function renderAssembleTestResult() {
     var ts = state.assembleTestState;
-    var total = ts.questions.length;
+    ts.isFinished = true;
+    var total = ts.answers.length;
     var score = ts.correctCount;
     var percent = total > 0 ? (score / total) * 100 : 0;
     var wrongList = ts.answers.filter(function (a) { return !a.isCorrect; });
@@ -5666,7 +5791,7 @@
 
     var wrapper = createElement("div", "test-result", "");
     wrapper.appendChild(createElement("div", "score-main", score + " / " + total));
-    wrapper.appendChild(createElement("div", "score-detail", "Hoàn thành bài ghép từ. Số câu phải ghép lại / xem gợi ý: " + wrongList.length + "."));
+    wrapper.appendChild(createElement("div", "score-detail", getTestDoneText(total, ts.questions.length, "Hoàn thành bài ghép từ.") + " Số câu phải ghép lại / xem gợi ý: " + wrongList.length + "."));
 
     var commentText = "";
     if (percent > 90) {
@@ -5808,6 +5933,7 @@
   ];
 
   function openVocabTestModeMenu() {
+    if (resumeRunningTest("vocab")) return;
     openTestModeMenu("Chọn kiểu test từ vựng", VOCAB_TEST_MODES);
   }
 
@@ -5828,6 +5954,7 @@
   ];
 
   function openKanjiTestModeMenu() {
+    if (resumeRunningTest("kanji")) return;
     openTestModeMenu("Chọn kiểu test Kanji", KANJI_TEST_MODES);
   }
 
@@ -6675,6 +6802,7 @@
       }
     });
     footer.appendChild(continueBtn);
+    footer.appendChild(createEndTestButton(function () { endTest(ts, renderKanjiTestResult); }));
 
     wrap.appendChild(banner);
     wrap.appendChild(contentDiv);
@@ -7520,6 +7648,7 @@
 
   /** Nút "📝 Test": trắc nghiệm Hiragana -> Nghĩa với đúng các từ vựng của bộ ôn tập hôm nay. */
   function startDailySetTest() {
+    if (resumeRunningTest("vocab")) return;
     var set = getDailyReviewSet();
     if (!set.vocab.length) {
       alert("Chưa có từ vựng nào trong bộ ôn tập hôm nay.");
@@ -8147,6 +8276,7 @@
   }
 
   function openDailyStudyVocabTestMenu() {
+    if (resumeRunningTest("vocab")) return;
     var count = getDailyStudyVocabRaws().length;
     openTestModeMenu("Test từ vựng hôm nay", [
       { icon: "🔤", label: "Từ → Nghĩa", hint: "Trắc nghiệm " + count + " câu", action: function () { startDailyStudyVocabTest("choice"); } },
@@ -8163,6 +8293,7 @@
 
   /** mode: "choice" (Từ → Nghĩa) | "reverse" (Nghĩa → Từ) | "mapping" | "assemble" */
   function startDailyStudyVocabTest(mode) {
+    if (resumeRunningTest("vocab")) return;
     var raws = getDailyStudyVocabRaws();
     if (!raws.length) {
       alert("Bài hôm nay chưa có từ vựng nào.");
@@ -8180,6 +8311,10 @@
         return;
       }
       var ts = state.mappingTestState;
+      if (isTestRunning(ts)) {
+        resumeMappingTest(); // mapping Kanji đang làm dở dùng chung state
+        return;
+      }
       ts.source = "vocab";
       ts.fixedRaws = raws;
       ts.questionField = "hiragana";
@@ -8220,6 +8355,8 @@
     var pending = loadDailyStudyExPending();
     if (pending) {
       renderDailyStudyGrammarExPaste(pending);
+    } else if (getGrammarExCurrentItem() && grammarEx.session.source === "study") {
+      renderGrammarExQuestion(); // bộ đang làm dở
     } else {
       renderDailyStudyGrammarExConfig();
     }
@@ -9070,6 +9207,18 @@
     }
   }
 
+  /** Nút "Kết thúc": chưa làm câu nào thì đóng luôn, còn lại hiện kết quả các câu đã làm */
+  function endGrammarExSession() {
+    grammarEx.session.finished = true;
+    grammarEx.q = null;
+    saveGrammarExSession();
+    if (grammarEx.session.results.filter(Boolean).length) {
+      renderGrammarExResult();
+    } else {
+      closeDetailModal();
+    }
+  }
+
   function nextGrammarExQuestion() {
     var s = grammarEx.session;
     s.pos += 1;
@@ -9117,6 +9266,7 @@
     var header = createElement("div", "test-question-header", "");
     header.appendChild(createElement("div", "", "Câu " + (s.pos + 1) + " / " + s.queue.length + " · " + GRAMMAR_EX_TYPE_LABELS[item.type]));
     header.appendChild(createElement("div", "", "Đã đúng: " + countGrammarExCorrect()));
+    header.appendChild(createEndTestButton(endGrammarExSession));
     root.appendChild(header);
 
     var main = createElement("div", "test-question-main gx-question", "");
@@ -9308,12 +9458,12 @@
   function renderGrammarExResult() {
     var s = grammarEx.session;
     var results = s.results.filter(Boolean);
-    var total = s.queue.length;
+    var total = results.length;
     var correct = countGrammarExCorrect();
 
     var root = createElement("div", "test-result gx-root", "");
     root.appendChild(createElement("div", "score-main", correct + " / " + total));
-    root.appendChild(createElement("div", "score-detail", "Hoàn thành bài tập ngữ pháp. Câu sai / phải xếp lại / dùng gợi ý: " + (total - correct) + "."));
+    root.appendChild(createElement("div", "score-detail", getTestDoneText(total, s.queue.length, "Hoàn thành bài tập ngữ pháp.") + " Câu sai / phải xếp lại / dùng gợi ý: " + (total - correct) + "."));
 
     var list = createElement("div", "gx-result-list", "");
     results.forEach(function (r) {
@@ -9681,6 +9831,8 @@
     var pending = loadGrammarExPending();
     if (pending && Date.now() - (pending.createdAt || 0) < GRAMMAR_EX_PENDING_TTL) {
       renderGrammarExPaste(pending);
+    } else if (getGrammarExCurrentItem()) {
+      renderGrammarExQuestion(); // bộ đang làm dở
     } else {
       renderGrammarExConfig();
     }
@@ -10021,6 +10173,18 @@
     }
   }
 
+  /** Nút "Kết thúc": chưa làm câu nào thì đóng luôn, còn lại hiện kết quả các câu đã làm */
+  function endKanjiExSession() {
+    kanjiEx.session.finished = true;
+    kanjiEx.q = null;
+    saveKanjiExSession();
+    if (kanjiEx.session.results.filter(Boolean).length) {
+      renderKanjiExResult();
+    } else {
+      closeDetailModal();
+    }
+  }
+
   function nextKanjiExQuestion() {
     var s = kanjiEx.session;
     s.pos += 1;
@@ -10094,6 +10258,7 @@
     var header = createElement("div", "test-question-header", "");
     header.appendChild(createElement("div", "", "Câu " + (s.pos + 1) + " / " + s.queue.length + " · " + KANJI_EX_TYPE_LABELS[item.type]));
     header.appendChild(createElement("div", "", "Đã đúng: " + countKanjiExCorrect()));
+    header.appendChild(createEndTestButton(endKanjiExSession));
     root.appendChild(header);
 
     var main = createElement("div", "test-question-main gx-question", "");
@@ -10265,12 +10430,12 @@
   function renderKanjiExResult() {
     var s = kanjiEx.session;
     var results = s.results.filter(Boolean);
-    var total = s.queue.length;
+    var total = results.length;
     var correct = countKanjiExCorrect();
 
     var root = createElement("div", "test-result gx-root", "");
     root.appendChild(createElement("div", "score-main", correct + " / " + total));
-    root.appendChild(createElement("div", "score-detail", "Hoàn thành bài tập Kanji. Số câu sai: " + (total - correct) + "."));
+    root.appendChild(createElement("div", "score-detail", getTestDoneText(total, s.queue.length, "Hoàn thành bài tập Kanji.") + " Số câu sai: " + (total - correct) + "."));
 
     var list = createElement("div", "gx-result-list", "");
     results.forEach(function (r) {
@@ -10502,6 +10667,8 @@
     var pending = loadKanjiExPending();
     if (pending && Date.now() - (pending.createdAt || 0) < GRAMMAR_EX_PENDING_TTL) {
       renderKanjiExPaste(pending);
+    } else if (getKanjiExCurrentItem()) {
+      renderKanjiExQuestion(); // bộ đang làm dở
     } else {
       renderKanjiExConfig();
     }
@@ -11663,6 +11830,7 @@ history.replaceState({}, "", newUrl);
   }
 
   function startVocabTest() {
+    if (resumeRunningTest("vocab")) return;
     state.testState.mode = "config";
     state.testState.isActive = false;
     state.testState.isFinished = false;
@@ -11675,12 +11843,16 @@ history.replaceState({}, "", newUrl);
     state.testState.optionCount = 6;
     state.testState.questionField = "hiragana";
     state.testState.answerField = "meaning";
+    state.testState.questionShowBoth = false;
+    state.testState.answerShowBoth = false;
+    state.testState.readAfterAnswer = false;
     renderTestInitialMessage();
   }
 
   /** Bấm "Ôn lại từ chưa thuộc": bỏ qua màn hình cấu hình, vào thẳng bài trắc nghiệm chỉ gồm các từ
    * đang mastery_score < 60 (không giới hạn theo bài/category đang lọc trên màn hình). */
   function startVocabReviewTest() {
+    if (resumeRunningTest("vocab")) return;
     var reviewPool = getVocabReviewList().filter(function (raw) {
       return raw && !isVocabHidden(raw) && String(raw.hiragana || raw.Hiragana || "").trim();
     });
@@ -11693,6 +11865,7 @@ history.replaceState({}, "", newUrl);
 
   /** Bấm "📅 Ôn hôm nay": trắc nghiệm các từ đã đến hạn ôn theo lịch lặp lại ngắt quãng (tối đa 20 câu/lượt). */
   function startVocabDailyReview() {
+    if (resumeRunningTest("vocab")) return;
     var duePool = getVocabDailyDueList();
     if (duePool.length === 0) {
       var tomorrowCount = getVocabDailyDueList(1).length;
@@ -11724,6 +11897,8 @@ history.replaceState({}, "", newUrl);
     state.testState.optionCount = 6;
     state.testState.questionField = (fields && fields.questionField) || "hiragana";
     state.testState.answerField = (fields && fields.answerField) || "meaning";
+    state.testState.questionShowBoth = false;
+    state.testState.answerShowBoth = false;
     state.testState.isStar = false;
     state.testState.isNotMastered = false;
     state.testState.readAfterAnswer = true;
@@ -11755,6 +11930,9 @@ history.replaceState({}, "", newUrl);
     state.testState.optionCount = 6;
     state.testState.questionField = "hiragana";
     state.testState.answerField = "meaning";
+    state.testState.questionShowBoth = false;
+    state.testState.answerShowBoth = false;
+    state.testState.readAfterAnswer = false;
     renderTestInitialMessage();
   }
   let isProcessing = false;
@@ -11815,15 +11993,14 @@ history.replaceState({}, "", newUrl);
       speakJapanese(ttsText, null);
     }
 
+    const answersRef = testState.answers;
     setTimeout(() => {
       isProcessing = false;
-      if (testState.currentIndex < testState.questions.length - 1) {
-        testState.currentIndex += 1;
-        renderTestQuestion();
-      } else {
-        testState.isFinished = true;
-        renderTestResult();
-      }
+      // Đã bấm Kết thúc (hoặc đã sang bài test khác) trong lúc chờ
+      if (testState.answers !== answersRef || !isTestRunning(testState)) return;
+      testState.currentIndex += 1;
+      // Hết câu thì renderTestQuestion tự chuyển sang màn kết quả
+      if (isTestScreenVisible()) renderTestQuestion();
     }, 1500); // 1500ms = 1.5 giây
   }
 
@@ -11984,6 +12161,7 @@ history.replaceState({}, "", newUrl);
    * mục đang mastery_score < 60, trộn ngẫu nhiên 2 dạng câu hỏi:
    * Kanji -> Hán Việt (mode 4) và Từ vựng (của kanji) -> Nghĩa (mode 5). */
   function startKanjiReviewTest() {
+    if (resumeRunningTest("kanji")) return;
     var candidates = getKanjiReviewCandidates();
     if (candidates.length === 0) {
       alert("Chưa có Kanji/từ vựng kanji nào cần ôn lại (mastery score đều ổn hoặc chưa đủ dữ liệu).");
@@ -12115,6 +12293,7 @@ history.replaceState({}, "", newUrl);
     const header = createElement("div", "test-question-header", "");
     header.appendChild(createElement("div", "", "Câu " + (testState.currentIndex + 1) + " / " + testState.questions.length));
     header.appendChild(createElement("div", "", "Đúng: " + testState.correctCount));
+    header.appendChild(createEndTestButton(function () { endTest(testState, renderKanjiTestResult); }));
     wrapper.appendChild(header);
 
     const qMain = createElement("div", "test-question-main", "");
@@ -12362,7 +12541,8 @@ history.replaceState({}, "", newUrl);
 
   function renderKanjiTestResult() {
     const testState = state.kanjiTestState;
-    const total = testState.questions.length;
+    testState.isFinished = true;
+    const total = testState.answers.length;
     const score = testState.correctCount;
 
     const wrapper = createElement("div", "test-result", "");
@@ -12370,7 +12550,7 @@ history.replaceState({}, "", newUrl);
     const scoreDetail = createElement(
       "div",
       "score-detail",
-      "Hoàn thành test Kanji."
+      getTestDoneText(total, testState.questions.length, "Hoàn thành test Kanji.")
     );
     wrapper.appendChild(scoreMain);
     wrapper.appendChild(scoreDetail);
@@ -12483,6 +12663,16 @@ history.replaceState({}, "", newUrl);
     }
   }
 
+  /** Mở lại test Kanji đang làm dở; câu hiện tại đã trả lời (đóng ở màn chi tiết sau câu) thì hiện lại màn chi tiết đó. */
+  function resumeKanjiTest() {
+    var ts = state.kanjiTestState;
+    if (ts.answers.length > ts.currentIndex && ts.lastReveal) {
+      renderKanjiTestAnswerReveal(ts.lastReveal.kanjiIdx, ts.lastReveal.info);
+      return;
+    }
+    renderKanjiTestQuestion();
+  }
+
   /** "Ôn lại câu sai" của test Kanji: chạy lại ngay các câu vừa sai (đúng dạng câu hỏi cũ), giữ nguyên cấu hình. */
   function startKanjiRetryWrong(candidates) {
     var ts = state.kanjiTestState;
@@ -12515,12 +12705,11 @@ history.replaceState({}, "", newUrl);
     }
 
     if (testState.showAnswerKanjiDetailAfterEach) {
-      renderKanjiTestAnswerReveal(kanjiIdxForReveal, {
-        mode: mode,
-        correct: correct,
-        selected: selected,
-        isCorrect: isCorrect
-      });
+      testState.lastReveal = {
+        kanjiIdx: kanjiIdxForReveal,
+        info: { mode: mode, correct: correct, selected: selected, isCorrect: isCorrect }
+      };
+      renderKanjiTestAnswerReveal(testState.lastReveal.kanjiIdx, testState.lastReveal.info);
       return;
     }
 
@@ -12720,6 +12909,7 @@ history.replaceState({}, "", newUrl);
     const startKanjiTestBtn = document.getElementById("start-kanji-test-btn");
     if (startKanjiTestBtn) {
       startKanjiTestBtn.addEventListener("click", function () {
+        if (resumeRunningTest("kanji")) return;
         state.kanjiTestState.isActive = false;
         state.kanjiTestState.isFinished = false;
         state.kanjiTestState.questions = [];
@@ -12828,7 +13018,12 @@ history.replaceState({}, "", newUrl);
   }
 
   function startMappingTest(source) {
+    if (resumeRunningTest(source)) return;
     var ts = state.mappingTestState;
+    if (isTestRunning(ts)) {
+      resumeMappingTest(); // mapping của tab kia đang làm dở dùng chung state
+      return;
+    }
     ts.isActive = false;
     ts.isFinished = false;
     ts.source = source;
@@ -13205,6 +13400,11 @@ history.replaceState({}, "", newUrl);
     ts.timeRemaining = ts.timeLimit;
     renderMappingTestGame();
 
+    startMappingTimer();
+  }
+
+  function startMappingTimer() {
+    var ts = state.mappingTestState;
     clearMappingTestTimer();
     mappingTestTimerId = setInterval(function () {
       ts.timeRemaining -= 1;
@@ -13219,6 +13419,16 @@ history.replaceState({}, "", newUrl);
         renderMappingTestResult();
       }
     }, 1000);
+  }
+
+  /** Mở lại mapping đang làm dở: giữ nguyên các ô, mạng và chạy tiếp đồng hồ từ số giây còn lại. */
+  function resumeMappingTest() {
+    if (state.mappingTestState.lives <= 0) {
+      renderMappingTestResult();
+      return;
+    }
+    renderMappingTestGame();
+    startMappingTimer();
   }
 
   function renderMappingTestGame() {
@@ -13273,16 +13483,18 @@ history.replaceState({}, "", newUrl);
     });
     wrapper.appendChild(grid);
 
-    if (!state.displaySettings.iphoneTaiTho) {
+    var quitBtn = createElement("button", "btn-ghost btn-ghost--danger", "Kết thúc");
+    quitBtn.type = "button";
+    quitBtn.addEventListener("click", function () {
+      ts.endReason = "quit";
+      renderMappingTestResult();
+    });
+    if (state.displaySettings.iphoneTaiTho) {
+      // Màn hình thấp: đặt nút gọn trên header để không tốn thêm 1 hàng
+      quitBtn.classList.add("test-end-btn");
+      header.appendChild(quitBtn);
+    } else {
       var btnRow = createElement("div", "btn-row", "");
-      var quitBtn = createElement("button", "btn-ghost btn-ghost--danger", "Kết thúc");
-      quitBtn.type = "button";
-      quitBtn.addEventListener("click", function () {
-        clearMappingTestTimer();
-        ts.isFinished = true;
-        ts.endReason = "quit";
-        renderMappingTestResult();
-      });
       btnRow.appendChild(quitBtn);
       wrapper.appendChild(btnRow);
     }
@@ -13348,11 +13560,11 @@ history.replaceState({}, "", newUrl);
         firstTile.wrongFlash = false;
         tile.wrongFlash = false;
         ts.locked = false;
+        if (ts.isFinished) return; // hết giờ / bấm Kết thúc trong lúc chờ
         ts.lives -= 1;
+        if (ts.lives <= 0) ts.endReason = "lives";
+        if (!isTestScreenVisible()) return;
         if (ts.lives <= 0) {
-          clearMappingTestTimer();
-          ts.isFinished = true;
-          ts.endReason = "lives";
           renderMappingTestResult();
           return;
         }
@@ -13364,6 +13576,7 @@ history.replaceState({}, "", newUrl);
   function renderMappingTestResult() {
     clearMappingTestTimer();
     var ts = state.mappingTestState;
+    ts.isFinished = true;
     if (detailModalState.el) {
       detailModalState.el.classList.remove("detail-modal--mapping");
     }
