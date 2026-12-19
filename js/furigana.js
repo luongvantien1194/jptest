@@ -177,8 +177,12 @@
     return h && k ? buildSegments(h, k) : null;
   }
 
-  /** → <span> chứa <ruby>, hoặc null nếu không khớp được. */
-  function createElement(hiragana, kanji) {
+  /**
+   * → <span> chứa <ruby>, hoặc null nếu không khớp được.
+   * options.boldKanji: bọc từng chữ Kanji trong <b> (để flashcard gắn link mở chi tiết Kanji như dòng Kanji thường).
+   */
+  function createElement(hiragana, kanji, options) {
+    var boldKanji = !!(options && options.boldKanji);
     var segs = segments(hiragana, kanji);
     if (!segs) return null;
     var root = document.createElement("span");
@@ -189,7 +193,15 @@
         return;
       }
       var ruby = document.createElement("ruby");
-      ruby.appendChild(document.createTextNode(s.text));
+      Array.from(s.text).forEach(function (ch) {
+        if (boldKanji && /\p{Script=Han}/u.test(ch)) {
+          var b = document.createElement("b");
+          b.textContent = ch;
+          ruby.appendChild(b);
+        } else {
+          ruby.appendChild(document.createTextNode(ch));
+        }
+      });
       var rt = document.createElement("rt");
       rt.textContent = s.rt;
       ruby.appendChild(rt);
