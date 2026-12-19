@@ -185,6 +185,8 @@
       vocabFlashcardFontScales: {},
       /** Bật chế độ chỉnh cỡ chữ: hiện nút − / + cạnh từng thành phần trên thẻ */
       vocabFlashcardFontEdit: false,
+      /** Gộp Hiragana + Kanji thành 1 dòng: Hiragana nhỏ phía trên chữ Kanji (furigana) */
+      vocabFlashcardFurigana: false,
       kanjiVocabFavOnly: false,
       /** Khi mở chi tiết Kanji từ tab ⭐(kanji), đóng modal thì quay lại tab này */
       kanjiDetailReturnTab: null
@@ -674,6 +676,7 @@
         state.ui.vocabFlashcardMode = parsedVVS.cardMode;
       }
       state.ui.vocabFlashcardAutoNext = !!parsedVVS.autoNext;
+      state.ui.vocabFlashcardFurigana = !!parsedVVS.furigana;
       if (typeof parsedVVS.autoNextSeconds === "number" && parsedVVS.autoNextSeconds >= 3) {
         state.ui.vocabFlashcardAutoNextSeconds = parsedVVS.autoNextSeconds;
       }
@@ -711,7 +714,8 @@
         cardMode: state.ui.vocabFlashcardMode,
         autoNext: !!state.ui.vocabFlashcardAutoNext,
         autoNextSeconds: state.ui.vocabFlashcardAutoNextSeconds,
-        fontScales: state.ui.vocabFlashcardFontScales
+        fontScales: state.ui.vocabFlashcardFontScales,
+        furigana: !!state.ui.vocabFlashcardFurigana
       }));
     } catch (e) { }
   }
@@ -3257,6 +3261,20 @@
 
     var viewBtns = createElement("div", "vocab-flashcard-view-btns", "");
 
+    var isFurigana = !!state.ui.vocabFlashcardFurigana;
+    var furiganaBtn = createElement("button", "vocab-flashcard-font-btn" + (isFurigana ? " vocab-flashcard-font-btn--active" : ""), "ふ漢");
+    furiganaBtn.type = "button";
+    furiganaBtn.title = isFurigana
+      ? "Đang hiện Hiragana nhỏ phía trên chữ Kanji — bấm để tách lại thành 2 dòng"
+      : "Hiện Hiragana nhỏ phía trên chữ Kanji (gộp Hiragana + Kanji thành 1 dòng)";
+    furiganaBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      state.ui.vocabFlashcardFurigana = !state.ui.vocabFlashcardFurigana;
+      saveVocabViewState(vocabIndex);
+      renderVocabList();
+    });
+    viewBtns.appendChild(furiganaBtn);
+
     var fontEditBtn = createElement("button", "vocab-flashcard-font-btn" + (isFontEdit ? " vocab-flashcard-font-btn--active" : ""), "Aa");
     fontEditBtn.type = "button";
     fontEditBtn.title = isFontEdit ? "Tắt chỉnh cỡ chữ" : "Bật chỉnh cỡ chữ (hiện − / + cạnh từng thành phần trên thẻ)";
@@ -3310,10 +3328,20 @@
 
     // Mặt trước: hiragana / kanji / romaji
     const front = createElement("div", "vocab-flashcard-face vocab-flashcard-face--front", "");
-    if (state.displaySettings.hiragana && item.hiragana) {
+    // Bật ふ漢: 1 dòng Kanji có Hiragana nhỏ phía trên; từ không có Kanji / không tự khớp được thì vẫn hiện 2 dòng như cũ
+    const furiganaEl = isFurigana && item.kanji && window.JpFurigana
+      ? window.JpFurigana.createElement(item.hiragana, item.kanji, { boldKanji: true })
+      : null;
+    if (furiganaEl) {
+      const furiganaLine = createElement("div", "vocab-hira vocab-hira--furigana", "");
+      furiganaLine.appendChild(furiganaEl);
+      wireVocabKanjiLinks(furiganaLine);
+      appendFontPart(front, furiganaLine, "hira");
+    }
+    if (!furiganaEl && state.displaySettings.hiragana && item.hiragana) {
       appendFontPart(front, createElement("div", "vocab-hira", item.hiragana), "hira");
     }
-    if (state.displaySettings.kanji && item.kanji) {
+    if (!furiganaEl && state.displaySettings.kanji && item.kanji) {
       const kanjiEl = createElement("div", "vocab-kanji");
       kanjiEl.innerHTML = "(" + boldKanji(item.kanji) + ")";
       wireVocabKanjiLinks(kanjiEl);
