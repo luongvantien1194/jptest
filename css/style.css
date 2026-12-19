@@ -7205,3 +7205,20 @@ html.theme-dark .scroll-thin::-webkit-scrollbar-thumb {
   color: var(--text-muted);
   user-select: none; /* bôi đen tra từ chỉ lấy chữ Kanji */
 }
+
+/* Flashcard bật ふ漢: Hiragana nhỏ phía trên chữ Kanji, cỡ chữ theo Hiragana (−/+ của Hiragana) */
+.vocab-flashcard .vocab-hira--furigana .jp-furigana {
+  line-height: 2;
+}
+
+/* Chữ nhỏ phía trên không dính sát mép trên của thẻ */
+.vocab-flashcard .vocab-hira--furigana {
+  padding-top: 8px;
+}
+
+/* Nút ふ漢 / Aa đang bật: tô màu (khối .vocab-flashcard-font-btn khai báo sau từng đè mất màu nền) */
+.vocab-flashcard-view-btns .vocab-flashcard-font-btn--active {
+  background: var(--accent, #3b82f6);
+  border-color: var(--accent, #3b82f6);
+  color: #fff;
+}
