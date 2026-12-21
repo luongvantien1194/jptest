@@ -183,6 +183,10 @@
       /** Hệ số cỡ chữ trên thẻ, chỉnh bằng nút A− / A+ (xem VOCAB_FLASHCARD_FONT_SCALE_*) */
       /** Hệ số cỡ chữ riêng từng thành phần thẻ (hira, kanji, romazi, meaning, hanviet, meta) */
       vocabFlashcardFontScales: {},
+      /** Màu chữ riêng từng thành phần thẻ (cùng key với cỡ chữ), giá trị "#rrggbb"; không có key = màu mặc định */
+      vocabFlashcardColors: {},
+      /** Khoảng cách (px) khi bật ふ漢: rt = chữ nhỏ ↔ Kanji, hv = Kanji ↔ Hán Việt; không có key = mặc định */
+      vocabFlashcardGaps: {},
       /** Bật chế độ chỉnh cỡ chữ: hiện nút − / + cạnh từng thành phần trên thẻ */
       vocabFlashcardFontEdit: false,
       /** Gộp Hiragana + Kanji thành 1 dòng: Hiragana nhỏ phía trên chữ Kanji (furigana) */
@@ -647,7 +651,11 @@
     { key: "romazi", label: "Romaji" },
     { key: "meaning", label: "Nghĩa" },
     { key: "hanviet", label: "Hán Việt" },
-    { key: "meta", label: "Nhãn" }
+    { key: "meta", label: "Nhãn" },
+    // Khi bật ふ漢: cỡ chữ riêng, không dùng chung với chế độ 2 dòng Hiragana / Kanji
+    { key: "furikanji", label: "Kanji" },
+    { key: "furirt", label: "Chữ nhỏ trên Kanji" },
+    { key: "furihanviet", label: "Hán Việt" }
   ];
 
   // Load favorites from localStorage
@@ -677,6 +685,12 @@
       }
       state.ui.vocabFlashcardAutoNext = !!parsedVVS.autoNext;
       state.ui.vocabFlashcardFurigana = !!parsedVVS.furigana;
+      if (parsedVVS.gaps && typeof parsedVVS.gaps === "object") {
+        state.ui.vocabFlashcardGaps = parsedVVS.gaps;
+      }
+      if (parsedVVS.colors && typeof parsedVVS.colors === "object") {
+        state.ui.vocabFlashcardColors = parsedVVS.colors;
+      }
       if (typeof parsedVVS.autoNextSeconds === "number" && parsedVVS.autoNextSeconds >= 3) {
         state.ui.vocabFlashcardAutoNextSeconds = parsedVVS.autoNextSeconds;
       }
@@ -715,7 +729,9 @@
         autoNext: !!state.ui.vocabFlashcardAutoNext,
         autoNextSeconds: state.ui.vocabFlashcardAutoNextSeconds,
         fontScales: state.ui.vocabFlashcardFontScales,
-        furigana: !!state.ui.vocabFlashcardFurigana
+        furigana: !!state.ui.vocabFlashcardFurigana,
+        colors: state.ui.vocabFlashcardColors,
+        gaps: state.ui.vocabFlashcardGaps
       }));
     } catch (e) { }
   }
@@ -3320,8 +3336,9 @@
     const card = createElement("div", "vocab-flashcard" +
       (isSingleMode ? " vocab-flashcard--single" : (state.ui.vocabFlashcardFlipped ? " vocab-flashcard--flipped" : "")), "");
 
-    /** Thêm el vào face; đang bật chỉnh cỡ chữ thì kèm nút − / + cho riêng thành phần partKey */
+    /** Thêm el vào face (áp màu chữ đã chọn); đang bật chỉnh cỡ chữ thì kèm nút − / + và chọn màu cho riêng thành phần partKey */
     function appendFontPart(face, el, partKey) {
+      applyVocabFlashcardColor(el, partKey);
       face.appendChild(el);
       if (isFontEdit) face.appendChild(createVocabFlashcardFontCtrl(partKey));
     }
@@ -3329,14 +3346,44 @@
     // Mặt trước: hiragana / kanji / romaji
     const front = createElement("div", "vocab-flashcard-face vocab-flashcard-face--front", "");
     // Bật ふ漢: 1 dòng Kanji có Hiragana nhỏ phía trên; từ không có Kanji / không tự khớp được thì vẫn hiện 2 dòng như cũ
+    // Thẻ 1 mặt + ふ漢: Hán Việt của từng chữ nằm ngay dưới chữ Kanji đó (thay cho dòng [HÁN VIỆT] riêng)
+    const hanVietBelow = isFurigana && isSingleMode && state.displaySettings.hanviet && !!item.kanji && !!getHanViet(item.kanji);
     const furiganaEl = isFurigana && item.kanji && window.JpFurigana
-      ? window.JpFurigana.createElement(item.hiragana, item.kanji, { boldKanji: true })
+      ? window.JpFurigana.createElement(item.hiragana, item.kanji, { boldKanji: true, stack: true, below: hanVietBelow ? getHanVietChar : null })
       : null;
     if (furiganaEl) {
       const furiganaLine = createElement("div", "vocab-hira vocab-hira--furigana", "");
       furiganaLine.appendChild(furiganaEl);
       wireVocabKanjiLinks(furiganaLine);
-      appendFontPart(front, furiganaLine, "hira");
+      var furiRtColor = getVocabFlashcardColor("furirt");
+      if (furiRtColor) furiganaLine.style.setProperty("--fc-color-furirt", furiRtColor);
+      if (hanVietBelow) {
+        var furiHvColor = getVocabFlashcardColor("furihanviet");
+        if (furiHvColor) furiganaLine.style.setProperty("--fc-color-furihanviet", furiHvColor);
+      }
+      VOCAB_FLASHCARD_GAPS.forEach(function (g) {
+        furiganaLine.style.setProperty("--fc-gap-" + g.key, getVocabFlashcardGap(g.key) + "px");
+      });
+      if (isFontEdit) front.appendChild(createVocabFlashcardFontCtrl("furirt"));
+      appendFontPart(front, furiganaLine, "furikanji");
+      if (hanVietBelow && isFontEdit) front.appendChild(createVocabFlashcardFontCtrl("furihanviet"));
+      if (isFontEdit) {
+        var gapRow = createElement("div", "vocab-fc-gap-row", "");
+        gapRow.appendChild(createVocabFlashcardGapCtrl("rt"));
+        if (hanVietBelow) gapRow.appendChild(createVocabFlashcardGapCtrl("hv"));
+        front.appendChild(gapRow);
+      }
+    }
+    const hanVietUnderKanji = !!furiganaEl && hanVietBelow;
+    function appendHanViet(face) {
+      if (!state.displaySettings.hanviet || !item.kanji) return;
+      const hv = getHanViet(item.kanji);
+      if (!hv) return;
+      if (furiganaEl) {
+        appendFontPart(face, createElement("div", "vocab-hanviet vocab-hanviet--furigana", "[" + hv + "]"), "furihanviet");
+      } else {
+        appendFontPart(face, createElement("div", "vocab-hanviet", "[" + hv + "]"), "hanviet");
+      }
     }
     if (!furiganaEl && state.displaySettings.hiragana && item.hiragana) {
       appendFontPart(front, createElement("div", "vocab-hira", item.hiragana), "hira");
@@ -3362,10 +3409,7 @@
     if (state.displaySettings.meaning && item.meaning) {
       appendFontPart(back, createElement("div", "vocab-meaning", item.meaning), "meaning");
     }
-    if (state.displaySettings.hanviet && item.kanji) {
-      const hv = getHanViet(item.kanji);
-      if (hv) appendFontPart(back, createElement("div", "vocab-hanviet", "[" + hv + "]"), "hanviet");
-    }
+    if (!hanVietUnderKanji) appendHanViet(back);
     const backMeta = createElement("div", "vocab-meta-row", "");
     if (state.displaySettings.lesson && item.lesson) {
       backMeta.appendChild(createElement("span", "pill pill--lesson", "Bài " + item.lesson));
@@ -3512,7 +3556,104 @@
       if (i === 1) ctrl.appendChild(createElement("span", "vocab-fc-font-ctrl-label", part.label + " " + Math.round(scale * 100) + "%"));
       ctrl.appendChild(btn);
     });
+
+    // Màu chữ: ô chọn màu + nút ↺ về màu mặc định (chỉ hiện khi đã đổi màu)
+    var color = getVocabFlashcardColor(partKey);
+    var colorInput = createElement("input", "vocab-fc-color-input", "");
+    colorInput.type = "color";
+    colorInput.value = color || "#333333";
+    colorInput.title = "Đổi màu chữ " + part.label;
+    colorInput.addEventListener("change", function () {
+      setVocabFlashcardColor(partKey, colorInput.value);
+    });
+    ctrl.appendChild(colorInput);
+    if (color) {
+      var resetBtn = createElement("button", "vocab-fc-font-ctrl-btn", "↺");
+      resetBtn.type = "button";
+      resetBtn.title = "Về màu mặc định của " + part.label;
+      resetBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setVocabFlashcardColor(partKey, "");
+      });
+      ctrl.appendChild(resetBtn);
+    }
     return ctrl;
+  }
+
+  /** Khoảng cách chỉnh được khi bật ふ漢 (px, cho phép âm để kéo sát lại) */
+  var VOCAB_FLASHCARD_GAPS = [
+    { key: "rt", label: "Hira ↕ Kanji", def: 0 },
+    { key: "hv", label: "Kanji ↕ Hán Việt", def: 2 }
+  ];
+  var VOCAB_FLASHCARD_GAP_MIN = -10;
+  var VOCAB_FLASHCARD_GAP_MAX = 40;
+  var VOCAB_FLASHCARD_GAP_STEP = 2;
+
+  function getVocabFlashcardGap(key) {
+    var def = VOCAB_FLASHCARD_GAPS.filter(function (g) { return g.key === key; })[0].def;
+    var v = (state.ui.vocabFlashcardGaps || {})[key];
+    if (typeof v !== "number" || !isFinite(v)) return def;
+    return Math.min(VOCAB_FLASHCARD_GAP_MAX, Math.max(VOCAB_FLASHCARD_GAP_MIN, v));
+  }
+
+  /** Cụm "− Khoảng cách … Npx + ↺" chỉnh 1 khoảng cách */
+  function createVocabFlashcardGapCtrl(key) {
+    var gap = VOCAB_FLASHCARD_GAPS.filter(function (g) { return g.key === key; })[0];
+    var value = getVocabFlashcardGap(key);
+    var ctrl = createElement("div", "vocab-fc-font-ctrl", "");
+    ctrl.addEventListener("click", function (e) { e.stopPropagation(); });
+    function setGap(v) {
+      if (!state.ui.vocabFlashcardGaps) state.ui.vocabFlashcardGaps = {};
+      if (v === null) delete state.ui.vocabFlashcardGaps[key];
+      else state.ui.vocabFlashcardGaps[key] = Math.min(VOCAB_FLASHCARD_GAP_MAX, Math.max(VOCAB_FLASHCARD_GAP_MIN, v));
+      saveVocabViewState(state.ui.vocabFlashcardVocabIndex);
+      renderVocabList();
+    }
+    [[-1, "−", "Giảm", value <= VOCAB_FLASHCARD_GAP_MIN], [1, "+", "Tăng", value >= VOCAB_FLASHCARD_GAP_MAX]].forEach(function (cfg, i) {
+      var btn = createElement("button", "vocab-fc-font-ctrl-btn", cfg[1]);
+      btn.type = "button";
+      btn.title = cfg[2] + " khoảng cách " + gap.label;
+      btn.disabled = cfg[3];
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setGap(value + cfg[0] * VOCAB_FLASHCARD_GAP_STEP);
+      });
+      if (i === 1) ctrl.appendChild(createElement("span", "vocab-fc-font-ctrl-label", "Khoảng cách " + gap.label + " " + value + "px"));
+      ctrl.appendChild(btn);
+    });
+    if (value !== gap.def) {
+      var resetBtn = createElement("button", "vocab-fc-font-ctrl-btn", "↺");
+      resetBtn.type = "button";
+      resetBtn.title = "Về khoảng cách mặc định (" + gap.def + "px)";
+      resetBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setGap(null);
+      });
+      ctrl.appendChild(resetBtn);
+    }
+    return ctrl;
+  }
+
+  function getVocabFlashcardColor(partKey) {
+    var color = (state.ui.vocabFlashcardColors || {})[partKey];
+    return typeof color === "string" && /^#[0-9a-f]{6}$/i.test(color) ? color : "";
+  }
+
+  /** color rỗng = bỏ màu riêng, về màu mặc định (theo giao diện sáng / Tắt đèn) */
+  function setVocabFlashcardColor(partKey, color) {
+    if (!state.ui.vocabFlashcardColors) state.ui.vocabFlashcardColors = {};
+    if (color) state.ui.vocabFlashcardColors[partKey] = color;
+    else delete state.ui.vocabFlashcardColors[partKey];
+    saveVocabViewState(state.ui.vocabFlashcardVocabIndex);
+    renderVocabList();
+  }
+
+  /** Áp màu chữ riêng lên 1 thành phần thẻ; class fc-colored để chữ Kanji in đậm / nhãn bên trong ăn theo cùng màu */
+  function applyVocabFlashcardColor(el, partKey) {
+    var color = getVocabFlashcardColor(partKey);
+    if (!color) return;
+    el.style.color = color;
+    el.classList.add("fc-colored");
   }
 
   // ----- Vuốt ngang để chuyển mục (Flashcard từ vựng, chi tiết Kanji): vuốt sang trái = mục tiếp theo, sang phải = mục trước -----

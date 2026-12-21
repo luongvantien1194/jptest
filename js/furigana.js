@@ -180,11 +180,16 @@
   /**
    * → <span> chứa <ruby>, hoặc null nếu không khớp được.
    * options.boldKanji: bọc từng chữ Kanji trong <b> (để flashcard gắn link mở chi tiết Kanji như dòng Kanji thường).
+   * options.below: function(chữ Kanji) → chữ hiện ngay dưới chữ đó (vd Hán Việt). Có thì dựng dạng cột
+   *   (chữ nhỏ trên / Kanji / chữ dưới) thay cho <ruby>, vì <ruby> không hiện ổn định chữ ở cả trên lẫn dưới.
+   * options.stack: luôn dựng dạng cột (kể cả không có below) — để chỉnh được khoảng cách chữ nhỏ ↔ Kanji bằng CSS.
    */
   function createElement(hiragana, kanji, options) {
     var boldKanji = !!(options && options.boldKanji);
     var segs = segments(hiragana, kanji);
     if (!segs) return null;
+    var below = options && typeof options.below === "function" ? options.below : null;
+    if (below || (options && options.stack)) return createStack(segs, boldKanji, below);
     var root = document.createElement("span");
     root.className = "jp-furigana";
     segs.forEach(function (s) {
@@ -206,6 +211,47 @@
       rt.textContent = s.rt;
       ruby.appendChild(rt);
       root.appendChild(ruby);
+    });
+    return root;
+  }
+
+  function appendChar(parent, ch, boldKanji) {
+    if (boldKanji && /\p{Script=Han}/u.test(ch)) {
+      var b = document.createElement("b");
+      b.textContent = ch;
+      parent.appendChild(b);
+    } else {
+      parent.appendChild(document.createTextNode(ch));
+    }
+  }
+
+  /** Mỗi đoạn là 1 cột: hàng chữ nhỏ / hàng chữ chính / hàng chữ dưới. Hàng trống vẫn giữ chỗ để các cột thẳng hàng. */
+  function createStack(segs, boldKanji, below) {
+    var root = document.createElement("span");
+    root.className = "jp-furigana jp-furigana--stack";
+    function span(cls, text) {
+      var el = document.createElement("span");
+      el.className = cls;
+      if (text != null) el.textContent = text || "\u00a0";
+      if (text === "") el.classList.add("jf-empty");
+      return el;
+    }
+    segs.forEach(function (s) {
+      var seg = span("jf-seg");
+      seg.appendChild(span("jf-rt", s.rt || ""));
+      var base = span("jf-base");
+      // Đoạn kana giữ nguyên 1 khối; đoạn Kanji tách từng chữ để chữ dưới nằm đúng dưới chữ của nó
+      var units = s.rt ? Array.from(s.text) : [s.text];
+      units.forEach(function (u) {
+        var cell = span("jf-ch");
+        var main = span("jf-main");
+        Array.from(u).forEach(function (ch) { appendChar(main, ch, boldKanji); });
+        cell.appendChild(main);
+        if (below) cell.appendChild(span("jf-below", s.rt ? String(below(u) || "") : ""));
+        base.appendChild(cell);
+      });
+      seg.appendChild(base);
+      root.appendChild(seg);
     });
     return root;
   }
