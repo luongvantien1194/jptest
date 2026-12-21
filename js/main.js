@@ -3580,12 +3580,12 @@
     return ctrl;
   }
 
-  /** Khoảng cách chỉnh được khi bật ふ漢 (px, cho phép âm để kéo sát lại) */
+  /** Khoảng cách chỉnh được khi bật ふ漢 (px). Giảm không giới hạn (âm = kéo chữ sát / chồng lên nhau); tăng tối đa VOCAB_FLASHCARD_GAP_MAX */
   var VOCAB_FLASHCARD_GAPS = [
     { key: "rt", label: "Hira ↕ Kanji", def: 0 },
     { key: "hv", label: "Kanji ↕ Hán Việt", def: 2 }
   ];
-  var VOCAB_FLASHCARD_GAP_MIN = -10;
+  var VOCAB_FLASHCARD_GAP_MIN = -Infinity;
   var VOCAB_FLASHCARD_GAP_MAX = 40;
   var VOCAB_FLASHCARD_GAP_STEP = 2;
 
