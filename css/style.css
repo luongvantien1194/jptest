@@ -7324,3 +7324,39 @@ html.theme-dark .scroll-thin::-webkit-scrollbar-thumb {
   justify-content: center;
   gap: 6px;
 }
+
+/* Flashcard full màn hình: các khung bọc ngoài có backdrop-filter khiến position: fixed tính theo khung đó
+   (thẻ bị kẹt trong viền app) → tắt hiệu ứng mờ nền trong lúc full màn hình để thẻ phủ kín màn hình */
+html:has(.vocab-flashcard-wrap--fullscreen) .app-shell,
+html:has(.vocab-flashcard-wrap--fullscreen) .section {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transform: none;
+  filter: none;
+}
+
+/* Flashcard full màn hình: thẻ chạm sát 2 mép màn hình (không đệm 2 bên, không giới hạn 720px, không viền trái/phải) */
+html:has(.vocab-flashcard-wrap--fullscreen) {
+  overflow: hidden; /* bỏ thanh cuộn của trang chiếm chỗ bên phải */
+}
+
+.vocab-flashcard-wrap--fullscreen {
+  padding: 12px 0 24px;
+}
+
+.vocab-flashcard-wrap--fullscreen .vocab-flashcard-stage {
+  max-width: none;
+}
+
+.vocab-flashcard-wrap--fullscreen .vocab-flashcard-top-row {
+  max-width: none;
+  width: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.vocab-flashcard-wrap--fullscreen .vocab-flashcard-face {
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+}
