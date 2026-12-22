@@ -1795,10 +1795,6 @@ select:focus {
   cursor: default;
   min-height: 0;
   perspective: none;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg, 16px);
-  background: var(--bg-card);
-  box-shadow: var(--shadow-hover);
   display: flex;
   flex-direction: column;
 }
